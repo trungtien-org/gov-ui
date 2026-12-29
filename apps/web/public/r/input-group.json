@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "type": "registry:ui",
+  "title": "Input Group",
+  "description": "Compound input container with prefix/suffix addons such as currency (VNĐ), official domain (.gov.vn), or lookup buttons.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/input-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"input-group\" type=\"ui\" title=\"Input Group\" description=\"Compound input container with prefix/suffix addons such as currency (VNĐ), official domain (.gov.vn), or lookup buttons.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {\n  prefixText?: string;\n  suffixText?: string;\n}\n\nexport function InputGroup({\n  prefixText,\n  suffixText,\n  className,\n  children,\n  ...props\n}: InputGroupProps) {\n  return (\n    <div\n      className={cn(\n        \"flex items-stretch overflow-hidden rounded-[var(--gov-radius-sm)] border-[length:var(--gov-border-width)] border-[var(--gov-border-strong)] bg-[var(--gov-surface)]\",\n        className,\n      )}\n      {...props}\n    >\n      {prefixText && (\n        <span className=\"inline-flex items-center px-3 text-xs font-mono font-semibold bg-[var(--gov-surface-alt)] text-[var(--gov-muted)] border-r border-[var(--gov-border)]\">\n          {prefixText}\n        </span>\n      )}\n      <div className=\"flex-1 [&>input]:border-0 [&>input]:rounded-none\">{children}</div>\n      {suffixText && (\n        <span className=\"inline-flex items-center px-3 text-xs font-mono font-semibold bg-[var(--gov-surface-alt)] text-[var(--gov-muted)] border-l border-[var(--gov-border)]\">\n          {suffixText}\n        </span>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

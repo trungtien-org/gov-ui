@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:ui",
+  "title": "Sheet",
+  "description": "Side inspection panel built on @base-ui/react for viewing dossier attachments and component JSX code.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "gov-provider",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/sheet.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"sheet\" type=\"ui\" title=\"Sheet\" description=\"Side inspection panel built on @base-ui/react for viewing dossier attachments and component JSX code.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport { cn } from \"../lib/cn\";\nimport { Button } from \"./button\";\n\nexport interface SheetProps {\n  trigger: React.ReactNode;\n  title: string;\n  description?: string;\n  side?: \"left\" | \"right\";\n  children: React.ReactNode;\n}\n\nexport function Sheet({\n  trigger,\n  title,\n  description,\n  side = \"right\",\n  children,\n}: SheetProps) {\n  return (\n    <BaseDialog.Root>\n      <BaseDialog.Trigger render={<span className=\"inline-flex\">{trigger}</span>} />\n      <BaseDialog.Portal>\n        <BaseDialog.Backdrop className=\"fixed inset-0 z-50 bg-black/50\" />\n        <BaseDialog.Popup\n          className={cn(\n            \"gov-card fixed inset-y-0 z-50 w-[min(92vw,440px)] bg-[var(--gov-surface)] overflow-y-auto rounded-none\",\n            side === \"right\" ? \"right-0\" : \"left-0\",\n          )}\n        >\n          <div className=\"gov-card-header-surface px-5 py-3.5 flex items-center justify-between gap-3\">\n            <div>\n              <BaseDialog.Title className=\"text-base font-bold text-[var(--gov-text)]\">\n                {title}\n              </BaseDialog.Title>\n              {description && (\n                <BaseDialog.Description className=\"text-xs text-[var(--gov-muted)]\">\n                  {description}\n                </BaseDialog.Description>\n              )}\n            </div>\n            <BaseDialog.Close\n              render={<Button variant=\"ghost\" size=\"sm\" aria-label=\"Đóng\">✕</Button>}\n            />\n          </div>\n          <div className=\"p-5\">{children}</div>\n        </BaseDialog.Popup>\n      </BaseDialog.Portal>\n    </BaseDialog.Root>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Accessible loading placeholder respecting reduced-motion settings.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"skeleton\" type=\"ui\" title=\"Skeleton\" description=\"Accessible loading placeholder respecting reduced-motion settings.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)] border border-[var(--gov-border)]/50\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

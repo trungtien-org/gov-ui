@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "type": "registry:ui",
+  "title": "Action Button",
+  "description": "Stateful async action button with pending, success, and error feedback for form submissions and digital signing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/action-button.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"action-button\" type=\"ui\" title=\"Action Button\" description=\"Stateful async action button with pending, success, and error feedback for form submissions and digital signing.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { Button, type ButtonProps } from \"./button\";\n\nexport interface ActionButtonProps extends Omit<ButtonProps, \"onClick\"> {\n  onAction: () => Promise<void> | void;\n  pendingLabel?: string;\n  successLabel?: string;\n  resetMs?: number;\n}\n\nexport function ActionButton({\n  onAction,\n  pendingLabel = \"Đang xử lý...\",\n  successLabel = \"Đã hoàn tất\",\n  resetMs = 2200,\n  children,\n  ...props\n}: ActionButtonProps) {\n  const [status, setStatus] = React.useState<\"idle\" | \"pending\" | \"success\" | \"error\">(\"idle\");\n\n  const handleClick = async () => {\n    if (status === \"pending\") return;\n    setStatus(\"pending\");\n    try {\n      await onAction();\n      setStatus(\"success\");\n      window.setTimeout(() => setStatus(\"idle\"), resetMs);\n    } catch {\n      setStatus(\"error\");\n      window.setTimeout(() => setStatus(\"idle\"), resetMs);\n    }\n  };\n\n  return (\n    <Button\n      {...props}\n      loading={status === \"pending\"}\n      onClick={handleClick}\n      aria-live=\"polite\"\n    >\n      {status === \"pending\"\n        ? pendingLabel\n        : status === \"success\"\n          ? `✓ ${successLabel}`\n          : status === \"error\"\n            ? \"Thử lại\"\n            : children}\n    </Button>\n  );\n}\n"
+    }
+  ]
+}

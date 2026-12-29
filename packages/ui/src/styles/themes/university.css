@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Theme 02: university — Cổng Đại học / Học thuật / Viện nghiên cứu
+   Signature: Pale academic canvas #F4F7FC, Navy #0F3D7A + Knowledge Blue #2563EB
+   + Academic Gold #D97706, 4px vertical left accent stripe on cards, 8px radius.
+   ========================================================================== */
+
+[data-gov-theme="university"],
+[data-gov-theme="university"][data-gov-mode="light"] {
+  --gov-font-body: var(--gov-font-sans);
+  --gov-font-heading: var(--gov-font-sans);
+
+  --gov-bg: #F4F7FC;
+  --gov-surface: #FFFFFF;
+  --gov-surface-alt: #EAF0FA;
+  --gov-header-bg: #EEF4FD;
+  --gov-text: #0F172A;
+  --gov-muted: #475569;
+  --gov-border: #CBD5E1;
+  --gov-border-strong: #94A3B8;
+
+  --gov-primary: #0F3D7A;
+  --gov-primary-hover: #0B2E5C;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #EBF3FE;
+  --gov-secondary: #2563EB;
+  --gov-accent: #D97706;
+  --gov-accent-soft: #FEF3C7;
+  --gov-accent-fg: #92400E;
+  --gov-link: #1D4ED8;
+
+  --gov-radius: 8px;
+  --gov-radius-sm: 6px;
+  --gov-radius-lg: 12px;
+  --gov-border-width: 1px;
+  --gov-shadow: 0 2px 10px rgba(15, 61, 122, 0.07);
+  --gov-btn-ledge: none;
+
+  /* Signature Structural Rule: 4px academic navy vertical left stripe */
+  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-left: 4px solid #0F3D7A;
+  --gov-card-pad: 1.35rem;
+
+  --gov-focus-outline: 2px solid #2563EB;
+  --gov-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+}
+
+[data-gov-theme="university"][data-gov-mode="dark"] {
+  --gov-bg: #0B1324;
+  --gov-surface: #111C33;
+  --gov-surface-alt: #182746;
+  --gov-header-bg: #152340;
+  --gov-text: #F8FAFC;
+  --gov-muted: #CBD5E1;
+  --gov-border: #263A60;
+  --gov-border-strong: #436194;
+
+  --gov-primary: #3B82F6;
+  --gov-primary-hover: #60A5FA;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #172B52;
+  --gov-secondary: #60A5FA;
+  --gov-accent: #F59E0B;
+  --gov-accent-soft: #382608;
+  --gov-accent-fg: #FDE68A;
+  --gov-link: #93C5FD;
+
+  --gov-success: #22C55E;
+  --gov-success-soft: #0F2E1A;
+  --gov-success-fg: #BBF7D0;
+  --gov-warning: #F59E0B;
+  --gov-warning-soft: #382608;
+  --gov-warning-fg: #FDE68A;
+  --gov-danger: #F87171;
+  --gov-danger-soft: #3B1214;
+  --gov-danger-fg: #FECACA;
+  --gov-info: #38BDF8;
+  --gov-info-soft: #0E2942;
+  --gov-info-fg: #BAE6FD;
+
+  --gov-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-left: 4px solid #3B82F6;
+}

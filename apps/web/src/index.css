@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/tokens.css";
+@import "../../../packages/ui/src/styles/themes/gov-portal.css";
+@import "../../../packages/ui/src/styles/themes/university.css";
+@import "../../../packages/ui/src/styles/themes/admin-ops.css";
+@import "../../../packages/ui/src/styles/themes/civic-aaa.css";
+@import "../../../packages/ui/src/styles/themes/decree-doc.css";

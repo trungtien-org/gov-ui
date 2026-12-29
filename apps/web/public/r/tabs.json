@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Accessible tabbed navigation built on @base-ui/react for portal sections, semester records, and dispatch queues.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/tabs.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"tabs\" type=\"ui\" title=\"Tabs\" description=\"Accessible tabbed navigation built on @base-ui/react for portal sections, semester records, and dispatch queues.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tabs as BaseTabs } from \"@base-ui/react/tabs\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TabItem {\n  value: string;\n  label: string;\n  content: React.ReactNode;\n}\n\nexport interface TabsProps {\n  items: TabItem[];\n  defaultValue?: string;\n  value?: string;\n  onValueChange?: (value: string) => void;\n  className?: string;\n}\n\nexport function Tabs({\n  items,\n  defaultValue,\n  value,\n  onValueChange,\n  className,\n}: TabsProps) {\n  const initial = defaultValue ?? items[0]?.value;\n\n  return (\n    <BaseTabs.Root\n      defaultValue={initial}\n      value={value}\n      onValueChange={(val) => onValueChange?.(String(val))}\n      className={cn(\"w-full\", className)}\n    >\n      <BaseTabs.List className=\"flex flex-wrap border-b-2 border-[var(--gov-border)] gap-1\">\n        {items.map((item) => (\n          <BaseTabs.Tab\n            key={item.value}\n            value={item.value}\n            className=\"px-4 py-2.5 text-sm font-semibold text-[var(--gov-muted)] cursor-pointer border-b-2 -mb-[2px] border-transparent hover:text-[var(--gov-text)] data-[selected]:border-[var(--gov-primary)] data-[selected]:text-[var(--gov-primary)] data-[selected]:bg-[var(--gov-surface)]\"\n          >\n            {item.label}\n          </BaseTabs.Tab>\n        ))}\n      </BaseTabs.List>\n      {items.map((item) => (\n        <BaseTabs.Panel key={item.value} value={item.value} className=\"pt-4\">\n          {item.content}\n        </BaseTabs.Panel>\n      ))}\n    </BaseTabs.Root>\n  );\n}\n"
+    }
+  ]
+}

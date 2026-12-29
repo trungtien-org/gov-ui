@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle Group",
+  "description": "Accessible segmented toggle group for font scale (A-/A/A+), semester selection, and dispatch priority filters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"toggle-group\" type=\"ui\" title=\"Toggle Group\" description=\"Accessible segmented toggle group for font scale (A-/A/A+), semester selection, and dispatch priority filters.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ToggleGroupOption {\n  value: string;\n  label: string;\n}\n\nexport interface ToggleGroupProps {\n  options: ToggleGroupOption[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  ariaLabel?: string;\n  className?: string;\n}\n\nexport function ToggleGroup({\n  options,\n  value,\n  defaultValue,\n  onValueChange,\n  ariaLabel = \"Nhóm tùy chọn\",\n  className,\n}: ToggleGroupProps) {\n  const [internal, setInternal] = React.useState(defaultValue ?? options[0]?.value ?? \"\");\n  const active = value ?? internal;\n\n  return (\n    <div\n      role=\"group\"\n      aria-label={ariaLabel}\n      className={cn(\n        \"inline-flex rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] p-0.5\",\n        className,\n      )}\n    >\n      {options.map((opt) => {\n        const selected = opt.value === active;\n        return (\n          <button\n            key={opt.value}\n            type=\"button\"\n            aria-pressed={selected}\n            onClick={() => {\n              setInternal(opt.value);\n              onValueChange?.(opt.value);\n            }}\n            className={cn(\n              \"px-3 py-1.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors\",\n              selected\n                ? \"bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]\"\n                : \"text-[var(--gov-text)] hover:bg-[var(--gov-surface)]\",\n            )}\n          >\n            {opt.label}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

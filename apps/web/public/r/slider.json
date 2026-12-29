@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Accessible numeric range slider built on @base-ui/react for tuition estimators, credit filters, and contrast audits.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/slider.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"slider\" type=\"ui\" title=\"Slider\" description=\"Accessible numeric range slider built on @base-ui/react for tuition estimators, credit filters, and contrast audits.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Slider as BaseSlider } from \"@base-ui/react/slider\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SliderProps {\n  value?: number;\n  defaultValue?: number;\n  min?: number;\n  max?: number;\n  step?: number;\n  label?: string;\n  unit?: string;\n  onValueChange?: (value: number) => void;\n  className?: string;\n}\n\nexport function Slider({\n  value,\n  defaultValue = 15,\n  min = 0,\n  max = 30,\n  step = 1,\n  label,\n  unit = \"\",\n  onValueChange,\n  className,\n}: SliderProps) {\n  const [internal, setInternal] = React.useState(defaultValue);\n  const current = value ?? internal;\n\n  return (\n    <div className={cn(\"w-full space-y-2\", className)}>\n      {label && (\n        <div className=\"flex items-center justify-between text-xs font-semibold\">\n          <span className=\"text-[var(--gov-text)]\">{label}</span>\n          <span className=\"font-mono text-[var(--gov-primary)] gov-tabular\">\n            {current}\n            {unit}\n          </span>\n        </div>\n      )}\n      <BaseSlider.Root\n        value={current}\n        min={min}\n        max={max}\n        step={step}\n        onValueChange={(val) => {\n          const num = Array.isArray(val) ? val[0] : val;\n          setInternal(num);\n          onValueChange?.(num);\n        }}\n        className=\"relative flex w-full items-center py-2\"\n      >\n        <BaseSlider.Control className=\"relative flex w-full items-center cursor-pointer\">\n          <BaseSlider.Track className=\"h-2 w-full rounded-full bg-[var(--gov-surface-alt)] border border-[var(--gov-border)]\">\n            <BaseSlider.Indicator className=\"h-full rounded-full bg-[var(--gov-primary)]\" />\n            <BaseSlider.Thumb className=\"block h-5 w-5 rounded-full border-2 border-[var(--gov-primary)] bg-[var(--gov-surface)] shadow cursor-grab\" />\n          </BaseSlider.Track>\n        </BaseSlider.Control>\n      </BaseSlider.Root>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

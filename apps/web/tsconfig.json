@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "gov-ui": ["../../packages/ui/src/index.ts"],
+      "gov-ui/icons": ["../../packages/ui/src/icons/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

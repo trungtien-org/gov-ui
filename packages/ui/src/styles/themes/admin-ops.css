@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Theme 03: admin-ops — Quản trị Nội bộ / Văn thư – QLVB
+   Signature: High-density 8-hour workbench, cool technical slate #F1F5F9 / #0F172A,
+   crisp 1px borders, compact 4px corners, 0 decorative shadows, shaded slate headers.
+   ========================================================================== */
+
+[data-gov-theme="admin-ops"],
+[data-gov-theme="admin-ops"][data-gov-mode="light"] {
+  --gov-font-body: var(--gov-font-sans);
+  --gov-font-heading: var(--gov-font-sans);
+
+  --gov-bg: #F1F5F9;
+  --gov-surface: #FFFFFF;
+  --gov-surface-alt: #E2E8F0;
+  --gov-header-bg: #E2E8F0;
+  --gov-text: #0F172A;
+  --gov-muted: #475569;
+  --gov-border: #CBD5E1;
+  --gov-border-strong: #64748B;
+
+  --gov-primary: #1E3A5F;
+  --gov-primary-hover: #152B47;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #E0F2FE;
+  --gov-secondary: #0369A1;
+  --gov-accent: #0284C7;
+  --gov-accent-soft: #E0F2FE;
+  --gov-accent-fg: #0C4A6E;
+  --gov-link: #0369A1;
+
+  --gov-radius: 4px;
+  --gov-radius-sm: 2px;
+  --gov-radius-lg: 4px;
+  --gov-border-width: 1px;
+  --gov-shadow: none;
+  --gov-btn-ledge: none;
+
+  /* Signature Structural Rule: Flat 1px crisp box, compact padding */
+  --gov-card-border-top: 1px solid #94A3B8;
+  --gov-card-border-left: 1px solid #CBD5E1;
+  --gov-card-pad: 0.9rem;
+
+  --gov-focus-outline: 2px solid #0284C7;
+  --gov-focus-ring: 0 0 0 2px rgba(2, 132, 199, 0.3);
+}
+
+[data-gov-theme="admin-ops"][data-gov-mode="dark"] {
+  --gov-bg: #0F172A;
+  --gov-surface: #1E293B;
+  --gov-surface-alt: #273549;
+  --gov-header-bg: #334155;
+  --gov-text: #F1F5F9;
+  --gov-muted: #CBD5E1;
+  --gov-border: #475569;
+  --gov-border-strong: #64748B;
+
+  --gov-primary: #0284C7;
+  --gov-primary-hover: #0EA5E9;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #0C2E47;
+  --gov-secondary: #38BDF8;
+  --gov-accent: #38BDF8;
+  --gov-accent-soft: #0C2E47;
+  --gov-accent-fg: #BAE6FD;
+  --gov-link: #38BDF8;
+
+  --gov-success: #22C55E;
+  --gov-success-soft: #0D2E1A;
+  --gov-success-fg: #BBF7D0;
+  --gov-warning: #F59E0B;
+  --gov-warning-soft: #332408;
+  --gov-warning-fg: #FDE68A;
+  --gov-danger: #EF4444;
+  --gov-danger-soft: #3B1214;
+  --gov-danger-fg: #FECACA;
+  --gov-info: #38BDF8;
+  --gov-info-soft: #0C2E47;
+  --gov-info-fg: #BAE6FD;
+
+  --gov-shadow: none;
+  --gov-card-border-top: 1px solid #64748B;
+  --gov-card-border-left: 1px solid #475569;
+}
+
+/* Shaded compact slate headers & table heads in admin-ops */
+[data-gov-theme="admin-ops"] .gov-card-header-surface {
+  background-color: var(--gov-header-bg);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.8125rem;
+}

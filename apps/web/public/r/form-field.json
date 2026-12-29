@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-field",
+  "type": "registry:ui",
+  "title": "Form Field",
+  "description": "GOV.UK-inspired form field wrapper with label, hint text, inline error message, and left error bar.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/form-field.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"form-field\" type=\"ui\" title=\"Form Field\" description=\"GOV.UK-inspired form field wrapper with label, hint text, inline error message, and left error bar.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { Label } from \"./label\";\n\nexport interface FormFieldProps extends React.HTMLAttributes<HTMLDivElement> {\n  htmlFor?: string;\n  label: string;\n  hint?: string;\n  error?: string;\n  required?: boolean;\n}\n\nexport function FormField({\n  htmlFor,\n  label,\n  hint,\n  error,\n  required,\n  className,\n  children,\n  ...props\n}: FormFieldProps) {\n  return (\n    <div\n      className={cn(\n        \"flex flex-col gap-1.5\",\n        error && \"border-l-4 border-[var(--gov-danger)] pl-3.5\",\n        className,\n      )}\n      {...props}\n    >\n      <Label htmlFor={htmlFor} required={required}>\n        {label}\n      </Label>\n      {hint && <p className=\"text-xs text-[var(--gov-muted)]\">{hint}</p>}\n      {error && (\n        <p role=\"alert\" className=\"text-xs font-semibold text-[var(--gov-danger)]\">\n          Lỗi: {error}\n        </p>\n      )}\n      {children}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

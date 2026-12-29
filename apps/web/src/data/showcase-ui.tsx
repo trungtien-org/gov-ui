@@ -1,0 +1,1133 @@
+import * as React from "react";
+import {
+  Accordion,
+  ActionButton,
+  Alert,
+  AlertDialog,
+  AnimatedNumber,
+  AnnouncementBar,
+  Avatar,
+  Badge,
+  Breadcrumb,
+  Button,
+  Calendar,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Carousel,
+  Checkbox,
+  CodeBlock,
+  Collapsible,
+  Combobox,
+  CommandMenu,
+  ContextMenu,
+  Countdown,
+  DatePicker,
+  Dialog,
+  Drawer,
+  DropdownMenu,
+  ErrorSummary,
+  FileDropzone,
+  FormField,
+  GovBuildingIcon,
+  GovEmblemIcon,
+  GovProvider,
+  HoldButton,
+  HoverCard,
+  IconButton,
+  Input,
+  InputGroup,
+  Kbd,
+  Label,
+  OfficialSealIcon,
+  OtpInput,
+  Pagination,
+  Popover,
+  Progress,
+  RadioGroup,
+  Resizable,
+  ScrollArea,
+  SecretField,
+  Select,
+  Separator,
+  Sheet,
+  Skeleton,
+  Slider,
+  Spinner,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TagInput,
+  Textarea,
+  Toast,
+  ToggleGroup,
+  Tooltip,
+  UniversityIcon,
+} from "gov-ui";
+import type { ShowcaseEntry } from "./types";
+
+function PaginationDemo() {
+  const [page, setPage] = React.useState(2);
+  return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
+}
+
+export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
+  /* Foundation (3) */
+  {
+    slug: "gov-styles",
+    titleVi: "Gov Styles & 5 Biến thể CSS",
+    titleEn: "Gov Styles & 5 Institutional CSS Themes",
+    groupVi: "Nền tảng",
+    groupEn: "Foundation",
+    descriptionVi: "Token --gov-*, cỡ chữ công dân A-/A/A+, tương phản cao và quy tắc in A4 Nghị định 30.",
+    descriptionEn: "Core --gov-* tokens, citizen font scaling (A-/A/A+), high contrast, and Decree 30 A4 print rules.",
+    kind: "ui",
+    code: `import "gov-ui/styles.css";\n// <html data-gov-theme="gov-portal" data-gov-mode="light" data-gov-scale="md">`,
+    render: () => (
+      <div className="flex flex-wrap gap-2 text-xs font-mono">
+        <Badge variant="primary">gov-portal</Badge>
+        <Badge variant="info">university</Badge>
+        <Badge variant="default">admin-ops</Badge>
+        <Badge variant="success">civic-aaa</Badge>
+        <Badge variant="outline">decree-doc</Badge>
+      </div>
+    ),
+  },
+  {
+    slug: "gov-provider",
+    titleVi: "GovProvider (Bối cảnh Thể chế & Trợ năng)",
+    titleEn: "GovProvider (Institutional & Accessibility Context)",
+    groupVi: "Nền tảng",
+    groupEn: "Foundation",
+    descriptionVi: "Quản lý theme, sáng/tối, cỡ chữ A-/A/A+, tương phản cao và hỗ trợ bọc cục bộ target='self'.",
+    descriptionEn: "Manages theme, mode, scale, highContrast, reducedMotion, and scoped target='self' previews.",
+    kind: "ui",
+    code: `<GovProvider defaultTheme="university" defaultMode="light" defaultScale="md">\n  <App />\n</GovProvider>`,
+    render: () => (
+      <GovProvider target="self" theme="university" mode="light" className="p-3 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)]">
+        <div className="text-xs font-bold">Vùng bọc cục bộ target=&quot;self&quot; (university)</div>
+        <div className="text-xs text-[var(--gov-muted)] mt-1">Độc lập với biến thể của trang chính.</div>
+      </GovProvider>
+    ),
+  },
+  {
+    slug: "gov-icons",
+    titleVi: "68 Biểu tượng Hành chính & Học thuật",
+    titleEn: "68 Civic & Academic SVG Icons",
+    groupVi: "Nền tảng",
+    groupEn: "Foundation",
+    descriptionVi: "Bộ 68 icon SVG nét 1.75px nghiêm túc: Quốc huy, Con dấu, Văn bằng, VNeID, Chữ ký số, In A4.",
+    descriptionEn: "68 crisp 1.75px stroke civic, legal Decree 30, and university SVG icons.",
+    kind: "ui",
+    code: `import { GovEmblemIcon, OfficialSealIcon, UniversityIcon } from "gov-ui/icons";`,
+    render: () => (
+      <div className="flex items-center gap-4 text-[var(--gov-primary)]">
+        <GovEmblemIcon size={24} />
+        <GovBuildingIcon size={24} />
+        <UniversityIcon size={24} />
+        <OfficialSealIcon size={24} />
+      </div>
+    ),
+  },
+
+  /* Base UI Primitives (56) */
+  {
+    slug: "accordion",
+    titleVi: "Accordion (Hỏi đáp TTHC)",
+    titleEn: "Accordion",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Danh sách đóng mở câu hỏi thường gặp về thủ tục hành chính và quy chế đào tạo.",
+    descriptionEn: "Accessible collapsible FAQ and guidance accordion built on @base-ui/react.",
+    kind: "ui",
+    code: `<Accordion items={[{ value: "q1", title: "Thời hạn giải quyết?", content: "02 ngày làm việc." }]} />`,
+    render: () => (
+      <Accordion
+        defaultValue={["q1"]}
+        items={[
+          { value: "q1", title: "Bản điện tử ký số có giá trị như bản giấy không?", content: "Có. Theo Nghị định 30/2020/NĐ-CP, văn bản điện tử có chữ ký số hợp lệ có giá trị pháp lý tương đương bản gốc." },
+          { value: "q2", title: "Cần mức định danh VNeID nào?", content: "Công dân sử dụng tài khoản VNeID định danh điện tử mức 2." },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "action-button",
+    titleVi: "Action Button (Nút Xử lý Bất đồng bộ)",
+    titleEn: "Action Button",
+    groupVi: "Hành động",
+    groupEn: "Actions",
+    descriptionVi: "Nút thực thi có trạng thái đang xử lý và xác nhận hoàn tất cho thao tác nộp/ký hồ sơ.",
+    descriptionEn: "Async button with pending and completed confirmation feedback.",
+    kind: "ui",
+    code: `<ActionButton onAction={async () => submitDossier()}>Ký số & Ban hành</ActionButton>`,
+    render: () => (
+      <ActionButton
+        onAction={() => new Promise((r) => setTimeout(r, 600))}
+        pendingLabel="Đang xác thực CA..."
+        successLabel="Đã ký số thành công"
+      >
+        Ký số & Ban hành
+      </ActionButton>
+    ),
+  },
+  {
+    slug: "alert",
+    titleVi: "Alert (Cảnh báo & Lưu ý)",
+    titleEn: "Alert",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Hộp thông báo trạng thái chuẩn mực có vạch nhấn trái và vai trò ARIA.",
+    descriptionEn: "Semantic callout alert with left accent bar and ARIA roles.",
+    kind: "ui",
+    code: `<Alert variant="warning" title="Hạn chót đăng ký học phần">Cổng đóng lúc 17:00 ngày 31/12/2026.</Alert>`,
+    render: () => (
+      <Alert variant="warning" title="Lưu ý về thời hạn nộp hồ sơ">
+        Bộ phận Một cửa tiếp nhận trực tuyến 24/7; hồ sơ sau 17:00 được thụ lý vào sáng ngày làm việc kế tiếp.
+      </Alert>
+    ),
+  },
+  {
+    slug: "alert-dialog",
+    titleVi: "Alert Dialog (Hộp thoại Xác nhận)",
+    titleEn: "Alert Dialog",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Hộp thoại xác nhận hành động quan trọng như rút hồ sơ hoặc thu hồi văn bản.",
+    descriptionEn: "Modal confirmation dialog for critical public-sector actions.",
+    kind: "ui",
+    code: `<AlertDialog trigger={<Button variant="danger">Thu hồi văn bản</Button>} title="Xác nhận thu hồi" description="..." />`,
+    render: () => (
+      <AlertDialog
+        trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
+        title="Xác nhận thu hồi văn bản 428/QĐ-ĐHQGHN?"
+        description="Thao tác này sẽ ghi nhận vào Nhật ký Văn thư và thông báo tới tất cả đơn vị đã nhận văn bản."
+        confirmLabel="Xác nhận thu hồi"
+      />
+    ),
+  },
+  {
+    slug: "animated-number",
+    titleVi: "Animated Number (Số liệu Minh bạch)",
+    titleEn: "Animated Number",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Hiển thị chỉ số KPI tabular-nums tôn trọng tùy chọn giảm chuyển động.",
+    descriptionEn: "Tabular numeric counter respecting reduced-motion settings.",
+    kind: "ui",
+    code: `<AnimatedNumber value={99.4} decimals={1} suffix="%" />`,
+    render: () => (
+      <div className="flex items-baseline gap-6">
+        <AnimatedNumber value={99.4} decimals={1} suffix="%" className="text-2xl text-[var(--gov-primary)]" />
+        <AnimatedNumber value={14820} suffix=" hồ sơ" className="text-lg text-[var(--gov-text)]" />
+      </div>
+    ),
+  },
+  {
+    slug: "announcement-bar",
+    titleVi: "Announcement Bar (Dải Thông báo Đầu trang)",
+    titleEn: "Announcement Bar",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Dải thông báo khẩn cấp hoặc lịch mở cổng tuyển sinh có thể đóng gọn.",
+    descriptionEn: "Dismissible institutional announcement banner.",
+    kind: "ui",
+    code: `<AnnouncementBar tag="KHẨN" message="Mở cổng đăng ký học phần HKII 2026–2027." />`,
+    render: () => (
+      <AnnouncementBar
+        tag="THÔNG BÁO"
+        message="Đã tích hợp định danh VNeID mức 2 cho 100% thủ tục hành chính mức độ 4."
+        actionLabel="Xem hướng dẫn"
+        dismissible={false}
+      />
+    ),
+  },
+  {
+    slug: "avatar",
+    titleVi: "Avatar (Ảnh đại diện Cán bộ / SV)",
+    titleEn: "Avatar",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Ảnh đại diện có cơ chế dự phòng chữ viết tắt tiếng Việt sắc nét.",
+    descriptionEn: "Accessible user avatar with Vietnamese initials fallback.",
+    kind: "ui",
+    code: `<Avatar name="Nguyễn Hoàng Long" size="md" />`,
+    render: () => (
+      <div className="flex items-center gap-3">
+        <Avatar name="Nguyễn Hoàng Long" size="sm" />
+        <Avatar name="Trần Thị Lan Anh" size="md" />
+        <Avatar name="Lê Minh Quang" size="lg" />
+      </div>
+    ),
+  },
+  {
+    slug: "badge",
+    titleVi: "Badge (Nhãn Trạng thái & Độ khẩn)",
+    titleEn: "Badge",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Nhãn trạng thái độ tương phản cao cho HỎA TỐC, KHẨN, Đã ký số, Xuất sắc.",
+    descriptionEn: "High-contrast institutional status and urgency badge.",
+    kind: "ui",
+    code: `<Badge variant="danger">HỎA TỐC</Badge>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <Badge variant="danger">HỎA TỐC</Badge>
+        <Badge variant="warning">KHẨN</Badge>
+        <Badge variant="success">Đã ký số CA</Badge>
+        <Badge variant="info">Mức độ 4</Badge>
+        <Badge variant="primary">Chính thức</Badge>
+      </div>
+    ),
+  },
+  {
+    slug: "breadcrumb",
+    titleVi: "Breadcrumb (Đường dẫn Điều hướng)",
+    titleEn: "Breadcrumb",
+    groupVi: "Điều hướng",
+    groupEn: "Navigation",
+    descriptionVi: "Thanh phân cấp vị trí trang chuẩn GOV.UK & DSFR giúp công dân không bị lạc.",
+    descriptionEn: "Accessible hierarchical breadcrumb trail.",
+    kind: "ui",
+    code: `<Breadcrumb items={[{ label: "Trang chủ", href: "#" }, { label: "Thủ tục hành chính" }]} />`,
+    render: () => (
+      <Breadcrumb
+        items={[
+          { label: "Cổng DVC", href: "#top" },
+          { label: "Giáo dục & Đào tạo", href: "#top" },
+          { label: "Cấp bản sao văn bằng" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "button",
+    titleVi: "Button (Nút Hành động Chuẩn mực)",
+    titleEn: "Button",
+    groupVi: "Hành động",
+    groupEn: "Actions",
+    descriptionVi: "Nút đầy đủ biến thể, tự chuyển sang nút xanh lá cạnh 3D GOV.UK trong chế độ civic-aaa.",
+    descriptionEn: "Authoritative button adapting across all 5 themes including GOV.UK 3D ledge.",
+    kind: "ui",
+    code: `<Button variant="primary">Nộp hồ sơ trực tuyến</Button>`,
+    render: () => (
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" size="sm">Nộp hồ sơ</Button>
+        <Button variant="secondary" size="sm">Lưu nháp</Button>
+        <Button variant="outline" size="sm">Tải biểu mẫu</Button>
+        <Button variant="danger" size="sm">Hủy bỏ</Button>
+      </div>
+    ),
+  },
+  {
+    slug: "calendar",
+    titleVi: "Calendar (Lịch Tiếng Việt)",
+    titleEn: "Calendar",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Bộ chọn ngày tháng tiếng Việt (T2–CN) cho đặt lịch hẹn Một cửa & lịch thi.",
+    descriptionEn: "Vietnamese monthly calendar selector.",
+    kind: "ui",
+    code: `<Calendar locale="vi" />`,
+    render: () => <Calendar locale="vi" />,
+  },
+  {
+    slug: "card",
+    titleVi: "Card (Thẻ Thể chế Thích ứng)",
+    titleEn: "Card",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Thẻ đổi hình hài cấu trúc theo 5 chế độ: dải đỏ trên, vạch navy trái, header xám, viền đen 2px, kẻ đôi NĐ30.",
+    descriptionEn: "Structurally adaptive card transforming across all 5 institutional themes.",
+    kind: "ui",
+    code: `<Card><CardHeader shaded><CardTitle>Hồ sơ Một cửa</CardTitle></CardHeader><CardContent>...</CardContent></Card>`,
+    render: () => (
+      <Card>
+        <CardHeader shaded>
+          <CardTitle>Giấy biên nhận điện tử</CardTitle>
+          <CardDescription>Mã số: H29.26-004821</CardDescription>
+        </CardHeader>
+        <CardContent className="text-xs text-[var(--gov-muted)]">
+          Hồ sơ đã tiếp nhận đầy đủ và chuyển Phòng Đào tạo thẩm định theo quy trình ISO 9001.
+        </CardContent>
+        <CardFooter className="text-xs">
+          <span>Hạn trả: 30/12/2026</span>
+          <Badge size="sm" variant="success">Đúng hạn</Badge>
+        </CardFooter>
+      </Card>
+    ),
+  },
+  {
+    slug: "carousel",
+    titleVi: "Carousel (Trình chiếu Hướng dẫn)",
+    titleEn: "Carousel",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Trình chiếu từng bước bằng bàn phím cho bản tin tuyển sinh và hướng dẫn dịch vụ công.",
+    descriptionEn: "Keyboard-accessible institutional slide deck.",
+    kind: "ui",
+    code: `<Carousel slides={[{ id: "1", title: "Bước 1", content: "..." }]} />`,
+    render: () => (
+      <Carousel
+        slides={[
+          { id: "s1", title: "Bước 1: Đăng nhập VNeID mức 2", subtitle: "Xác thực định danh quốc gia", content: <p className="text-xs">Dùng mã QR trên ứng dụng VNeID để đăng nhập một lần vào Cổng DVC.</p> },
+          { id: "s2", title: "Bước 2: Nhận kết quả ký số CA", subtitle: "Nghị định 30/2020/NĐ-CP", content: <p className="text-xs">Tải bản PDF có chữ ký số hợp lệ lưu vĩnh viễn trong Kho dữ liệu cá nhân.</p> },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "checkbox",
+    titleVi: "Checkbox (Hộp kiểm Cam kết)",
+    titleEn: "Checkbox",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô đánh dấu kích thước lớn dễ bấm cho cam kết kê khai trung thực.",
+    descriptionEn: "Accessible large-target checkbox built on @base-ui/react.",
+    kind: "ui",
+    code: `<Checkbox defaultChecked label="Tôi cam đoan thông tin kê khai là chính xác" />`,
+    render: () => (
+      <Checkbox
+        defaultChecked
+        label="Tôi cam đoan nội dung kê khai là đúng sự thật"
+        description="Chịu trách nhiệm trước pháp luật về hồ sơ đã nộp."
+      />
+    ),
+  },
+  {
+    slug: "code-block",
+    titleVi: "Code Block (Khối Mã nguồn & CLI)",
+    titleEn: "Code Block",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Hiển thị lệnh CLI, JSON Nghị định 30 hoặc mã JSX kèm nút sao chép một chạm.",
+    descriptionEn: "Monospace code block with one-click copy.",
+    kind: "ui",
+    code: `<CodeBlock language="bash" code="npx @gov-ui/cli add official-document-viewer" />`,
+    render: () => (
+      <CodeBlock
+        title="CLI"
+        language="bash"
+        code="npx @gov-ui/cli add gov-provider official-document-viewer"
+      />
+    ),
+  },
+  {
+    slug: "collapsible",
+    titleVi: "Collapsible (Chi tiết Mở rộng)",
+    titleEn: "Collapsible",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Mẫu GOV.UK Details giúp giải thích căn cứ pháp lý mà không làm rối biểu mẫu.",
+    descriptionEn: "GOV.UK Details disclosure pattern built on @base-ui/react.",
+    kind: "ui",
+    code: `<Collapsible triggerLabel="Căn cứ pháp lý áp dụng">Nghị định 30/2020/NĐ-CP...</Collapsible>`,
+    render: () => (
+      <Collapsible triggerLabel="Xem căn cứ pháp lý áp dụng cho thủ tục này">
+        Nghị định số 30/2020/NĐ-CP của Chính phủ về công tác văn thư và Thông tư 21/2019/TT-BGDĐT về quản lý văn bằng, chứng chỉ.
+      </Collapsible>
+    ),
+  },
+  {
+    slug: "combobox",
+    titleVi: "Combobox (Chọn Đơn vị / Ngành)",
+    titleEn: "Combobox",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô chọn có tìm kiếm nhanh cho Tỉnh/Thành, Khoa/Viện và mã ngành tuyển sinh.",
+    descriptionEn: "Searchable autocomplete selector for jurisdictions and academic majors.",
+    kind: "ui",
+    code: `<Combobox options={[{ value: "7480201", label: "Công nghệ thông tin", meta: "7480201" }]} />`,
+    render: () => (
+      <Combobox
+        options={[
+          { value: "7480201", label: "Công nghệ thông tin", meta: "7480201" },
+          { value: "7480101", label: "Khoa học máy tính", meta: "7480101" },
+          { value: "7340101", label: "Quản trị kinh doanh", meta: "7340101" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "command-menu",
+    titleVi: "Command Menu (Tra cứu Nhanh Ctrl+K)",
+    titleEn: "Command Menu",
+    groupVi: "Điều hướng",
+    groupEn: "Navigation",
+    descriptionVi: "Bảng tìm kiếm tức thì thủ tục hành chính, công văn và học phần bằng bàn phím.",
+    descriptionEn: "Keyboard-first quick search palette.",
+    kind: "ui",
+    code: `<CommandMenu items={[{ id: "1", group: "Thủ tục", label: "Cấp bản sao văn bằng" }]} />`,
+    render: () => (
+      <CommandMenu
+        items={[
+          { id: "1", group: "Dịch vụ công", label: "Cấp bản sao bằng tốt nghiệp", shortcut: "DVC4" },
+          { id: "2", group: "Đào tạo", label: "Xem bảng điểm tích lũy GPA", shortcut: "SV" },
+          { id: "3", group: "Văn bản", label: "Soạn Quyết định Nghị định 30", shortcut: "NĐ30" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "context-menu",
+    titleVi: "Context Menu (Menu Chuột phải)",
+    titleEn: "Context Menu",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Menu thao tác nhanh trên dòng văn bản hoặc hồ sơ khi nhấn chuột phải.",
+    descriptionEn: "Right-click action menu for dispatch rows.",
+    kind: "ui",
+    code: `<ContextMenu actions={[{ id: "sign", label: "Trình ký số CA" }]}>...</ContextMenu>`,
+    render: () => (
+      <ContextMenu
+        actions={[
+          { id: "view", label: "Xem thể thức Nghị định 30" },
+          { id: "sign", label: "Trình ký số CA" },
+          { id: "archive", label: "Chuyển lưu trữ văn thư" },
+        ]}
+      >
+        <div className="rounded-[var(--gov-radius-sm)] border border-dashed border-[var(--gov-border-strong)] p-3 text-xs text-[var(--gov-muted)]">
+          Nhấp chuột phải vào vùng này để mở Menu thao tác QLVB (428/QĐ-ĐHQGHN).
+        </div>
+      </ContextMenu>
+    ),
+  },
+  {
+    slug: "countdown",
+    titleVi: "Countdown (Đếm ngược Hạn SLA)",
+    titleEn: "Countdown",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Đồng hồ đếm ngược thời hạn giải quyết hồ sơ hoặc hạn nộp bài thi trực tuyến.",
+    descriptionEn: "Tabular SLA and deadline countdown timer.",
+    kind: "ui",
+    code: `<Countdown seconds={5420} label="Hạn giải quyết hồ sơ SLA" />`,
+    render: () => <Countdown seconds={5420} label="Hạn xử lý hồ sơ H29.26-004821" running={false} />,
+  },
+  {
+    slug: "date-picker",
+    titleVi: "Date Picker (Chọn Ngày dd/mm/yyyy)",
+    titleEn: "Date Picker",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô chọn ngày định dạng Việt Nam dd/mm/yyyy gắn kèm lịch tháng tương tác.",
+    descriptionEn: "Vietnamese dd/mm/yyyy date picker with calendar popup.",
+    kind: "ui",
+    code: `<DatePicker label="Ngày ban hành văn bản" />`,
+    render: () => <DatePicker label="Ngày hẹn trả kết quả" />,
+  },
+  {
+    slug: "dialog",
+    titleVi: "Dialog (Hộp thoại Chi tiết)",
+    titleEn: "Dialog",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Hộp thoại chuẩn @base-ui/react để xem chi tiết hồ sơ hoặc thông tin chứng thư số.",
+    descriptionEn: "Accessible modal dialog built on @base-ui/react.",
+    kind: "ui",
+    code: `<Dialog trigger={<Button>Xem chứng thư số</Button>} title="Chứng thư số CA">...</Dialog>`,
+    render: () => (
+      <Dialog
+        trigger={<Button variant="outline" size="sm">Mở chi tiết chứng thư số</Button>}
+        title="Thông tin Chứng thư số Ban Cơ yếu Chính phủ"
+        description="Số hiệu: 5401-CA-2026-8891A · Trạng thái: Hợp lệ"
+      >
+        <p className="text-sm text-[var(--gov-muted)] leading-relaxed">
+          Chứng thư số cấp cho Đại học Quốc gia Hà Nội, hiệu lực đến 31/12/2028, đáp ứng tiêu chuẩn ký số chuyên dùng Chính phủ.
+        </p>
+      </Dialog>
+    ),
+  },
+  {
+    slug: "drawer",
+    titleVi: "Drawer (Ngăn kéo Trượt)",
+    titleEn: "Drawer",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Ngăn kéo trượt đáy/cạnh cho bộ lọc thủ tục di động và xem nhanh tệp đính kèm.",
+    descriptionEn: "Slide-over drawer for mobile filters and quick previews.",
+    kind: "ui",
+    code: `<Drawer trigger={<Button>Mở bộ lọc</Button>} title="Lọc thủ tục hành chính">...</Drawer>`,
+    render: () => (
+      <Drawer
+        trigger={<Button variant="outline" size="sm">Mở ngăn kéo bộ lọc</Button>}
+        title="Lọc Thủ tục Hành chính"
+        description="Chọn lĩnh vực và mức độ cung cấp trực tuyến"
+      >
+        <p className="text-sm text-[var(--gov-muted)]">Hiển thị các thủ tục mức độ 4 toàn trình hỗ trợ định danh VNeID.</p>
+      </Drawer>
+    ),
+  },
+  {
+    slug: "dropdown-menu",
+    titleVi: "Dropdown Menu (Menu Thao tác)",
+    titleEn: "Dropdown Menu",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Trình đơn thả xuống chuẩn @base-ui/react cho thanh công cụ văn thư.",
+    descriptionEn: "Accessible dropdown menu built on @base-ui/react.",
+    kind: "ui",
+    code: `<DropdownMenu trigger={<Button>Thao tác ▾</Button>} items={[{ id: "1", label: "In A4" }]} />`,
+    render: () => (
+      <DropdownMenu
+        trigger={<Button variant="outline" size="sm">Thao tác hồ sơ ▾</Button>}
+        items={[
+          { id: "print", label: "In phiếu hẹn A4" },
+          { id: "download", label: "Tải bản PDF ký số" },
+          { id: "cancel", label: "Rút hồ sơ", danger: true },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "error-summary",
+    titleVi: "Error Summary (Hộp Tóm tắt Lỗi GOV.UK)",
+    titleEn: "Error Summary (GOV.UK)",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Hộp tóm tắt lỗi đầu form chuẩn WCAG 2.2 AAA tự động focus và nhảy thẳng tới trường lỗi.",
+    descriptionEn: "GOV.UK WCAG AAA top-of-form error summary with jump-to-field links.",
+    kind: "ui",
+    code: `<ErrorSummary errors={[{ id: "cccd", message: "Vui lòng nhập đủ 12 số CCCD" }]} />`,
+    render: () => (
+      <ErrorSummary
+        errors={[
+          { id: "demo-cccd", message: "Số CCCD/Định danh cá nhân phải gồm đúng 12 chữ số" },
+          { id: "demo-file", message: "Vui lòng đính kèm Tờ khai đề nghị (PDF)" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "file-dropzone",
+    titleVi: "File Dropzone (Nộp Tệp Hồ sơ)",
+    titleEn: "File Dropzone",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Vùng kéo thả tài liệu PDF/DOCX/XML ký số kèm danh sách tệp đã tải lên.",
+    descriptionEn: "Accessible file upload dropzone for dossier attachments.",
+    kind: "ui",
+    code: `<FileDropzone initialFiles={[{ name: "To-khai.pdf", sizeLabel: "320 KB" }]} />`,
+    render: () => (
+      <FileDropzone initialFiles={[{ name: "To-khai-cap-ban-sao-NĐ30.pdf", sizeLabel: "342 KB" }]} />
+    ),
+  },
+  {
+    slug: "form-field",
+    titleVi: "Form Field (Trường Kê khai Chuẩn GOV.UK)",
+    titleEn: "Form Field",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Khung bọc nhãn, gợi ý, thông báo lỗi và thanh đỏ trái chuẩn tiếp cận.",
+    descriptionEn: "Form field wrapper with label, hint, error message, and left error bar.",
+    kind: "ui",
+    code: `<FormField label="Mã sinh viên" hint="Gồm 8 chữ số" required><Input /></FormField>`,
+    render: () => (
+      <FormField
+        htmlFor="demo-msv"
+        label="Mã số sinh viên"
+        hint="Nhập đúng 8 chữ số trên thẻ sinh viên (VD: 23020418)"
+        required
+      >
+        <Input id="demo-msv" defaultValue="23020418" className="font-mono" />
+      </FormField>
+    ),
+  },
+  {
+    slug: "hold-button",
+    titleVi: "Hold Button (Giữ để Xác nhận)",
+    titleEn: "Hold Button",
+    groupVi: "Hành động",
+    groupEn: "Actions",
+    descriptionVi: "Nút nhấn giữ 1.2 giây ngăn thao tác nhầm khi hủy quyết định hoặc thu hồi chứng thư.",
+    descriptionEn: "Press-and-hold confirmation button preventing accidental destructive actions.",
+    kind: "ui",
+    code: `<HoldButton onConfirm={() => revoke()}>Giữ để thu hồi chứng thư</HoldButton>`,
+    render: () => <HoldButton onConfirm={() => {}}>Giữ 1,2 giây để hủy hồ sơ</HoldButton>,
+  },
+  {
+    slug: "hover-card",
+    titleVi: "Hover Card (Giải thích Thuật ngữ)",
+    titleEn: "Hover Card",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Thẻ giải thích ngắn khi di chuột hoặc focus bàn phím vào khái niệm pháp lý.",
+    descriptionEn: "Glossary and department preview card on hover or focus.",
+    kind: "ui",
+    code: `<HoverCard trigger="DVC Mức độ 4" title="Dịch vụ công toàn trình">...</HoverCard>`,
+    render: () => (
+      <div className="text-sm">
+        Thủ tục này cung cấp trực tuyến{" "}
+        <HoverCard trigger="DVC Mức độ 4" title="Dịch vụ công Trực tuyến Toàn trình">
+          Toàn bộ quy trình nộp hồ sơ, thanh toán lệ phí và nhận kết quả ký số thực hiện 100% trên môi trường mạng.
+        </HoverCard>
+        .
+      </div>
+    ),
+  },
+  {
+    slug: "icon-button",
+    titleVi: "Icon Button (Nút Biểu tượng)",
+    titleEn: "Icon Button",
+    groupVi: "Hành động",
+    groupEn: "Actions",
+    descriptionVi: "Nút biểu tượng vuông bắt buộc có aria-label cho thanh công cụ.",
+    descriptionEn: "Accessible square icon button requiring aria-label.",
+    kind: "ui",
+    code: `<IconButton aria-label="Cơ quan"><GovBuildingIcon size={18} /></IconButton>`,
+    render: () => (
+      <div className="flex gap-2">
+        <IconButton aria-label="Cơ quan nhà nước"><GovBuildingIcon size={18} /></IconButton>
+        <IconButton aria-label="Trường đại học" variant="primary"><UniversityIcon size={18} /></IconButton>
+      </div>
+    ),
+  },
+  {
+    slug: "input",
+    titleVi: "Input (Ô Nhập liệu)",
+    titleEn: "Input",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô nhập liệu đường viền rõ ràng, tương thích hoàn hảo bộ gõ tiếng Việt IME.",
+    descriptionEn: "High-clarity text input with clear invalid states.",
+    kind: "ui",
+    code: `<Input placeholder="Nhập họ và tên có dấu..." />`,
+    render: () => <Input defaultValue="Nguyễn Minh Quang" aria-label="Họ và tên" />,
+  },
+  {
+    slug: "input-group",
+    titleVi: "Input Group (Ô Nhập ghép Tiền tố/Hậu tố)",
+    titleEn: "Input Group",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô nhập gắn đơn vị VNĐ, tên miền .gov.vn hoặc mã tiền tố hồ sơ.",
+    descriptionEn: "Compound input with prefix and suffix addons.",
+    kind: "ui",
+    code: `<InputGroup prefixText="https://" suffixText=".gov.vn"><Input defaultValue="dichvucong" /></InputGroup>`,
+    render: () => (
+      <InputGroup prefixText="https://" suffixText=".gov.vn">
+        <Input defaultValue="dichvucong" aria-label="Tên miền cổng" />
+      </InputGroup>
+    ),
+  },
+  {
+    slug: "kbd",
+    titleVi: "Kbd (Phím tắt Bàn phím)",
+    titleEn: "Kbd",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Hiển thị tổ hợp phím cho chuyên viên QLVB và hướng dẫn điều hướng WCAG.",
+    descriptionEn: "Keyboard shortcut indicator.",
+    kind: "ui",
+    code: `<Kbd>Tab</Kbd>`,
+    render: () => (
+      <div className="flex items-center gap-2 text-xs">
+        <span>Điều hướng bàn phím:</span>
+        <Kbd>Tab</Kbd>
+        <Kbd>Shift</Kbd>+<Kbd>Tab</Kbd>
+        <Kbd>Ctrl</Kbd>+<Kbd>P</Kbd>
+      </div>
+    ),
+  },
+  {
+    slug: "label",
+    titleVi: "Label (Nhãn Trường Bắt buộc)",
+    titleEn: "Label",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Nhãn biểu mẫu hỗ trợ dấu sao đỏ bắt buộc chuẩn tiếp cận.",
+    descriptionEn: "Form label with required asterisk.",
+    kind: "ui",
+    code: `<Label required>Số định danh cá nhân (CCCD)</Label>`,
+    render: () => <Label required>Số định danh cá nhân (CCCD 12 chữ số)</Label>,
+  },
+  {
+    slug: "otp-input",
+    titleVi: "OTP Input (Mã Xác thực VNeID 6 số)",
+    titleEn: "OTP Input",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô nhập 6 chữ số OTP hỗ trợ dán tự động và nhảy ô bằng bàn phím.",
+    descriptionEn: "6-digit SMS/VNeID OTP input with paste and keyboard navigation.",
+    kind: "ui",
+    code: `<OtpInput length={6} value="482910" />`,
+    render: () => <OtpInput length={6} value="482910" />,
+  },
+  {
+    slug: "pagination",
+    titleVi: "Pagination (Phân trang Văn bản)",
+    titleEn: "Pagination",
+    groupVi: "Điều hướng",
+    groupEn: "Navigation",
+    descriptionVi: "Điều hướng phân trang rõ nét cho kho văn bản pháp quy và danh sách hồ sơ.",
+    descriptionEn: "Accessible numeric pagination.",
+    kind: "ui",
+    code: `<Pagination page={2} totalPages={5} onPageChange={setPage} />`,
+    render: () => <PaginationDemo />,
+  },
+  {
+    slug: "popover",
+    titleVi: "Popover (Hộp Thông tin Nổi)",
+    titleEn: "Popover",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Bảng nổi chuẩn @base-ui/react hiển thị hướng dẫn tra cứu nhanh.",
+    descriptionEn: "Floating accessible popover built on @base-ui/react.",
+    kind: "ui",
+    code: `<Popover trigger={<Button variant="outline">Hướng dẫn</Button>} title="Tra cứu mã">...</Popover>`,
+    render: () => (
+      <Popover
+        trigger={<Button variant="outline" size="sm">Xem cấu trúc mã hồ sơ</Button>}
+        title="Cấu trúc mã H29.26-004821"
+      >
+        H29 là mã đơn vị tiếp nhận, 26 là năm 2026 và 004821 là số thứ tự hồ sơ trong năm.
+      </Popover>
+    ),
+  },
+  {
+    slug: "progress",
+    titleVi: "Progress (Thanh Tiến độ Tín chỉ / SLA)",
+    titleEn: "Progress",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Thanh tiến độ theo dõi tỷ lệ hoàn thành tín chỉ hoặc thời hạn giải quyết hồ sơ.",
+    descriptionEn: "Accessible progress bar built on @base-ui/react.",
+    kind: "ui",
+    code: `<Progress value={84} label="Tín chỉ tích lũy (109/130 TC)" />`,
+    render: () => <Progress value={84} label="Tín chỉ hoàn thành (109/130 TC)" />,
+  },
+  {
+    slug: "radio-group",
+    titleVi: "Radio Group (Lựa chọn Đơn)",
+    titleEn: "Radio Group",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Nhóm nút chọn đơn rõ ràng kiểu GOV.UK kèm mô tả gợi ý từng phương án.",
+    descriptionEn: "GOV.UK-style radio choice list built on @base-ui/react.",
+    kind: "ui",
+    code: `<RadioGroup defaultValue="online" options={[{ value: "online", label: "Nhận bản ký số" }]} />`,
+    render: () => (
+      <RadioGroup
+        defaultValue="online"
+        options={[
+          { value: "online", label: "Nhận bản điện tử ký số CA", hint: "Miễn phí, có ngay khi lãnh đạo ký" },
+          { value: "post", label: "Nhận bản giấy qua Bưu chính công ích", hint: "Giao tận địa chỉ đăng ký" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "resizable",
+    titleVi: "Resizable (Chia Khung Điều chỉnh)",
+    titleEn: "Resizable",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Khung chia đôi kéo giãn cho màn hình xem văn bản NĐ30 song song luồng trình ký.",
+    descriptionEn: "Adjustable split-pane layout for document viewing and metadata.",
+    kind: "ui",
+    code: `<Resizable left={<div>Danh sách công văn</div>} right={<div>Nội dung NĐ30</div>} />`,
+    render: () => (
+      <Resizable
+        left={<div className="text-xs"><strong>Văn bản đến:</strong> 428/QĐ-ĐHQGHN</div>}
+        right={<div className="text-xs text-[var(--gov-muted)]">Kéo thanh giữa hoặc dùng phím mũi tên để điều chỉnh tỷ lệ.</div>}
+      />
+    ),
+  },
+  {
+    slug: "scroll-area",
+    titleVi: "Scroll Area (Vùng Cuộn Văn bản)",
+    titleEn: "Scroll Area",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Khung cuộn tinh gọn cho điều khoản pháp quy và đề cương môn học dài.",
+    descriptionEn: "Accessible scroll container built on @base-ui/react.",
+    kind: "ui",
+    code: `<ScrollArea className="h-28">...</ScrollArea>`,
+    render: () => (
+      <ScrollArea className="h-28 text-xs text-[var(--gov-muted)] space-y-2">
+        <p><strong>Điều 1.</strong> Phạm vi điều chỉnh của Nghị định 30/2020/NĐ-CP về công tác văn thư.</p>
+        <p><strong>Điều 2.</strong> Đối tượng áp dụng tại cơ quan nhà nước và đơn vị sự nghiệp công lập.</p>
+        <p><strong>Điều 3.</strong> Giá trị pháp lý của văn bản điện tử có chữ ký số hợp lệ.</p>
+      </ScrollArea>
+    ),
+  },
+  {
+    slug: "secret-field",
+    titleVi: "Secret Field (Số CCCD / Mã Bảo mật)",
+    titleEn: "Secret Field",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ẩn che số định danh cá nhân CCCD hoặc mã PIN ký số kèm nút hiện/chép an toàn.",
+    descriptionEn: "Masked citizen ID or signing token field with reveal and copy.",
+    kind: "ui",
+    code: `<SecretField label="Số CCCD gắn chip" value="001098014529" />`,
+    render: () => <SecretField label="Số CCCD gắn chip" value="001098014529" />,
+  },
+  {
+    slug: "select",
+    titleVi: "Select (Danh sách Chọn)",
+    titleEn: "Select",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Danh sách chọn chuẩn @base-ui/react cho học kỳ, đơn vị hành chính và loại văn bản.",
+    descriptionEn: "Accessible dropdown select built on @base-ui/react.",
+    kind: "ui",
+    code: `<Select options={[{ value: "hk1", label: "Học kỳ I — 2026–2027" }]} />`,
+    render: () => (
+      <Select
+        ariaLabel="Chọn học kỳ"
+        options={[
+          { value: "hk1", label: "Học kỳ I — Năm học 2026–2027" },
+          { value: "hk2", label: "Học kỳ II — Năm học 2026–2027" },
+          { value: "he", label: "Học kỳ Hè 2027" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "separator",
+    titleVi: "Separator (Đường phân cách & Kẻ đôi NĐ30)",
+    titleEn: "Separator",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Đường kẻ mảnh và đường kẻ đôi hành chính 3px chuẩn thể thức văn bản.",
+    descriptionEn: "Horizontal/vertical divider with Decree 30 double-rule option.",
+    kind: "ui",
+    code: `<Separator double />`,
+    render: () => (
+      <div className="space-y-3 text-xs">
+        <div>Đường kẻ đơn chuẩn giao diện</div>
+        <Separator />
+        <div>Đường kẻ đôi hành chính (Nghị định 30)</div>
+        <Separator double />
+      </div>
+    ),
+  },
+  {
+    slug: "sheet",
+    titleVi: "Sheet (Bảng Trượt Cạnh)",
+    titleEn: "Sheet",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Khung trượt cạnh phải xem chi tiết tài liệu đính kèm hoặc lịch sử xử lý.",
+    descriptionEn: "Side inspection sheet built on @base-ui/react.",
+    kind: "ui",
+    code: `<Sheet trigger={<Button>Xem đính kèm</Button>} title="Thành phần hồ sơ">...</Sheet>`,
+    render: () => (
+      <Sheet
+        trigger={<Button variant="outline" size="sm">Mở bảng trượt chi tiết</Button>}
+        title="Hồ sơ đính kèm H29.26-004821"
+        description="Đã kiểm tra chữ ký số hợp lệ"
+      >
+        <p className="text-sm text-[var(--gov-muted)]">1. Tờ khai đề nghị cấp bản sao (PDF). 2. Căn cước công dân xác thực VNeID.</p>
+      </Sheet>
+    ),
+  },
+  {
+    slug: "skeleton",
+    titleVi: "Skeleton (Khung Chờ Tải)",
+    titleEn: "Skeleton",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Khung chờ dữ liệu nhẹ nhàng, tự tắt hiệu ứng khi bật chế độ Giảm chuyển động.",
+    descriptionEn: "Accessible loading skeleton respecting reduced motion.",
+    kind: "ui",
+    code: `<Skeleton className="h-4 w-3/4" />`,
+    render: () => (
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-4/5" />
+      </div>
+    ),
+  },
+  {
+    slug: "slider",
+    titleVi: "Slider (Thanh Trượt Số lượng)",
+    titleEn: "Slider",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Thanh trượt chuẩn @base-ui/react để ước tính số tín chỉ học phí hoặc ngày SLA.",
+    descriptionEn: "Accessible range slider built on @base-ui/react.",
+    kind: "ui",
+    code: `<Slider label="Số tín chỉ đăng ký" min={12} max={24} defaultValue={18} unit=" TC" />`,
+    render: () => <Slider label="Số tín chỉ đăng ký học kỳ" min={12} max={24} defaultValue={18} unit=" TC" />,
+  },
+  {
+    slug: "spinner",
+    titleVi: "Spinner (Chỉ báo Đang tải)",
+    titleEn: "Spinner",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Biểu tượng tải nhẹ kèm thông báo screen-reader aria-live polite.",
+    descriptionEn: "Accessible spinner with polite status announcement.",
+    kind: "ui",
+    code: `<Spinner label="Đang đồng bộ Trục liên thông văn bản..." />`,
+    render: () => <Spinner label="Đang xác thực chứng thư số CA..." />,
+  },
+  {
+    slug: "switch",
+    titleVi: "Switch (Công tắc Bật/Tắt)",
+    titleEn: "Switch",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Công tắc chuẩn @base-ui/react cho tùy chọn nhận SMS và trợ năng.",
+    descriptionEn: "Accessible binary toggle switch built on @base-ui/react.",
+    kind: "ui",
+    code: `<Switch defaultChecked label="Nhận thông báo kết quả qua VNeID & SMS" />`,
+    render: () => (
+      <Switch
+        defaultChecked
+        label="Nhận kết quả điện tử qua VNeID"
+        description="Tự động lưu bản ký số vào Kho dữ liệu công dân"
+      />
+    ),
+  },
+  {
+    slug: "table",
+    titleVi: "Table (Bảng Dữ liệu Chuẩn mực)",
+    titleEn: "Table",
+    groupVi: "Hiển thị & Bố cục",
+    groupEn: "Display & Layout",
+    descriptionVi: "Bảng HTML nguyên bản độ rõ cao, chữ số thẳng cột tabular-nums, không tràn ngang.",
+    descriptionEn: "Clean authoritative table primitives with tabular numerals.",
+    kind: "ui",
+    code: `<Table><TableHeader>...</TableHeader><TableBody>...</TableBody></Table>`,
+    render: () => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Mã</TableHead>
+            <TableHead>Nội dung</TableHead>
+            <TableHead className="text-right">Hạn xử lý</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-mono font-bold">H29-01</TableCell>
+            <TableCell>Cấp bản sao bằng tốt nghiệp</TableCell>
+            <TableCell className="text-right font-mono">02 ngày</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-mono font-bold">H29-02</TableCell>
+            <TableCell>Xác nhận sinh viên vay vốn</TableCell>
+            <TableCell className="text-right font-mono">04 giờ</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    ),
+  },
+  {
+    slug: "tabs",
+    titleVi: "Tabs (Thẻ Phân mục)",
+    titleEn: "Tabs",
+    groupVi: "Điều hướng",
+    groupEn: "Navigation",
+    descriptionVi: "Thanh chuyển phân mục chuẩn @base-ui/react với đường nhấn chân đậm dễ nhận diện.",
+    descriptionEn: "Accessible tabbed navigation built on @base-ui/react.",
+    kind: "ui",
+    code: `<Tabs items={[{ value: "a", label: "Văn bản đến", content: "..." }]} />`,
+    render: () => (
+      <Tabs
+        items={[
+          { value: "in", label: "Văn bản đến (12)", content: <p className="text-xs text-[var(--gov-muted)]">Hiển thị công văn đến từ Bộ GD&ĐT và các đơn vị trực thuộc.</p> },
+          { value: "out", label: "Văn bản đi (8)", content: <p className="text-xs text-[var(--gov-muted)]">Các Quyết định, Thông báo đã ký số CA phát hành trong tuần.</p> },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "tag-input",
+    titleVi: "Tag Input (Nhập Nơi nhận / Từ khóa)",
+    titleEn: "Tag Input",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô nhập danh sách Nơi nhận văn bản Nghị định 30 hoặc từ khóa đề tài nghiên cứu.",
+    descriptionEn: "Accessible tag input for Decree 30 distribution lists.",
+    kind: "ui",
+    code: `<TagInput initialTags={["Ban Giám hiệu", "Phòng Đào tạo", "Lưu: VT"]} />`,
+    render: () => <TagInput initialTags={["Ban Giám hiệu", "Phòng Đào tạo", "Lưu: VT"]} />,
+  },
+  {
+    slug: "textarea",
+    titleVi: "Textarea (Vùng Soạn nội dung)",
+    titleEn: "Textarea",
+    groupVi: "Biểu mẫu",
+    groupEn: "Forms",
+    descriptionVi: "Ô soạn nhiều dòng cho trích yếu công văn, kiến nghị công dân và nhận xét thẩm định.",
+    descriptionEn: "Multi-line accessible textarea.",
+    kind: "ui",
+    code: `<Textarea rows={3} placeholder="Nhập trích yếu văn bản..." />`,
+    render: () => (
+      <Textarea
+        rows={2}
+        aria-label="Trích yếu nội dung"
+        defaultValue="Về việc triển khai chuẩn giao diện tiếp cận WCAG 2.2 AA/AAA trên Cổng dịch vụ công."
+      />
+    ),
+  },
+  {
+    slug: "toast",
+    titleVi: "Toast (Thông báo Xác nhận Tức thì)",
+    titleEn: "Toast",
+    groupVi: "Phản hồi",
+    groupEn: "Feedback",
+    descriptionVi: "Thẻ thông báo vùng sống (aria-live) khi lưu nháp, nộp hồ sơ hoặc ký số thành công.",
+    descriptionEn: "Accessible live-region notification toast.",
+    kind: "ui",
+    code: `<Toast variant="success" title="Đã tiếp nhận hồ sơ H29.26-004821" />`,
+    render: () => (
+      <Toast
+        variant="success"
+        title="Đã tiếp nhận hồ sơ H29.26-004821"
+        description="Phiếu hẹn điện tử đã gửi về ứng dụng VNeID của công dân."
+      />
+    ),
+  },
+  {
+    slug: "toggle-group",
+    titleVi: "Toggle Group (Nhóm Chọn phân đoạn)",
+    titleEn: "Toggle Group",
+    groupVi: "Hành động",
+    groupEn: "Actions",
+    descriptionVi: "Nhóm nút chuyển trạng thái cho cỡ chữ A-/A/A+, bộ lọc học kỳ và độ khẩn.",
+    descriptionEn: "Segmented toggle button group.",
+    kind: "ui",
+    code: `<ToggleGroup options={[{ value: "sm", label: "A-" }, { value: "md", label: "A" }, { value: "lg", label: "A+" }]} />`,
+    render: () => (
+      <ToggleGroup
+        defaultValue="md"
+        ariaLabel="Cỡ chữ mẫu"
+        options={[
+          { value: "sm", label: "A- Nhỏ" },
+          { value: "md", label: "A Chuẩn" },
+          { value: "lg", label: "A+ Lớn" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "tooltip",
+    titleVi: "Tooltip (Chú giải Thuật ngữ)",
+    titleEn: "Tooltip",
+    groupVi: "Lớp phủ",
+    groupEn: "Overlays",
+    descriptionVi: "Chú thích ngắn giải nghĩa ký hiệu viết tắt (NĐ30, CA, GPA, CT07) chuẩn @base-ui/react.",
+    descriptionEn: "Accessible tooltip built on @base-ui/react.",
+    kind: "ui",
+    code: `<Tooltip content="Ban Cơ yếu Chính phủ"><Button variant="outline">VGCA</Button></Tooltip>`,
+    render: () => (
+      <Tooltip content="Chứng thực Chữ ký số chuyên dùng Chính phủ (Ban Cơ yếu)">
+        <Button variant="outline" size="sm">Di chuột hoặc Focus: VGCA</Button>
+      </Tooltip>
+    ),
+  },
+];

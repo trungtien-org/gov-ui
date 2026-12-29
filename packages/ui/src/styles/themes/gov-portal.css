@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Theme 01: gov-portal — Cổng Dịch vụ công / Bộ ngành / UBND
+   Signature: National Crimson #B91C1C top bar + Bronze Gold #CA8A04 hairline,
+   clean #F8F9FA canvas, 6px radius, authoritative light elevation.
+   ========================================================================== */
+
+[data-gov-theme="gov-portal"],
+[data-gov-theme="gov-portal"][data-gov-mode="light"] {
+  --gov-font-body: var(--gov-font-sans);
+  --gov-font-heading: var(--gov-font-sans);
+
+  --gov-bg: #F8F9FA;
+  --gov-surface: #FFFFFF;
+  --gov-surface-alt: #F3F4F6;
+  --gov-header-bg: #FEF2F2;
+  --gov-text: #111827;
+  --gov-muted: #4B5563;
+  --gov-border: #D1D5DB;
+  --gov-border-strong: #9CA3AF;
+
+  --gov-primary: #B91C1C;
+  --gov-primary-hover: #991B1B;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #FEF2F2;
+  --gov-secondary: #1E3A8A;
+  --gov-accent: #CA8A04;
+  --gov-accent-soft: #FEF9C3;
+  --gov-accent-fg: #713F12;
+  --gov-link: #B91C1C;
+
+  --gov-radius: 6px;
+  --gov-radius-sm: 4px;
+  --gov-radius-lg: 8px;
+  --gov-border-width: 1px;
+  --gov-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+  --gov-btn-ledge: none;
+
+  /* Signature Structural Rule: National crimson top stripe */
+  --gov-card-border-top: 3px solid #B91C1C;
+  --gov-card-border-left: 1px solid var(--gov-border);
+  --gov-card-pad: 1.25rem;
+
+  --gov-focus-outline: 2px solid #B91C1C;
+  --gov-focus-ring: 0 0 0 3px rgba(202, 138, 4, 0.4);
+}
+
+[data-gov-theme="gov-portal"][data-gov-mode="dark"] {
+  --gov-bg: #131112;
+  --gov-surface: #1D191B;
+  --gov-surface-alt: #272225;
+  --gov-header-bg: #2B171A;
+  --gov-text: #F9FAFB;
+  --gov-muted: #D1D5DB;
+  --gov-border: #3F373B;
+  --gov-border-strong: #6B5F65;
+
+  --gov-primary: #DC2626;
+  --gov-primary-hover: #EF4444;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #3B1214;
+  --gov-secondary: #60A5FA;
+  --gov-accent: #EAB308;
+  --gov-accent-soft: #3A2E06;
+  --gov-accent-fg: #FEF08A;
+  --gov-link: #F87171;
+
+  --gov-success: #22C55E;
+  --gov-success-soft: #0F2E1A;
+  --gov-success-fg: #BBF7D0;
+  --gov-warning: #F59E0B;
+  --gov-warning-soft: #332408;
+  --gov-warning-fg: #FDE68A;
+  --gov-danger: #EF4444;
+  --gov-danger-soft: #3B1214;
+  --gov-danger-fg: #FECACA;
+  --gov-info: #38BDF8;
+  --gov-info-soft: #0D293A;
+  --gov-info-fg: #BAE6FD;
+
+  --gov-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --gov-card-border-top: 3px solid #DC2626;
+  --gov-card-border-left: 1px solid var(--gov-border);
+}
+
+/* Subtle bronze gold accent line under gov-portal header bars */
+[data-gov-theme="gov-portal"] .gov-card-header-surface {
+  border-bottom: 2px solid var(--gov-accent);
+}

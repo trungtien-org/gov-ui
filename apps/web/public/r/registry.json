@@ -1,0 +1,1951 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "gov-ui",
+  "homepage": "https://trungtien-org.github.io/gov-ui",
+  "items": [
+    {
+      "name": "gov-styles",
+      "type": "registry:style",
+      "title": "Gov UI Styles & 5 Institutional Themes",
+      "description": "Core --gov-* CSS tokens, citizen font scale (A-/A/A+), high contrast, @media print A4 Decree 30 rules, and all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc) in Light & Dark modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gov-ui/styles/tokens.css",
+          "type": "registry:file",
+          "target": "src/styles/tokens.css"
+        },
+        {
+          "path": "gov-ui/styles/themes/gov-portal.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/gov-portal.css"
+        },
+        {
+          "path": "gov-ui/styles/themes/university.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/university.css"
+        },
+        {
+          "path": "gov-ui/styles/themes/admin-ops.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/admin-ops.css"
+        },
+        {
+          "path": "gov-ui/styles/themes/civic-aaa.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/civic-aaa.css"
+        },
+        {
+          "path": "gov-ui/styles/themes/decree-doc.css",
+          "type": "registry:file",
+          "target": "src/styles/themes/decree-doc.css"
+        },
+        {
+          "path": "gov-ui/styles/index.css",
+          "type": "registry:file",
+          "target": "src/styles/index.css"
+        }
+      ]
+    },
+    {
+      "name": "gov-provider",
+      "type": "registry:ui",
+      "title": "GovProvider & Citizen Accessibility Context",
+      "description": "Context provider managing data-gov-theme, data-gov-mode, data-gov-scale (sm/md/lg), highContrast, reducedMotion, and scoped stages (target='self').",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "gov-styles"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/lib/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "gov-ui/lib/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "gov-ui/provider/GovProvider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gov-icons",
+      "type": "registry:ui",
+      "title": "Gov Civic & Academic Icons (68 × 24x24)",
+      "description": "68 custom civic, government, legal Decree 30, and university vector SVG icons with GOV_ICONS map, GOV_ICON_NAMES array, and VI/EN category metadata.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gov-ui/icons/GovIcon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "gov-ui/icons/index.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accessible collapsible FAQ and administrative guidance accordion built on @base-ui/react.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action Button",
+      "description": "Stateful async action button with pending, success, and error feedback for form submissions and digital signing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Modal confirmation dialog built on @base-ui/react for irreversible administrative approvals and withdrawals.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Accessible government and university callout banner with left accent stripe and semantic ARIA roles.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "title": "Animated Number",
+      "description": "Tabular numeric KPI counter respecting reduced-motion preferences for transparency dashboards and academic stats.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:ui",
+      "title": "Announcement Bar",
+      "description": "Dismissible institutional top alert bar for urgent public advisories, admission deadlines, or scheduled maintenance.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/announcement-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Accessible institutional user avatar with initials fallback for faculty, officials, and students.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "High-contrast institutional status badge for urgent dispatches (HỎA TỐC, KHẨN), dossier statuses, and academic classifications.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Accessible hierarchical breadcrumb trail (GOV.UK / DSFR Fil d'Ariane style) for deep public service and faculty portals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Authoritative public-sector button with WCAG AA/AAA focus rings, GOV.UK 3D ledge in civic-aaa, and institutional variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Vietnamese-ready monthly date selector for appointment booking, exam dates, and decree effective dates.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Structurally adaptive institutional container: crimson top bar in gov-portal, 4px navy left stripe in university, shaded compact slate header in admin-ops, 2px black frame in civic-aaa, and double-ruled A4 sheet in decree-doc.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Accessible keyboard-navigable slide deck for university campus bulletins and public service guides.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible large-target checkbox built on @base-ui/react for declaration agreements and dossier checklists.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Monospace code and CLI command block with one-click copy button and accessible label.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Expandable disclosure section built on @base-ui/react (GOV.UK Details / USWDS disclosure pattern).",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable institutional autocomplete selector for provinces, wards, academic majors, and procedure codes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command Menu",
+      "description": "Keyboard-first quick search palette (Ctrl+K) for finding public services, decrees, and academic records.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click / keyboard action menu for administrative document lists and dossier tables.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Tabular SLA and admission deadline countdown timer for dossier processing and exam windows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Accessible Vietnamese date picker combining formatted dd/mm/yyyy display with interactive calendar popup.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "calendar"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Accessible modal dialog built on @base-ui/react for official detail views, decree previews, and confirmation forms.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Bottom or side slide-over drawer built on @base-ui/react for mobile service filters and quick dossier inspection.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Accessible action dropdown menu built on @base-ui/react for official portal toolbars and user menus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "error-summary",
+      "type": "registry:ui",
+      "title": "Error Summary (GOV.UK)",
+      "description": "GOV.UK WCAG 2.2 AAA form error summary box that auto-focuses on validation errors and links directly to each invalid field.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/error-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Accessible dossier attachment upload zone supporting PDF/DOCX/XML signed document verification.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/file-dropzone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "GOV.UK-inspired form field wrapper with label, hint text, inline error message, and left error bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/form-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press-and-hold confirmation button for high-impact government actions such as revoking a certificate or issuing a decree.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Accessible glossary and department contact preview card triggered by hover or keyboard focus.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "Accessible square icon-only button requiring an aria-label for institutional toolbars.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/icon-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Compound input container with prefix/suffix addons such as currency (VNĐ), official domain (.gov.vn), or lookup buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Accessible form text input with clear borders, Vietnamese IME compatibility, and invalid state indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard shortcut indicator badge for admin-ops workflows and WCAG keyboard guidance.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form field label with optional required indicator for government and academic forms.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "6-digit SMS/VNeID one-time password input with paste support and auto-advance keyboard navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Accessible numeric pagination control for public document repositories, notices, and administrative tables.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Accessible floating panel built on @base-ui/react for inline verification info and filter menus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Accessible institutional progress bar built on @base-ui/react for credit completion and dossier SLA tracking.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Accessible radio choice list built on @base-ui/react for GOV.UK-style citizen declaration questions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Adjustable split-pane container for side-by-side Decree 30 document viewing and QLVB routing metadata.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Accessible scrollable container built on @base-ui/react for long legal decrees and academic syllabi.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "secret-field",
+      "type": "registry:ui",
+      "title": "Secret Field",
+      "description": "Masked citizen ID (CCCD), CA signing PIN, or API key field with accessible show/hide and copy buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/secret-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible native-clarity dropdown select built on @base-ui/react for administrative jurisdictions, semesters, and document types.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Horizontal or vertical structural divider supporting administrative double-rule variant.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Side inspection panel built on @base-ui/react for viewing dossier attachments and component JSX code.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Accessible loading placeholder respecting reduced-motion settings.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Accessible numeric range slider built on @base-ui/react for tuition estimators, credit filters, and contrast audits.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Accessible loading indicator with polite screen-reader announcement.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible binary toggle built on @base-ui/react for high-contrast mode, SMS notifications, and e-dossier preferences.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Clean authoritative HTML table primitives with tabular numerals, shaded institutional headers, and horizontal overflow protection.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Accessible tabbed navigation built on @base-ui/react for portal sections, semester records, and dispatch queues.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Accessible keyword/recipient tag input for Decree 30 distribution lists (Nơi nhận) and research keywords.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line accessible text area for citizen petitions, official dispatches, and academic remarks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Accessible live-region notification toast for dossier submission receipts and digital signature confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Accessible segmented toggle group for font scale (A-/A/A+), semester selection, and dispatch priority filters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Accessible tooltip built on @base-ui/react for explaining administrative acronyms and toolbar actions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "academic-schedule-grid",
+      "type": "registry:block",
+      "title": "Academic Schedule Grid",
+      "description": "University weekly timetable and exam schedule organized by period, room, course code, and lecturer with Teaching/Exam view switcher.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/academic-schedule-grid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "ai-agent-card",
+      "type": "registry:block",
+      "title": "Public Service & Academic AI Agent Card",
+      "description": "Transparent institutional AI assistant card for procedure guidance and student academic advising with citations and disclaimer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/ai-agent-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "Portal App Shell",
+      "description": "Authoritative government and university application frame with sidebar navigation, masthead, and main workspace region.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/app-shell.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audio-notice-player",
+      "type": "registry:block",
+      "title": "Accessible Audio Notice Player",
+      "description": "Assistive audio bulletin reader supporting visually impaired citizens with play/pause, speed control, and synchronized transcript.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/audio-notice-player.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "audit-log-terminal",
+      "type": "registry:block",
+      "title": "Security & Audit Log Terminal",
+      "description": "Read-only high-clarity system audit log viewer for CA signature verification, VNeID logins, and Decree 30 dispatch integrity.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/audit-log-terminal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "check-answers",
+      "type": "registry:block",
+      "title": "Check Answers Summary List (GOV.UK)",
+      "description": "GOV.UK Check Answers review pattern displaying declared citizen/student data with inline Change actions before final official submission.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/check-answers.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "citizen-feedback-card",
+      "type": "registry:block",
+      "title": "Citizen Feedback Card",
+      "description": "Public petition submission and 5-level citizen satisfaction evaluation form with receipt confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card",
+        "form-field",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/citizen-feedback-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "control-center",
+      "type": "registry:block",
+      "title": "Accessibility & System Control Center",
+      "description": "Quick settings panel controlling font scale (A-/A/A+), Light/Dark mode, high contrast, reduced motion, and A4 print preview.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "card",
+        "switch",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/control-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-flow",
+      "type": "registry:block",
+      "title": "ISO / One-Stop Data Flow",
+      "description": "Interactive ISO 9001 and One-Stop Public Service workflow diagram illustrating SLA steps, actors, and routing transitions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/data-flow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "Enterprise-grade institutional data table with search filter, column sorting, multi-row selection, pagination, and CSV export.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "input",
+        "pagination",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/data-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "department-directory",
+      "type": "registry:block",
+      "title": "Department & Faculty Directory",
+      "description": "Searchable directory of University Faculties, Research Institutes, Administrative Departments, and One-Stop Offices with room, hotline, and hours.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/department-directory.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "digital-signature-badge",
+      "type": "registry:block",
+      "title": "Digital Signature Badge (CA)",
+      "description": "Official red-bordered CA digital signature verification stamp showing authority (Ban Cơ yếu / VNPT-CA), signer, timestamp, and validity status.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/digital-signature-badge.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dossier-status-tracker",
+      "type": "registry:block",
+      "title": "Dossier Status Tracker",
+      "description": "Public one-stop dossier code lookup with instant status progress, SLA due date, and handling department.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "input",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/dossier-status-tracker.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "dossier-timeline",
+      "type": "registry:block",
+      "title": "Dossier Timeline",
+      "description": "Official vertical routing history for administrative dispatches and student dossiers (Receive, Process, Sign, Issue).",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/dossier-timeline.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "execution-trace",
+      "type": "registry:block",
+      "title": "AI & Rule Verification Trace",
+      "description": "Transparent step-by-step execution trace showing legal rule lookup, database verification, and compliance checks for public AI assistants.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/execution-trace.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "export-panel",
+      "type": "registry:block",
+      "title": "Official Report Export Panel",
+      "description": "Multi-format export panel for downloading administrative reports and academic data as PDF A4, CSV, JSON, or JSX.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/export-panel.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "fee-schedule-table",
+      "type": "registry:block",
+      "title": "Fee & Tuition Schedule Table",
+      "description": "Transparent administrative fee and university credit tuition table with interactive credit calculator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "card",
+        "slider",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/fee-schedule-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "focus-timer",
+      "type": "registry:block",
+      "title": "Exam & SLA Focus Timer",
+      "description": "Interactive session timer for online university exams, thesis defenses, and one-stop counter SLA intervals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/focus-timer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "folder-deck",
+      "type": "registry:block",
+      "title": "Electronic Archive Folder Deck",
+      "description": "Archival dossier folder grid organized by academic year or administrative term with document count and status.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/folder-deck.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "full-chat",
+      "type": "registry:block",
+      "title": "Citizen & Student Support Chat",
+      "description": "Interactive online support channel connecting citizens/students with one-stop officers or AI advisors.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/full-chat.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "gov-chart",
+      "type": "registry:block",
+      "title": "Gov Statistics Chart",
+      "description": "Accessible zero-dependency SVG bar and line chart for administrative dossier volume and university admissions statistics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/gov-chart.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "gov-identifier",
+      "type": "registry:block",
+      "title": "Government & University Identifier Footer",
+      "description": "USWDS/VN-inspired parent agency identifier footer displaying managing authority, mandatory accessibility/privacy links, and citizen hotline.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/gov-identifier.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "gov-metric-grid",
+      "type": "registry:block",
+      "title": "Government Transparency Metric Grid",
+      "description": "Public transparency KPI dashboard showing on-time dossier resolution rate (99.4%), satisfaction score, digital signatures issued, and average turnaround.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "animated-number",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/gov-metric-grid.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "gov-theme-bar",
+      "type": "registry:block",
+      "title": "Gov Institutional Theme Bar",
+      "description": "Interactive control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale (A-/A/A+).",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/gov-theme-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Dossier Kanban Board",
+      "description": "Interactive multi-column dossier and dispatch processing board allowing officials to advance items across workflow stages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/kanban-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "leaderboard",
+      "type": "registry:block",
+      "title": "PAR Index & Faculty Leaderboard",
+      "description": "Public Administration Reform (PAR Index) and Faculty/Institute performance ranking table with proportional score bars.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/leaderboard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Institutional Notification Center",
+      "description": "Inbox for signed dispatches, academic deadline alerts, and dossier updates with mark-all-read state.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/notification-center.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "official-banner",
+      "type": "registry:block",
+      "title": "Official Government & University Banner",
+      "description": "USWDS/SGDS-inspired official agency masthead banner with .gov.vn/.edu.vn HTTPS verification panel, A-/A/A+ citizen font scale controls, and VI/EN toggle.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/official-banner.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "official-document-viewer",
+      "type": "registry:block",
+      "title": "Official Document Viewer (Nghị định 30)",
+      "description": "Authentic Vietnamese administrative document viewer compliant with Decree 30/2020/ND-CP: National Title, Motto, Agency Header, Doc Number, Subject, Body, Recipients, CA Digital Signature & Print A4.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "digital-signature-badge"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/official-document-viewer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "official-notice-board",
+      "type": "registry:block",
+      "title": "Official Notice Board",
+      "description": "Public agency and university bulletin board with HỎA TỐC, KHẨN, and MỚI priority badges, document numbers, and category filters.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/official-notice-board.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "palette-picker",
+      "type": "registry:block",
+      "title": "Institutional Theme & Contrast Picker",
+      "description": "Visual token swatch inspector comparing the 5 institutional themes and their verified WCAG contrast pairs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/palette-picker.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "portal-404",
+      "type": "registry:block",
+      "title": "Official Portal 404 Page",
+      "description": "GOV.UK-inspired 404 page with plain-language guidance, procedure search box, and public hotline.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/portal-404.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "project-checklist",
+      "type": "registry:block",
+      "title": "Mandatory Dossier Checklist",
+      "description": "Interactive checklist verifying mandatory public-service documents or graduation requirements with completion progress.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "card",
+        "checkbox",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/project-checklist.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:block",
+      "title": "Administrative Prompt & Dispatch Template Library",
+      "description": "Reusable template catalog for drafting Decree 30 official dispatches, academic petitions, and citizen guidance queries.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/prompt-library.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "public-service-wizard",
+      "type": "registry:block",
+      "title": "Public Service Wizard",
+      "description": "4-step online administrative dossier submission flow (Select Procedure, Declaration, Attachments, Confirmation) with GOV.UK ErrorSummary and receipt code generation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "error-summary",
+        "file-dropzone",
+        "form-field",
+        "input",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/public-service-wizard.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:block",
+      "title": "Public Consultation Questionnaire",
+      "description": "Structured policy consultation and student course evaluation survey with clear radio choices and submission summary.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/questionnaire.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "stat-bar",
+      "type": "registry:block",
+      "title": "Institutional Stat Bar",
+      "description": "Compact horizontal executive KPI strip for top-of-page transparency reporting.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/stat-bar.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "student-transcript-table",
+      "type": "registry:block",
+      "title": "Student Transcript Table",
+      "description": "Vietnamese university credit transcript calculating 10-point scores, letter grades (A+ to F), 4.0 GPA, total credits, and academic standing in real time.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/student-transcript-table.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-decree-composer",
+      "type": "registry:block",
+      "title": "Decree 30 & CA Signature Studio",
+      "description": "Interactive studio for composing official Vietnamese administrative documents per Decree 30/2020/ND-CP with live A4 preview, CA signature badge, and print-to-PDF export.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "button",
+        "card",
+        "form-field",
+        "input",
+        "select",
+        "textarea",
+        "official-document-viewer"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/studio-decree-composer.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-service-workflow",
+      "type": "registry:block",
+      "title": "One-Stop Public Service Workflow Studio",
+      "description": "Interactive builder for configuring public-service procedure steps, mandatory dossier checklists, SLA deadlines, and exporting live JSON/JSX specs.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "code-block",
+        "form-field",
+        "input",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/studio-service-workflow.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "studio-wcag-audit",
+      "type": "registry:block",
+      "title": "WCAG 2.2 AAA & Citizen Accessibility Studio",
+      "description": "Interactive WCAG 2.2 AA/AAA contrast ratio calculator, citizen font scale tester (A-/A/A+), and GOV.UK #FFDD00 keyboard focus simulator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/studio-wcag-audit.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-document-management",
+      "type": "registry:block",
+      "title": "Document Management & Operations Template (QLVB)",
+      "description": "Full-density internal Government & University Document Operations workspace combining Incoming/Outgoing Dispatch Table, Kanban Routing, Decree 30 A4 Viewer, CA Signature, and Audit Trail.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "tabs",
+        "audit-log-terminal",
+        "data-table",
+        "dossier-timeline",
+        "kanban-board",
+        "official-document-viewer"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/template-document-management.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-public-service-portal",
+      "type": "registry:block",
+      "title": "Public Service Portal Template",
+      "description": "Complete interactive e-Government Public Service Portal combining Official Banner, Transparency Metrics, Online 4-Step Wizard, Dossier Tracker, Citizen Feedback, and Agency Identifier.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "tabs",
+        "citizen-feedback-card",
+        "dossier-status-tracker",
+        "gov-identifier",
+        "gov-metric-grid",
+        "official-banner",
+        "official-notice-board",
+        "public-service-wizard"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/template-public-service-portal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "template-university-portal",
+      "type": "registry:block",
+      "title": "University Student & Academic Portal Template",
+      "description": "Complete Vietnamese University Student Portal integrating Academic Timetable, Live 4.0/10.0 GPA Transcript, Credit Tuition Schedule, and AI Academic Advisor.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "avatar",
+        "badge",
+        "tabs",
+        "academic-schedule-grid",
+        "ai-agent-card",
+        "department-directory",
+        "fee-schedule-table",
+        "official-banner",
+        "student-transcript-table"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/template-university-portal.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "uptime-heatmap",
+      "type": "registry:block",
+      "title": "Portal SLA Uptime Heatmap",
+      "description": "90-day public portal availability and SLA monitoring strip for e-Government and University LMS services.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/uptime-heatmap.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "vneid-sso-auth-card",
+      "type": "registry:block",
+      "title": "VNeID & University SSO Auth Card",
+      "description": "Official login card supporting VNeID Level 2 citizen authentication, Official Cadre SSO, and University Student SSO with 6-digit OTP verification.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "button",
+        "card",
+        "form-field",
+        "input",
+        "otp-input",
+        "tabs",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/vneid-sso-auth-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "weather-advisory-card",
+      "type": "registry:block",
+      "title": "Civil Defense & Campus Weather Advisory",
+      "description": "Official weather and natural disaster advisory card for municipal civil defense and university campus announcements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "gov-provider",
+        "badge",
+        "card",
+        "gov-icons"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/weather-advisory-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    }
+  ]
+}

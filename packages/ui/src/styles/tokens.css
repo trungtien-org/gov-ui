@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Gov UI — Core Design Tokens, Typography, Accessibility & Print A4 System
+   ========================================================================== */
+
+:root {
+  /* Authoritative Standard Typography Stack (100% Vietnamese diacritic safe) */
+  --gov-font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gov-font-serif: "Source Serif 4", "Times New Roman", Georgia, Cambria, serif;
+  --gov-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --gov-font-body: var(--gov-font-sans);
+  --gov-font-heading: var(--gov-font-sans);
+
+  /* Citizen Font Scale (sm=A-, md=A, lg=A+) */
+  --gov-text-scale: 1;
+  --gov-font-size-base: 15px;
+  --gov-line-height-base: 1.6;
+
+  /* Core Neutral & Surface Defaults (overridden by each theme) */
+  --gov-bg: #F8F9FA;
+  --gov-surface: #FFFFFF;
+  --gov-surface-alt: #F3F4F6;
+  --gov-header-bg: #F8F9FA;
+  --gov-text: #111827;
+  --gov-muted: #4B5563;
+  --gov-border: #D1D5DB;
+  --gov-border-strong: #6B7280;
+
+  /* Institutional Brand Tokens */
+  --gov-primary: #B91C1C;
+  --gov-primary-hover: #991B1B;
+  --gov-primary-fg: #FFFFFF;
+  --gov-primary-soft: #FEF2F2;
+  --gov-secondary: #1E3A8A;
+  --gov-accent: #CA8A04;
+  --gov-accent-soft: #FEF9C3;
+  --gov-accent-fg: #713F12;
+  --gov-link: #1D4ED8;
+
+  /* Semantic Status (WCAG AA/AAA verified) */
+  --gov-success: #15803D;
+  --gov-success-soft: #DCFCE7;
+  --gov-success-fg: #14532D;
+  --gov-warning: #B45309;
+  --gov-warning-soft: #FEF3C7;
+  --gov-warning-fg: #78350F;
+  --gov-danger: #B91C1C;
+  --gov-danger-soft: #FEE2E2;
+  --gov-danger-fg: #7F1D1D;
+  --gov-info: #0369A1;
+  --gov-info-soft: #E0F2FE;
+  --gov-info-fg: #0C4A6E;
+
+  /* Structural Geometry */
+  --gov-radius: 6px;
+  --gov-radius-sm: 4px;
+  --gov-radius-lg: 8px;
+  --gov-border-width: 1px;
+  --gov-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
+  --gov-shadow-lg: 0 10px 25px rgba(17, 24, 39, 0.12);
+  --gov-btn-ledge: none;
+
+  /* Card Structural Signatures (customized per theme) */
+  --gov-card-border-top: var(--gov-border-width) solid var(--gov-border);
+  --gov-card-border-left: var(--gov-border-width) solid var(--gov-border);
+  --gov-card-pad: 1.25rem;
+
+  /* Focus Ring (accessible baseline, upgraded to GOV.UK yellow in civic-aaa) */
+  --gov-focus-bg: transparent;
+  --gov-focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.35);
+  --gov-focus-outline: 2px solid var(--gov-primary);
+  --gov-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Font Scale Modifiers (A- / A / A+) */
+[data-gov-scale="sm"] {
+  --gov-text-scale: 0.92;
+  font-size: 14px;
+}
+
+[data-gov-scale="md"] {
+  --gov-text-scale: 1;
+  font-size: 16px;
+}
+
+[data-gov-scale="lg"] {
+  --gov-text-scale: 1.14;
+  font-size: 18px;
+}
+
+/* High Contrast Overlay */
+[data-gov-contrast="high"] {
+  --gov-border: var(--gov-text);
+  --gov-border-strong: var(--gov-text);
+  --gov-border-width: 2px;
+  --gov-muted: var(--gov-text);
+}
+
+/* Reduced Motion */
+[data-gov-reduced-motion="true"],
+[data-gov-reduced-motion="true"] * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Base Document Defaults */
+html,
+body {
+  background-color: var(--gov-bg);
+  color: var(--gov-text);
+  font-family: var(--gov-font-body);
+  line-height: var(--gov-line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Scoped Stage for Side-by-Side Theme Cards */
+.gov-scoped-stage {
+  background-color: var(--gov-bg);
+  color: var(--gov-text);
+  font-family: var(--gov-font-body);
+  line-height: var(--gov-line-height-base);
+}
+
+/* Authoritative Tabular Numerals for Dossier Codes, Student IDs, GPA & Fees */
+.gov-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible Focus States */
+.gov-focusable:focus-visible,
+[data-gov-theme] button:focus-visible,
+[data-gov-theme] a:focus-visible,
+[data-gov-theme] input:focus-visible,
+[data-gov-theme] select:focus-visible,
+[data-gov-theme] textarea:focus-visible,
+[data-gov-theme] [tabindex]:focus-visible {
+  outline: var(--gov-focus-outline);
+  outline-offset: 2px;
+  box-shadow: var(--gov-focus-ring);
+}
+
+/* Card Structural Surface Classes */
+.gov-card {
+  background-color: var(--gov-surface);
+  color: var(--gov-text);
+  border: var(--gov-border-width) solid var(--gov-border);
+  border-top: var(--gov-card-border-top);
+  border-left: var(--gov-card-border-left);
+  border-radius: var(--gov-radius);
+  box-shadow: var(--gov-shadow);
+}
+
+.gov-card-header-surface {
+  background-color: var(--gov-header-bg);
+  border-bottom: var(--gov-border-width) solid var(--gov-border);
+}
+
+.gov-btn-primary {
+  background-color: var(--gov-primary);
+  color: var(--gov-primary-fg);
+  border: var(--gov-border-width) solid var(--gov-primary);
+  border-radius: var(--gov-radius-sm);
+  box-shadow: var(--gov-btn-ledge);
+  transition: background-color var(--gov-transition), transform var(--gov-transition);
+}
+
+.gov-btn-primary:hover:not(:disabled) {
+  background-color: var(--gov-primary-hover);
+}
+
+.gov-input-surface {
+  background-color: var(--gov-surface);
+  color: var(--gov-text);
+  border: var(--gov-border-width) solid var(--gov-border-strong);
+  border-radius: var(--gov-radius-sm);
+}
+
+/* Decree 30 A4 Sheet Utilities */
+.gov-a4-sheet {
+  background-color: #FFFFFF;
+  color: #111827;
+  font-family: var(--gov-font-serif);
+  border: 1px solid #94A3B8;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Print Styles for Nghị định 30 / A4 Forms */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 20mm 30mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 13pt !important;
+  }
+
+  .gov-no-print,
+  nav,
+  aside,
+  [data-gov-no-print="true"] {
+    display: none !important;
+  }
+
+  .gov-a4-sheet,
+  [data-gov-print-target="true"] {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
