@@ -21,26 +21,26 @@ export interface OfficialDocumentData {
 }
 
 export const SAMPLE_DECREE_DOC: OfficialDocumentData = {
-  parentAgency: "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
-  issuingAgency: "ĐẠI HỌC QUỐC GIA HÀ NỘI",
-  docNumber: "Số: 428/QĐ-ĐHQGHN",
-  placeAndDate: "Hà Nội, ngày 29 tháng 12 năm 2026",
+  parentAgency: "CƠ QUAN CHỦ QUẢN MINH HỌA",
+  issuingAgency: "TRƯỜNG ĐẠI HỌC MINH HỌA (MHU)",
+  docNumber: "Số: 428/QĐ-MHU",
+  placeAndDate: "Địa danh mẫu, ngày 29 tháng 12 năm 2026",
   docType: "QUYẾT ĐỊNH",
-  subject: "Về việc ban hành Quy chuẩn Giao diện Dịch vụ công và Cổng thông tin Đào tạo số",
+  subject: "Về việc ban hành Quy chuẩn Giao diện Dịch vụ công và Cổng thông tin Đào tạo số (Dữ liệu mẫu)",
   paragraphs: [
-    "Căn cứ Nghị định số 30/2020/NĐ-CP ngày 05 tháng 3 năm 2020 của Chính phủ về công tác văn thư;",
+    "Căn cứ thể thức trình bày văn bản hành chính tham chiếu theo Nghị định 30/2020/NĐ-CP;",
     "Căn cứ yêu cầu chuyển đổi số đại học và bảo đảm khả năng tiếp cận thông tin WCAG 2.2 AA/AAA cho sinh viên, giảng viên và công dân;",
-    "Điều 1. Ban hành kèm theo Quyết định này Bộ Quy chuẩn Giao diện Điện tử thống nhất áp dụng trên Cổng Thông tin Sinh viên, Hệ thống Quản lý Văn bản (QLVB) và Bộ phận Một cửa điện tử.",
-    "Điều 2. Quyết định này có hiệu lực kể từ ngày ký. Trưởng các Ban chức năng, Hiệu trưởng các Trường thành viên chịu trách nhiệm thi hành Quyết định này.",
+    "Điều 1. Ban hành kèm theo Quyết định mẫu này Bộ Quy chuẩn Giao diện Điện tử thống nhất áp dụng trên Cổng Thông tin Sinh viên, Hệ thống Quản lý Văn bản (QLVB) và Bộ phận Một cửa điện tử.",
+    "Điều 2. Văn bản này chỉ dùng để minh họa bố cục giao diện gov-ui và không có giá trị pháp lý thực tế.",
   ],
   recipients: [
     "Như Điều 2;",
-    "Bộ Giáo dục và Đào tạo (để b/c);",
+    "Cơ quan Chủ quản Minh họa (để b/c);",
     "Lưu: VT, CNTT.",
   ],
-  signerRole: "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC",
-  signerName: "GS.TS. Nguyễn Hoàng Long",
-  caProvider: "Ban Cơ yếu Chính phủ",
+  signerRole: "KT. HIỆU TRƯỞNG\nPHÓ HIỆU TRƯỞNG",
+  signerName: "GS.TS. Nguyễn Văn Mẫu",
+  caProvider: "Tổ chức Chứng thực Số Mẫu (Demo-CA)",
   signedAt: "29/12/2026 09:42:15 +07:00",
 };
 
@@ -144,7 +144,7 @@ export function OfficialDocumentViewer({
               compact
               signer={doc.signerName}
               organization={doc.issuingAgency}
-              caProvider={doc.caProvider ?? "Ban Cơ yếu Chính phủ"}
+              caProvider={doc.caProvider ?? "Tổ chức Chứng thực Số Mẫu (Demo-CA)"}
               signedAt={doc.signedAt ?? "29/12/2026 09:42:15 +07:00"}
             />
             <div className="text-[13px] font-semibold text-[var(--gov-doc-ink)]">{doc.signerName}</div>

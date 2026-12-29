@@ -6,7 +6,7 @@ import {
   GOV_ICON_NAMES,
   Input,
   type GovIconCategory,
-} from "gov-ui";
+} from "@trungtien-org/gov-ui";
 import type { Locale } from "../i18n";
 
 const CATEGORIES: Array<{ id: "all" | GovIconCategory; vi: string; en: string }> = [
@@ -62,7 +62,7 @@ export function IconsSection({ locale }: { locale: Locale }) {
             aria-label={locale === "vi" ? "Tìm kiếm biểu tượng" : "Search icons"}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={locale === "vi" ? "Tìm biểu tượng (VD: dấu, văn bằng, VNeID)..." : "Search icons..."}
+            placeholder={locale === "vi" ? "Tìm biểu tượng (VD: dấu, văn bằng, SSO)..." : "Search icons..."}
             className="md:max-w-xs"
           />
           <div className="flex flex-wrap gap-1">

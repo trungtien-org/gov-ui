@@ -1,7 +1,7 @@
 {
   "name": "@gov-ui/web",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "gov-ui": "*",
+    "@trungtien-org/gov-ui": "*",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

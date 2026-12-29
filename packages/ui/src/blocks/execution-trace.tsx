@@ -14,7 +14,7 @@ export interface TraceStep {
 }
 
 const DEFAULT_STEPS: TraceStep[] = [
-  { id: "t1", action: "Phân loại thủ tục hành chính", source: "CSDL Quốc gia về TTHC", durationMs: 42, status: "ok" },
+  { id: "t1", action: "Phân loại thủ tục hành chính", source: "CSDL Thủ tục Mẫu", durationMs: 42, status: "ok" },
   { id: "t2", action: "Đối chiếu quy định Nghị định 30/2020/NĐ-CP", source: "Kho Văn bản Pháp quy", durationMs: 85, status: "verified" },
   { id: "t3", action: "Kiểm tra điều kiện miễn lệ phí trực tuyến", source: "Thông tư 226/2016/TT-BTC", durationMs: 31, status: "ok" },
   { id: "t4", action: "Tổng hợp câu trả lời kèm trích dẫn điều khoản", source: "Gov AI Policy Guard", durationMs: 112, status: "verified" },

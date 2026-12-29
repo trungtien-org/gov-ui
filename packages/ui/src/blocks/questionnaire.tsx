@@ -12,7 +12,7 @@ export interface QuestionnaireProps {
 }
 
 export function Questionnaire({ className }: QuestionnaireProps) {
-  const [channel, setChannel] = React.useState("vneid");
+  const [channel, setChannel] = React.useState("sso-demo");
   const [submitted, setSubmitted] = React.useState(false);
 
   return (
@@ -36,7 +36,7 @@ export function Questionnaire({ className }: QuestionnaireProps) {
               value={channel}
               onValueChange={setChannel}
               options={[
-                { value: "vneid", label: "Bản điện tử ký số CA trên VNeID / Cổng DVC", hint: "Nhận ngay sau khi lãnh đạo ký số, miễn phí." },
+                { value: "sso-demo", label: "Bản điện tử ký số CA trên Cổng DVC / SSO Mẫu", hint: "Nhận ngay sau khi lãnh đạo ký số mẫu, miễn phí." },
                 { value: "post", label: "Bưu chính công ích trả tại nhà", hint: "Giao tận địa chỉ đăng ký trong 2–3 ngày." },
                 { value: "counter", label: "Nhận trực tiếp tại Bộ phận Một cửa", hint: "Mang theo giấy hẹn và CCCD." },
               ]}

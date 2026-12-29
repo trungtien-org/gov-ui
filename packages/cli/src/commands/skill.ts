@@ -14,6 +14,8 @@ export function findLocalRegistryDir(cwd: string): string | null {
   const selfDir = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
     path.join(cwd, "apps", "web", "public", "r"),
+    path.resolve(selfDir, "assets", "r"),
+    path.resolve(selfDir, "..", "assets", "r"),
     path.resolve(selfDir, "..", "..", "..", "apps", "web", "public", "r"),
     path.resolve(selfDir, "..", "..", "..", "..", "apps", "web", "public", "r"),
   ];
@@ -27,6 +29,8 @@ export function findSkillsDir(cwd: string): string | null {
   const selfDir = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
     path.join(cwd, "skills"),
+    path.resolve(selfDir, "assets", "skills"),
+    path.resolve(selfDir, "..", "assets", "skills"),
     path.resolve(selfDir, "..", "..", "..", "skills"),
     path.resolve(selfDir, "..", "..", "..", "..", "skills"),
   ];

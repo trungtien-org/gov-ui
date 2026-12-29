@@ -5,47 +5,45 @@ import {
   GovEmblemIcon,
   GovProvider,
   OfficialBanner,
+  Portal404,
   useGov,
   type GovMode,
   type GovScale,
   type GovTheme,
-} from "gov-ui";
+} from "@trungtien-org/gov-ui";
 import { COPY, type Locale, type SectionId } from "./i18n";
+import { buildHref, parseRoute, sectionToPath, type AppRoute } from "./router";
 import { BlocksSection } from "./sections/BlocksSection";
 import { ComponentsSection } from "./sections/ComponentsSection";
+import { DocDetailSection } from "./sections/DocDetailSection";
 import { IconsSection } from "./sections/IconsSection";
 import { OverviewSection } from "./sections/OverviewSection";
+import { ReleasesSection } from "./sections/ReleasesSection";
 import { SkillsMcpSection } from "./sections/SkillsMcpSection";
 import { StudiosSection } from "./sections/StudiosSection";
 import { TemplatesSection } from "./sections/TemplatesSection";
 
-const VALID_TABS: readonly SectionId[] = [
-  "overview",
-  "components",
-  "blocks",
-  "studios",
-  "templates",
-  "icons",
-  "ai",
-];
-
 function readInitialParams(): {
-  tab: SectionId;
+  route: AppRoute;
   theme: GovTheme;
   mode: GovMode;
   lang: Locale;
 } {
   if (typeof window === "undefined") {
-    return { tab: "overview", theme: "gov-portal", mode: "light", lang: "vi" };
+    return {
+      route: { kind: "section", section: "overview" },
+      theme: "gov-portal",
+      mode: "light",
+      lang: "vi",
+    };
   }
   const sp = new URLSearchParams(window.location.search);
-  const rawTab = sp.get("tab") as SectionId | null;
   const rawTheme = sp.get("theme") as GovTheme | null;
   const rawMode = sp.get("mode") as GovMode | null;
   const rawLang = sp.get("lang") as Locale | null;
 
   return {
-    tab: rawTab && VALID_TABS.includes(rawTab) ? rawTab : "overview",
+    route: parseRoute(window.location.pathname, window.location.search),
     theme: rawTheme && GOV_THEMES.includes(rawTheme) ? rawTheme : "gov-portal",
     mode: rawMode === "dark" ? "dark" : "light",
     lang: rawLang === "en" ? "en" : "vi",
@@ -53,29 +51,72 @@ function readInitialParams(): {
 }
 
 function DocsShell({
-  initialTab,
+  initialRoute,
   initialLang,
 }: {
-  initialTab: SectionId;
+  initialRoute: AppRoute;
   initialLang: Locale;
 }) {
-  const [tab, setTab] = React.useState<SectionId>(initialTab);
+  const [route, setRoute] = React.useState<AppRoute>(initialRoute);
   const [locale, setLocale] = React.useState<Locale>(initialLang);
   const { theme, setTheme, mode, toggleMode, scale, setScale } = useGov();
   const t = COPY[locale];
+
+  const navigatePath = React.useCallback((routePath: string) => {
+    const href = buildHref(routePath);
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", href);
+      setRoute(parseRoute(window.location.pathname, window.location.search));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, []);
+
+  const navigateSection = React.useCallback(
+    (section: SectionId) => {
+      navigatePath(sectionToPath(section));
+    },
+    [navigatePath],
+  );
+
+  React.useEffect(() => {
+    const onPopState = () => {
+      setRoute(parseRoute(window.location.pathname, window.location.search));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   React.useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  const navItems: Array<{ id: SectionId; label: string }> = [
-    { id: "overview", label: t.nav.overview },
-    { id: "components", label: t.nav.components },
-    { id: "blocks", label: t.nav.blocks },
-    { id: "studios", label: t.nav.studios },
-    { id: "templates", label: t.nav.templates },
-    { id: "icons", label: t.nav.icons },
-    { id: "ai", label: t.nav.ai },
+  React.useEffect(() => {
+    const suffix =
+      locale === "vi"
+        ? "Gov UI — Hệ thống Giao diện Chuẩn mực cho Đại học & Cơ quan Công lập"
+        : "Gov UI — Authoritative UI System for Universities & Public Portals";
+    if (route.kind === "doc") {
+      document.title = `${route.slug} · ${suffix}`;
+    } else if (route.kind === "not-found") {
+      document.title = `404 · ${suffix}`;
+    } else if (route.section === "overview") {
+      document.title = suffix;
+    } else {
+      document.title = `${t.nav[route.section]} · ${suffix}`;
+    }
+  }, [route, locale, t.nav]);
+
+  const activeSection: SectionId | null = route.kind === "section" ? route.section : null;
+
+  const navItems: Array<{ id: SectionId; label: string; path: string }> = [
+    { id: "overview", label: t.nav.overview, path: "/" },
+    { id: "components", label: t.nav.components, path: "/components" },
+    { id: "blocks", label: t.nav.blocks, path: "/blocks" },
+    { id: "studios", label: t.nav.studios, path: "/studios" },
+    { id: "templates", label: t.nav.templates, path: "/templates" },
+    { id: "icons", label: t.nav.icons, path: "/icons" },
+    { id: "skills", label: t.nav.skills, path: "/skills" },
+    { id: "releases", label: t.nav.releases, path: "/releases" },
   ];
 
   const scales: Array<{ id: GovScale; label: string; aria: string }> = [
@@ -83,6 +124,12 @@ function DocsShell({
     { id: "md", label: "A", aria: locale === "vi" ? "Cỡ chữ mặc định" : "Default text" },
     { id: "lg", label: "A+", aria: locale === "vi" ? "Cỡ chữ lớn" : "Large text" },
   ];
+
+  const handleAnchor = (e: React.MouseEvent, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigatePath(path);
+  };
 
   return (
     <div id="top" className="min-h-screen bg-[var(--gov-bg)] text-[var(--gov-text)] flex flex-col">
@@ -92,19 +139,19 @@ function DocsShell({
           showAccessibilityControls={false}
           agencyLabel={
             locale === "vi"
-              ? "gov-ui · Hệ thống Giao diện cho Đại học & Cơ quan Nhà nước"
-              : "gov-ui · Authoritative UI System for Universities & Public Portals"
+              ? "gov-ui · Giao diện minh họa mã nguồn mở (dữ liệu & tên miền ví dụ *.example.vn)"
+              : "gov-ui · Open-source UI demonstration (example data & *.example.vn domains)"
           }
         />
 
         <header className="sticky top-0 z-30 border-b border-[var(--gov-border)] bg-[var(--gov-surface)]/92 backdrop-blur-md">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 min-h-[52px] flex items-center justify-between gap-3">
             {/* Brand + Single-Row Primary Nav */}
-            <div className="flex items-center gap-4 min-w-0">
-              <button
-                type="button"
-                onClick={() => setTab("overview")}
-                className="flex items-center gap-2 text-left shrink-0 cursor-pointer"
+            <div className="flex items-center gap-3 min-w-0">
+              <a
+                href={buildHref("/")}
+                onClick={(e) => handleAnchor(e, "/")}
+                className="flex items-center gap-2 text-left shrink-0"
               >
                 <span className="h-6 w-6 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] inline-flex items-center justify-center shrink-0">
                   <GovEmblemIcon size={14} />
@@ -113,33 +160,30 @@ function DocsShell({
                   gov-ui
                 </span>
                 <span className="hidden xl:inline-flex text-[11px] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
-                  v2.0
+                  v2.1
                 </span>
-              </button>
+              </a>
 
               <nav
                 aria-label={locale === "vi" ? "Điều hướng chính" : "Main navigation"}
                 className="hidden lg:flex items-center gap-0.5"
               >
                 {navItems.map((item) => {
-                  const active = tab === item.id;
+                  const active = activeSection === item.id;
                   return (
-                    <button
+                    <a
                       key={item.id}
-                      type="button"
+                      href={buildHref(item.path)}
                       aria-current={active ? "page" : undefined}
-                      onClick={() => {
-                        setTab(item.id);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                      className={`h-7 px-2.5 text-[13px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                      onClick={(e) => handleAnchor(e, item.path)}
+                      className={`inline-flex items-center h-7 px-2 text-[13px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                         active
                           ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
                           : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]/60"
                       }`}
                     >
                       {item.label}
-                    </button>
+                    </a>
                   );
                 })}
               </nav>
@@ -154,7 +198,7 @@ function DocsShell({
                 id="gov-theme-select"
                 value={theme}
                 onChange={(e) => setTheme(e.target.value as GovTheme)}
-                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] cursor-pointer max-w-[144px]"
+                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] cursor-pointer max-w-[164px]"
               >
                 {GOV_THEMES.map((id) => {
                   const meta = GOV_THEME_META[id];
@@ -230,24 +274,21 @@ function DocsShell({
           >
             <div className="mx-auto max-w-6xl px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
               {navItems.map((item) => {
-                const active = tab === item.id;
+                const active = activeSection === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    type="button"
+                    href={buildHref(item.path)}
                     aria-current={active ? "page" : undefined}
-                    onClick={() => {
-                      setTab(item.id);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className={`h-7 px-2.5 text-[12px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                    onClick={(e) => handleAnchor(e, item.path)}
+                    className={`inline-flex items-center h-7 px-2.5 text-[12px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                       active
                         ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
                         : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -256,13 +297,43 @@ function DocsShell({
       </div>
 
       <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-10 flex-1">
-        {tab === "overview" && <OverviewSection locale={locale} onNavigate={setTab} />}
-        {tab === "components" && <ComponentsSection locale={locale} />}
-        {tab === "blocks" && <BlocksSection locale={locale} />}
-        {tab === "studios" && <StudiosSection locale={locale} />}
-        {tab === "templates" && <TemplatesSection locale={locale} />}
-        {tab === "icons" && <IconsSection locale={locale} />}
-        {tab === "ai" && <SkillsMcpSection locale={locale} />}
+        {route.kind === "section" && route.section === "overview" && (
+          <OverviewSection locale={locale} onNavigate={navigateSection} />
+        )}
+        {route.kind === "section" && route.section === "components" && (
+          <ComponentsSection locale={locale} onNavigatePath={navigatePath} />
+        )}
+        {route.kind === "section" && route.section === "blocks" && (
+          <BlocksSection locale={locale} onNavigatePath={navigatePath} />
+        )}
+        {route.kind === "section" && route.section === "studios" && (
+          <StudiosSection locale={locale} onNavigatePath={navigatePath} />
+        )}
+        {route.kind === "section" && route.section === "templates" && (
+          <TemplatesSection locale={locale} onNavigatePath={navigatePath} />
+        )}
+        {route.kind === "section" && route.section === "icons" && (
+          <IconsSection locale={locale} />
+        )}
+        {route.kind === "section" && route.section === "skills" && (
+          <SkillsMcpSection locale={locale} />
+        )}
+        {route.kind === "section" && route.section === "releases" && (
+          <ReleasesSection locale={locale} />
+        )}
+        {route.kind === "doc" && (
+          <DocDetailSection
+            slug={route.slug}
+            locale={locale}
+            onNavigatePath={navigatePath}
+          />
+        )}
+        {route.kind === "not-found" && (
+          <Portal404
+            hotline={locale === "vi" ? "1800 0000 (Số mẫu)" : "1800 0000 (Sample)"}
+            onGoHome={() => navigatePath("/")}
+          />
+        )}
       </main>
     </div>
   );
@@ -272,7 +343,7 @@ export function App() {
   const initial = React.useMemo(() => readInitialParams(), []);
   return (
     <GovProvider defaultTheme={initial.theme} defaultMode={initial.mode} defaultScale="md">
-      <DocsShell initialTab={initial.tab} initialLang={initial.lang} />
+      <DocsShell initialRoute={initial.route} initialLang={initial.lang} />
     </GovProvider>
   );
 }

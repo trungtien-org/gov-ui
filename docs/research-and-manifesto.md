@@ -16,7 +16,7 @@ Trước khi viết dòng mã đầu tiên, `gov-ui` tổng hợp và chuẩn h�
 - **Mẫu Task List & Check Answers (`CheckAnswers`):** Cho phép công dân kiểm tra lại toàn bộ dữ liệu kê khai kèm nút *"Thay đổi / Change"* trên từng dòng trước khi ký/nộp hồ sơ chính thức.
 
 ### 1.2. USWDS (U.S. Web Design System — GSA Hoa Kỳ)
-- **Official Government Banner (`OfficialBanner`):** Thanh xác nhận đầu trang (*"Trang thông tin chính thức của Cơ quan Nhà nước / Trường Đại học"*), kèm bảng xổ xuống giải thích cách nhận diện tên miền `.gov.vn` / `.edu.vn` và kết nối bảo mật HTTPS.
+- **Official Government Banner (`OfficialBanner`):** Thanh xác nhận đầu trang (trong bản demo sử dụng tên miền mẫu `*.example.vn`; khi triển khai thực tế, cơ quan thay bằng tên miền chính thức của đơn vị và xác nhận kết nối bảo mật HTTPS).
 - **Identifier (`GovIdentifier`):** Chân trang định danh cơ quan chủ quản bắt buộc (cơ quan cấp trên, liên kết pháp lý, chính sách bảo mật, công khai thông tin, đường dây nóng tiếp nhận phản ánh).
 - **Process List & Step Indicator (`PublicServiceWizard`):** Hiển thị rõ vị trí hiện tại trong quy trình nhiều bước (*Bước 2/4: Kê khai thông tin*), giảm tỷ lệ bỏ dở khi nộp hồ sơ trực tuyến.
 - **Summary Box:** Hộp tóm tắt điều kiện, thành phần hồ sơ bắt buộc trước khi thực hiện thủ tục.
@@ -24,21 +24,27 @@ Trước khi viết dòng mã đầu tiên, `gov-ui` tổng hợp và chuẩn h�
 ### 1.3. SGDS (Singapore Government Design System — GovTech) & French DSFR (Système de Design de l'État)
 - **Institutional Masthead & Brand Block:** Bố cục đầu trang trang nghiêm, cân đối logo cơ quan, thanh tìm kiếm thủ tục, chuyển đổi ngôn ngữ VI/EN và chế độ Sáng/Tối.
 - **Typography dễ đọc:** SGDS ưu tiên **Inter** (x-height cao, chữ số `tabular-nums` rõ nét); DSFR tách bạch **sans-serif** cho giao diện điều hướng và **serif** cho văn bản chính sách/pháp quy.
-- **Thẻ thông tin rõ nét (High-clarity cards) & Xác thực công dân (FranceConnect → VNeID SSO):** Tách rõ tầng thông tin, không lạm dụng đổ bóng hay hiệu ứng giải trí.
+- **Thẻ thông tin rõ nét (High-clarity cards) & Xác thực công dân (FranceConnect → Định danh điện tử SSO Mẫu):** Tách rõ tầng thông tin, không lạm dụng đổ bóng hay hiệu ứng giải trí.
 
-### 1.4. Cổng Dịch vụ công Quốc gia Việt Nam (`dichvucong.gov.vn`) & Nghị định 30/2020/NĐ-CP
+### 1.4. Mô hình Cổng Dịch vụ công Minh họa & Thể thức Nghị định 30/2020/NĐ-CP
 - **Thể thức văn bản hành chính theo Phụ lục I — Nghị định 30/2020/NĐ-CP (05/03/2020):**
   1. **Quốc hiệu & Tiêu ngữ (góc trên bên phải):** `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` (in hoa, đậm, 12–13pt) và `Độc lập - Tự do - Hạnh phúc` (in thường, đậm, 13–14pt, canh giữa, có đường kẻ ngang liền bên dưới bằng độ dài dòng chữ).
   2. **Tên cơ quan chủ quản & cơ quan ban hành (góc trên bên trái):** Cơ quan cấp trên in hoa thường, cơ quan ban hành in hoa đậm, có đường kẻ ngang dài 1/3–1/2 phía dưới.
-  3. **Số và ký hiệu văn bản:** Định dạng chuẩn `Số: 128/QĐ-ĐHQG`, `Số: 452/TB-UBND`, `Số: 1024/CV-VP`.
-  4. **Địa danh & ngày, tháng, năm ban hành:** Chữ nghiêng, đặt dưới Tiêu ngữ (ví dụ: *Hà Nội, ngày 29 tháng 12 năm 2026*).
+  3. **Số và ký hiệu văn bản (ví dụ minh họa):** Định dạng chuẩn `Số: 428/QĐ-MHU`, `Số: 452/CV-SHCM`, `Số: 1024/CV-VP`.
+  4. **Địa danh & ngày, tháng, năm ban hành:** Chữ nghiêng, đặt dưới Tiêu ngữ (ví dụ: *Địa danh mẫu, ngày 29 tháng 12 năm 2026*).
   5. **Tên loại văn bản & Trích yếu nội dung:** Canh giữa, chữ đậm, có đường kẻ ngắn cân đối bên dưới.
-  6. **Nơi nhận & Chữ ký số CA:** Cột trái ghi `Nơi nhận:` (nghiêng đậm 12pt) + danh sách nhận/Lưu VT (11pt); cột phải là khối thẩm quyền ký, họ tên và **Khung Chữ ký số CA** (Ban Cơ yếu Chính phủ / VNPT-CA / Viettel-CA — hiển thị rõ đơn vị ký, thời gian ký và trạng thái hợp lệ tương đương bản gốc giấy).
-- **Quy trình Một cửa điện tử & Mã hồ sơ chuẩn:** Định dạng mã hồ sơ hành chính công (ví dụ `H29.26-004821`), luồng trạng thái chuẩn: *Tiếp nhận → Phân công thụ lý → Thẩm định/Trình ký → Ban hành & Trả kết quả*, tích hợp xác thực **VNeID định danh mức 2**.
+  6. **Nơi nhận & Chữ ký số CA (Demo-CA):** Cột trái ghi `Nơi nhận:` (nghiêng đậm 12pt) + danh sách nhận/Lưu VT (11pt); cột phải là khối thẩm quyền ký, họ tên và **Khung Chữ ký số CA** (Tổ chức Chứng thực Số Mẫu Demo-CA — hiển thị rõ đơn vị ký, thời gian ký và trạng thái hợp lệ).
+- **Quy trình Một cửa điện tử & Mã hồ sơ chuẩn:** Định dạng mã hồ sơ hành chính công mẫu (ví dụ `H29.26-004821`), luồng trạng thái chuẩn: *Tiếp nhận → Phân công thụ lý → Thẩm định/Trình ký → Ban hành & Trả kết quả*, tích hợp xác thực **Định danh điện tử (SSO Mẫu)**.
 
 ### 1.5. Hệ thống Phần mềm Đại học Công lập Việt Nam
-- **Cổng thông tin Sinh viên & Đào tạo Tín chỉ:** Thời khóa biểu tuần theo tiết (Tiết 1–12), phòng học, giảng viên; bảng điểm học phần với quy đổi chuẩn Bộ GD&ĐT (thang điểm 10 → điểm chữ `A+, A, B+, B, C+, C, D+, D, F` → thang hệ 4.0, tự tính GPA tích lũy và xếp loại Xuất sắc/Giỏi/Khá/Trung bình); biểu học phí tín chỉ minh bạch; danh bạ Khoa/Viện/Phòng ban; cố vấn học tập AI.
+- **Cổng thông tin Sinh viên & Đào tạo Tín chỉ:** Thời khóa biểu tuần theo tiết (Tiết 1–12), phòng học, giảng viên; bảng điểm học phần với quy đổi thang điểm 10 → điểm chữ `A+, A, B+, B, C+, C, D+, D, F` → thang hệ 4.0, tự tính GPA tích lũy và xếp loại Xuất sắc/Giỏi/Khá/Trung bình; biểu học phí tín chỉ minh bạch; danh bạ Khoa/Viện/Phòng ban mẫu; cố vấn học tập AI.
 - **Quản lý Văn bản & Điều hành nội bộ (QLVB):** Xử lý mật độ dữ liệu cao suốt 8 tiếng/ngày cho văn thư và chuyên viên: lọc nhanh công văn Hỏa tốc/Khẩn, xem bản NĐ30 song song luồng trình ký và xác thực chữ ký số.
+
+### 1.6. Tham chiếu Đối thủ & Bài học Quốc tế (Khảo sát 2026-12-29)
+- **GOV.UK & USWDS:** Chuẩn mực vàng về quy trình form rõ ràng, `ErrorSummary` đầu trang, `CheckAnswers` trước khi nộp, vòng focus `#FFDD00` và độ tương phản AAA (`civic-aaa`).
+- **Nigeria Design System (`design.gov.ng`) & AI Skills:** Khẳng định xu hướng cung cấp bộ AI Skills cho lập trình viên và tác nhân AI — `gov-ui` đẩy mạnh hơn nữa với 8 Skills chạy được kèm script kiểm toán + stdio MCP Server tích hợp sẵn.
+- **Bài học từ các phản biện về Ghana Design System & GGDS:** Tránh triệt để các lỗi hay bị cộng đồng chỉ trích ở các hệ thống thiết kế công lập thiếu hoàn thiện: độ tương phản thấp, khoảng cách/bo góc thiếu nhất quán, thiếu tài liệu tương tác thực tế cho từng thành phần (`/docs/:slug`) và thiếu kiểm định truy cập tự động.
+- **Nguyên tắc Dữ liệu Ví dụ Thuần túy (v2.1):** Mọi bản minh họa công khai của `gov-ui` tuyệt đối chỉ dùng tên miền RFC 2606 (`*.example.vn`), cơ quan/trường học hư cấu rõ ràng (`Trường Đại học Minh họa (MHU)`, `Sở Hành chính Mẫu`), chứng thực số mẫu (`Demo-CA`) và tổng đài mẫu (`1800 0000`), kèm ghi chú miễn trừ minh bạch — tuyệt đối không mạo danh tên miền hay cơ quan thật.
 
 ---
 
@@ -60,8 +66,7 @@ Trước khi viết dòng mã đầu tiên, `gov-ui` tổng hợp và chuẩn h�
 | `decree-doc` | Văn bản Pháp quy & Biểu mẫu A4 (NĐ30) | Nền bàn giấy `#ECEAE4` nâng **tờ giấy A4 `#FFFFFF`**, **font Serif `Source Serif 4`**, **đường kẻ đôi hành chính (`3px double`)**, mực xanh than `#1E293B` + dấu đỏ cơ quan `#B91C1C`, chuẩn in A4. |
 
 4. **Song song hai kênh phân phối & AI-Native:**
-   - Gói npm độc lập `gov-ui` + `gov-ui/icons` + `gov-ui/styles.css`.
-   - Registry JSON tương thích shadcn (`/r/*.json`, `/r/registry.json`) + `llms.txt` + CLI `@gov-ui/cli` + stdio MCP Server (8 tools) + 8 kỹ năng AI (`gov-*`).
+   - Registry JSON tương thích shadcn (`/r/*.json`, `/r/registry.json`) cài trực tiếp bằng `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/<slug>.json` + `llms.txt` + gói workspace `@trungtien-org/gov-ui` & `@trungtien-org/gov-ui-cli` + stdio MCP Server (8 tools) + 8 kỹ năng AI (`gov-*`).
    - **100% Live Interactive Showcase** kiểm chứng tự động bằng `scripts/verify-showcase-coverage.mjs`.
 
 

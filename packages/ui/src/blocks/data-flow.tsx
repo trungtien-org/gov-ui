@@ -15,9 +15,9 @@ export interface FlowStage {
 }
 
 const DEFAULT_STAGES: FlowStage[] = [
-  { id: "f1", step: "1. Tiếp nhận DVC4", role: "Cổng DVC / VNeID", sla: "Tự động · 24/7", detail: "Kiểm tra tự động thành phần hồ sơ số và cấp mã biên nhận." },
-  { id: "f2", step: "2. Thẩm định hồ sơ", role: "Chuyên viên thụ lý", sla: "08 giờ làm việc", detail: "Đối chiếu cơ sở dữ liệu quốc gia về dân cư & sổ gốc đào tạo." },
-  { id: "f3", step: "3. Trình ký số CA", role: "Lãnh đạo đơn vị", sla: "04 giờ làm việc", detail: "Phê duyệt và ký số chuyên dùng Ban Cơ yếu Chính phủ." },
+  { id: "f1", step: "1. Tiếp nhận DVC4", role: "Cổng DVC / SSO Mẫu", sla: "Tự động · 24/7", detail: "Kiểm tra tự động thành phần hồ sơ số và cấp mã biên nhận." },
+  { id: "f2", step: "2. Thẩm định hồ sơ", role: "Chuyên viên thụ lý", sla: "08 giờ làm việc", detail: "Đối chiếu dữ liệu mẫu & sổ gốc đào tạo." },
+  { id: "f3", step: "3. Trình ký số CA", role: "Lãnh đạo đơn vị", sla: "04 giờ làm việc", detail: "Phê duyệt và ký số qua Tổ chức Chứng thực Số Mẫu (Demo-CA)." },
   { id: "f4", step: "4. Ban hành & Lưu VT", role: "Văn thư điện tử", sla: "02 giờ làm việc", detail: "Cấp số Nghị định 30, đóng dấu số và trả kết quả về kho công dân." },
 ];
 

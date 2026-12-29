@@ -13,10 +13,10 @@ export interface LeaderboardEntry {
 }
 
 const DEFAULT_ENTRIES: LeaderboardEntry[] = [
-  { rank: 1, name: "Trường Đại học Công nghệ — ĐHQGHN", score: 94.8, tag: "Xuất sắc" },
-  { rank: 2, name: "Văn phòng UBND Thành phố Đà Nẵng", score: 93.2, tag: "Top PAR" },
-  { rank: 3, name: "Sở Thông tin và Truyền thông TP.HCM", score: 91.6, tag: "Đúng hạn 99%" },
-  { rank: 4, name: "Khoa Kinh tế & Quản lý Công", score: 89.4, tag: "Tốt" },
+  { rank: 1, name: "Khoa Công nghệ — ĐH Minh họa (MHU)", score: 94.8, tag: "Xuất sắc" },
+  { rank: 2, name: "Văn phòng Sở Hành chính Mẫu A", score: 93.2, tag: "Top PAR" },
+  { rank: 3, name: "Trung tâm Chuyển đổi số Mẫu B", score: 91.6, tag: "Đúng hạn 99%" },
+  { rank: 4, name: "Khoa Kinh tế & Quản lý Công (Mẫu)", score: 89.4, tag: "Tốt" },
 ];
 
 export interface LeaderboardProps {

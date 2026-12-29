@@ -1,11 +1,21 @@
-# `@gov-ui/cli`
+# `@trungtien-org/gov-ui-cli`
 
-CLI and built-in stdio MCP Server (8 tools) for `gov-ui`.
+Self-contained CLI and built-in stdio MCP Server (8 tools) for `@trungtien-org/gov-ui`.
+Bundles all 106 registry JSON items and 8 modular AI skills into `dist/assets/` so it runs standalone from any directory.
+
+## Direct shadcn Registry Install (Recommended)
 
 ```bash
-npx @gov-ui/cli init
-npx @gov-ui/cli list
-npx @gov-ui/cli add gov-provider official-banner official-document-viewer
-npx @gov-ui/cli skill list
-npx @gov-ui/cli mcp
+npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json
+```
+
+## CLI & MCP Usage
+
+```bash
+gov-ui init
+gov-ui list
+gov-ui add gov-provider official-banner official-document-viewer
+gov-ui skill list
+gov-ui skill add all
+gov-ui mcp
 ```

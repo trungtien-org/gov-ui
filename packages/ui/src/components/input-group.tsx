@@ -1,5 +1,5 @@
 /**
- * @registry name="input-group" type="ui" title="Input Group" description="Compound input container with prefix/suffix addons such as currency (VNĐ), official domain (.gov.vn), or lookup buttons." dependencies=""
+ * @registry name="input-group" type="ui" title="Input Group" description="Compound input container with prefix/suffix addons such as currency (VNĐ), example domain (.example.vn), or lookup buttons." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";

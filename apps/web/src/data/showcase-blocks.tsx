@@ -46,7 +46,7 @@ import {
   VneidSsoAuthCard,
   WcagAuditStudio,
   WeatherAdvisoryCard,
-} from "gov-ui";
+} from "@trungtien-org/gov-ui";
 import type { ShowcaseEntry } from "./types";
 
 export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
@@ -57,11 +57,11 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
     titleEn: "Official Government & University Banner",
     groupVi: "Công lập & Đại học",
     groupEn: "Public & University",
-    descriptionVi: "Banner chính thức chuẩn USWDS/SGDS xác thực tên miền .gov.vn/.edu.vn + HTTPS và cỡ chữ A-/A/A+.",
-    descriptionEn: "Official agency masthead with .gov.vn/.edu.vn HTTPS disclosure and A-/A/A+ font scaling.",
+    descriptionVi: "Banner chính thức chuẩn USWDS/SGDS minh họa xác thực tên miền mẫu (*.example.vn) + HTTPS và cỡ chữ A-/A/A+.",
+    descriptionEn: "Official agency masthead demo with example domain (*.example.vn) HTTPS disclosure and A-/A/A+ font scaling.",
     kind: "block",
     wide: true,
-    code: `<OfficialBanner domainHint=".gov.vn / .edu.vn" showAccessibilityControls />`,
+    code: `<OfficialBanner domainHint="coquan-mau.example.vn" showAccessibilityControls />`,
     render: () => <OfficialBanner />,
   },
   {
@@ -120,10 +120,10 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
     titleEn: "Digital Signature Badge (CA)",
     groupVi: "Công lập & Đại học",
     groupEn: "Public & University",
-    descriptionVi: "Khung đóng dấu xác thực chữ ký số chuyên dùng (Ban Cơ yếu Chính phủ / VNPT-CA).",
-    descriptionEn: "Official red-bordered CA digital signature verification stamp.",
+    descriptionVi: "Khung đóng dấu xác thực chữ ký số minh họa (Tổ chức Chứng thực Số Mẫu — Demo-CA).",
+    descriptionEn: "Official red-bordered CA digital signature verification stamp (Demo-CA).",
     kind: "block",
-    code: `<DigitalSignatureBadge signer="GS.TS. Nguyễn Hoàng Long" organization="ĐẠI HỌC QUỐC GIA HÀ NỘI" />`,
+    code: `<DigitalSignatureBadge signer="GS.TS. Nguyễn Văn Mẫu" organization="TRƯỜNG ĐẠI HỌC MINH HỌA (MHU)" />`,
     render: () => <DigitalSignatureBadge />,
   },
   {
@@ -191,12 +191,12 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
   },
   {
     slug: "vneid-sso-auth-card",
-    titleVi: "VNeID & University SSO Auth Card",
-    titleEn: "VNeID & University SSO Auth Card",
+    titleVi: "Định danh điện tử (SSO Mẫu) & University Auth Card",
+    titleEn: "Citizen SSO (Demo) & University Auth Card",
     groupVi: "Công lập & Đại học",
     groupEn: "Public & University",
-    descriptionVi: "Khung đăng nhập tập trung hỗ trợ VNeID Mức 2, tài khoản Cán bộ và SSO Sinh viên + OTP 6 số.",
-    descriptionEn: "Unified VNeID Level 2 & University SSO authentication with OTP step.",
+    descriptionVi: "Khung đăng nhập tập trung minh họa Định danh điện tử (SSO Mẫu), tài khoản Cán bộ và SSO Sinh viên + OTP 6 số.",
+    descriptionEn: "Unified Citizen SSO (UI demo) & University SSO authentication with OTP step.",
     kind: "block",
     code: `<VneidSsoAuthCard />`,
     render: () => <VneidSsoAuthCard />,
@@ -411,7 +411,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
     titleEn: "Security & Audit Log Terminal",
     groupVi: "Dữ liệu & Quản trị",
     groupEn: "Data & Admin Ops",
-    descriptionVi: "Khung xem nhật ký xác thực CA, đăng nhập VNeID và đồng bộ Trục liên thông văn bản.",
+    descriptionVi: "Khung xem nhật ký xác thực Demo-CA, đăng nhập SSO Mẫu và đồng bộ Trục liên thông văn bản.",
     descriptionEn: "Read-only system audit log viewer with level filters.",
     kind: "block",
     wide: true,
@@ -538,7 +538,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Plain-language 404 page with procedure search and hotline.",
     kind: "block",
     wide: true,
-    code: `<Portal404 hotline="1800 1096" />`,
+    code: `<Portal404 hotline="1800 0000 (Số mẫu)" />`,
     render: () => <Portal404 />,
   },
   {

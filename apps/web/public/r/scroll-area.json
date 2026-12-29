@@ -8,13 +8,14 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "gov-provider"
+    "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
   ],
   "files": [
     {
       "path": "gov-ui/components/scroll-area.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"scroll-area\" type=\"ui\" title=\"Scroll Area\" description=\"Accessible scrollable container built on @base-ui/react for long legal decrees and academic syllabi.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ScrollAreaProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function ScrollArea({ children, className }: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root\n      className={cn(\n        \"relative overflow-hidden rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)]\",\n        className,\n      )}\n    >\n      <BaseScrollArea.Viewport className=\"h-full w-full p-3.5\">\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none p-0.5 bg-[var(--gov-surface-alt)]\"\n      >\n        <BaseScrollArea.Thumb className=\"flex-1 rounded-full bg-[var(--gov-border-strong)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
+      "target": "src/components/ui/gov/scroll-area.tsx",
+      "content": "/**\n * @registry name=\"scroll-area\" type=\"ui\" title=\"Scroll Area\" description=\"Accessible scrollable container built on @base-ui/react for long legal decrees and academic syllabi.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { ScrollArea as BaseScrollArea } from \"@base-ui/react/scroll-area\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport interface ScrollAreaProps {\n  children: React.ReactNode;\n  className?: string;\n}\n\nexport function ScrollArea({ children, className }: ScrollAreaProps) {\n  return (\n    <BaseScrollArea.Root\n      className={cn(\n        \"relative overflow-hidden rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)]\",\n        className,\n      )}\n    >\n      <BaseScrollArea.Viewport className=\"h-full w-full p-3.5\">\n        {children}\n      </BaseScrollArea.Viewport>\n      <BaseScrollArea.Scrollbar\n        orientation=\"vertical\"\n        className=\"flex w-2 touch-none p-0.5 bg-[var(--gov-surface-alt)]\"\n      >\n        <BaseScrollArea.Thumb className=\"flex-1 rounded-full bg-[var(--gov-border-strong)]\" />\n      </BaseScrollArea.Scrollbar>\n    </BaseScrollArea.Root>\n  );\n}\n"
     }
   ]
 }

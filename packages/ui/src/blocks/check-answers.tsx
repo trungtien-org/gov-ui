@@ -13,7 +13,7 @@ export interface CheckAnswerRow {
 
 const DEFAULT_ROWS: CheckAnswerRow[] = [
   { key: "name", label: "Họ và tên người nộp", value: "Nguyễn Minh Quang" },
-  { key: "cccd", label: "Số định danh cá nhân (CCCD)", value: "001098014529" },
+  { key: "cccd", label: "Số định danh cá nhân mẫu (CCCD)", value: "000000000001" },
   { key: "procedure", label: "Thủ tục hành chính", value: "Cấp bản sao bằng tốt nghiệp đại học" },
   { key: "delivery", label: "Hình thức nhận kết quả", value: "Bản điện tử ký số CA qua Cổng DVC" },
 ];

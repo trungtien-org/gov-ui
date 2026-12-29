@@ -7,13 +7,14 @@ export type SectionId =
   | "studios"
   | "templates"
   | "icons"
-  | "ai";
+  | "skills"
+  | "releases";
 
 export const COPY = {
   vi: {
-    brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Nhà nước",
+    brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Công lập",
     heroEyebrow: "WCAG 2.2 AA/AAA · Nghị định 30/2020/NĐ-CP · 106/106 thành phần live",
-    heroTitle: "Hệ thống giao diện chuẩn mực cho Đại học & Cơ quan Nhà nước",
+    heroTitle: "Hệ thống giao diện chuẩn mực cho Đại học & Cơ quan Công lập",
     heroDesc:
       "Một bộ API React 19 + Tailwind v4 thống nhất với kiểu chữ tiếng Việt sắc nét (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 biến thể thể chế trên nền OKLCH tĩnh lặng và 106 thành phần tương tác thực chiến.",
     ctaExploreComponents: "Khám phá thành phần",
@@ -30,7 +31,8 @@ export const COPY = {
       studios: "Xưởng",
       templates: "Mẫu",
       icons: "Biểu tượng",
-      ai: "AI & MCP",
+      skills: "AI & MCP",
+      releases: "Phát hành",
     },
     searchPlaceholder: "Tìm theo tên, slug hoặc công dụng...",
     allGroups: "Tất cả",
@@ -38,6 +40,7 @@ export const COPY = {
     copied: "Đã chép",
     inspectCode: "JSX",
     expandPreview: "Xem lớn",
+    viewDocs: "Tài liệu",
     close: "Đóng",
     noResults: "Không tìm thấy thành phần phù hợp.",
     liveCoverage: "106/106 mục Registry tương tác thật",
@@ -62,7 +65,8 @@ export const COPY = {
       studios: "Studios",
       templates: "Templates",
       icons: "Icons",
-      ai: "AI & MCP",
+      skills: "AI & MCP",
+      releases: "Releases",
     },
     searchPlaceholder: "Search by name, slug, or use case...",
     allGroups: "All",
@@ -70,6 +74,7 @@ export const COPY = {
     copied: "Copied",
     inspectCode: "JSX",
     expandPreview: "Inspect",
+    viewDocs: "Docs",
     close: "Close",
     noResults: "No matching registry items found.",
     liveCoverage: "106/106 live interactive registry items",

@@ -17,7 +17,7 @@ interface NotificationItem {
 const INITIAL: NotificationItem[] = [
   { id: "1", title: "Hồ sơ H29.26-004821 đã chuyển sang bước Trình ký số Lãnh đạo", time: "10 phút trước", unread: true },
   { id: "2", title: "Thông báo mở cổng đăng ký học phần HKII 2026–2027", time: "1 giờ trước", unread: true },
-  { id: "3", title: "Văn bản 428/QĐ-ĐHQGHN đã được đóng dấu CA hợp lệ", time: "Hôm qua", unread: false },
+  { id: "3", title: "Văn bản 428/QĐ-MHU đã được đóng dấu CA hợp lệ (Demo-CA)", time: "Hôm qua", unread: false },
 ];
 
 export interface NotificationCenterProps {

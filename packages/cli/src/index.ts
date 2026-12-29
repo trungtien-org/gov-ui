@@ -139,6 +139,13 @@ async function cmdList(args: ParsedArgs): Promise<void> {
   console.log("");
 }
 
+function normalizeRegistryDep(dep: string): string {
+  const cleaned = dep.trim();
+  const match = cleaned.match(/\/r\/([a-z0-9-]+)\.json$/i);
+  if (match) return match[1];
+  return cleaned.replace(/\.json$/i, "");
+}
+
 async function cmdAdd(args: ParsedArgs): Promise<void> {
   if (args.positionals.length === 0) {
     console.error("Usage: gov-ui add <component-name> [more...]");
@@ -147,7 +154,7 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
   }
 
   const visited = new Set<string>();
-  const queue = [...args.positionals];
+  const queue = args.positionals.map(normalizeRegistryDep);
   const npmDeps = new Set<string>();
 
   while (queue.length > 0) {
@@ -157,7 +164,8 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
 
     const item = await loadItem(name, args);
     for (const dep of item.dependencies ?? []) npmDeps.add(dep);
-    for (const regDep of item.registryDependencies ?? []) {
+    for (const rawRegDep of item.registryDependencies ?? []) {
+      const regDep = normalizeRegistryDep(rawRegDep);
       if (!visited.has(regDep)) queue.push(regDep);
     }
 
@@ -185,12 +193,12 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
 
 function printHelp(): void {
   console.log(`
-GOV UI CLI (@gov-ui/cli v1.0.0)
+GOV UI CLI (@trungtien-org/gov-ui-cli v2.1.0)
 Authoritative WCAG 2.2 AA/AAA UI System for Universities & Public Institutions
 
 Commands:
   gov-ui init                     Initialize components.json with @gov-ui registry
-  gov-ui list                     List all 106+ registry components & institutional blocks
+  gov-ui list                     List all 106 registry components & institutional blocks
   gov-ui add <name...>            Install registry items + dependencies into your project
   gov-ui skill [list|add|show]    Inspect or install modular AI skills (.agents/skills or --claude)
   gov-ui mcp                      Start built-in stdio MCP server (8 tools) for AI coding agents

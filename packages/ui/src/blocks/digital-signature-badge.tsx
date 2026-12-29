@@ -1,5 +1,5 @@
 /**
- * @registry name="digital-signature-badge" type="block" title="Digital Signature Badge (CA)" description="Official CA digital signature verification stamp showing authority (Ban Cơ yếu / VNPT-CA), signer, timestamp, and validity status using semantic tokens." dependencies=""
+ * @registry name="digital-signature-badge" type="block" title="Digital Signature Badge (CA)" description="Official CA digital signature verification stamp showing authority (Demo-CA), signer, timestamp, and validity status using semantic tokens." dependencies=""
  */
 import { cn } from "../lib/cn";
 import { OfficialSealIcon, ShieldCheckIcon } from "../icons/GovIcon";
@@ -16,11 +16,11 @@ export interface DigitalSignatureBadgeProps {
 }
 
 export function DigitalSignatureBadge({
-  signer = "GS.TS. Nguyễn Hoàng Long",
-  organization = "ĐẠI HỌC QUỐC GIA HÀ NỘI",
-  caProvider = "Ban Cơ yếu Chính phủ (VGCA)",
+  signer = "GS.TS. Nguyễn Văn Mẫu",
+  organization = "TRƯỜNG ĐẠI HỌC MINH HỌA (MHU)",
+  caProvider = "Tổ chức Chứng thực Số Mẫu (Demo-CA)",
   signedAt = "29/12/2026 09:42:15 +07:00",
-  certificateId = "5401-CA-2026-8891A",
+  certificateId = "DEMO-CA-2026-0001",
   valid = true,
   compact = false,
   className,

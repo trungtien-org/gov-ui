@@ -1,4 +1,4 @@
-import { Badge, CodeBlock } from "gov-ui";
+import { Badge, CodeBlock } from "@trungtien-org/gov-ui";
 import type { Locale } from "../i18n";
 
 const SKILLS = [
@@ -6,7 +6,7 @@ const SKILLS = [
   { name: "gov-wcag-aaa", title: "Kiểm toán WCAG 2.2 AA/AAA", desc: "Kèm script check-contrast.mjs, vòng focus #FFDD00 và ErrorSummary." },
   { name: "gov-decree-30", title: "Thể thức Nghị định 30/2020 & Ký số CA", desc: "Kèm script check-decree30.mjs và chuẩn in A4." },
   { name: "gov-university-portal", title: "Cổng Sinh viên & Đào tạo Tín chỉ", desc: "Thời khóa biểu, bảng điểm GPA hệ 4/10, học phí và cố vấn AI." },
-  { name: "gov-public-service-flow", title: "Quy trình Một cửa & VNeID SSO", desc: "Wizard 4 bước, Check Answers, tra cứu SLA và định danh mức 2." },
+  { name: "gov-public-service-flow", title: "Quy trình Một cửa & Định danh SSO Mẫu", desc: "Wizard 4 bước, Check Answers, tra cứu SLA và luồng xác thực mẫu." },
   { name: "gov-bilingual-vietnamese", title: "Chữ Việt có dấu & Song ngữ VI/EN", desc: "Kèm script check-vietnamese.mjs kiểm tra UTF-8 NFC & Be Vietnam Pro." },
   { name: "gov-admin-ops-density", title: "Bàn làm việc QLVB mật độ cao", desc: "Cấu hình bảng dữ liệu dày, Kanban văn thư và nhật ký an toàn TT." },
   { name: "gov-mcp-registry", title: "CLI, shadcn Registry & stdio MCP", desc: "Kèm script check-registry.mjs và kết nối 8 công cụ MCP." },
@@ -24,8 +24,8 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
           </h1>
           <p className="text-[13px] text-[var(--gov-muted)] max-w-[68ch]">
             {locale === "vi"
-              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu component, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua giao thức MCP."
-              : "Enable AI coding agents to search components, verify WCAG AAA contrast, and scaffold Decree 30 documents via built-in stdio MCP."}
+              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu component, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua giao thức MCP — tiếp thu mô hình AI Skills của Nigeria Design System nhưng đi sâu với 8 script kiểm toán tự động."
+              : "Enable AI coding agents to search components, verify WCAG AAA contrast, and scaffold Decree 30 documents via built-in stdio MCP and 8 modular AI skills."}
           </p>
         </div>
         <Badge variant="success" size="sm">8 MCP Tools · 106 Registry JSON</Badge>
@@ -33,14 +33,14 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
 
       <div className="grid md:grid-cols-2 gap-5">
         <CodeBlock
-          title="mcp.json (Claude / Cursor / Antigravity)"
-          language="json"
-          code={`{\n  "mcpServers": {\n    "gov-ui": {\n      "command": "npx",\n      "args": ["@gov-ui/cli", "mcp"]\n    }\n  }\n}`}
+          title="Cài trực tiếp qua shadcn Registry (Chạy ngay)"
+          language="bash"
+          code={`npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json`}
         />
         <CodeBlock
-          title="Cài đặt Skills & Registry"
-          language="bash"
-          code={`npx @gov-ui/cli skill list\nnpx @gov-ui/cli skill add all\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json`}
+          title="mcp.json & CLI (@trungtien-org/gov-ui-cli)"
+          language="json"
+          code={`{\n  "mcpServers": {\n    "gov-ui": {\n      "command": "node",\n      "args": ["packages/cli/dist/index.js", "mcp"]\n    }\n  }\n}`}
         />
       </div>
 

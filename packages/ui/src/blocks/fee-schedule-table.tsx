@@ -28,7 +28,7 @@ const DEFAULT_FEES: FeeItem[] = [
     name: "Học phí tín chỉ Chương trình Chất lượng cao (TT23)",
     unit: "1 tín chỉ",
     amountVnd: 1150000,
-    legalBasis: "QĐ 312/QĐ-ĐHQG",
+    legalBasis: "QĐ 312/QĐ-MHU (Mẫu)",
   },
   {
     code: "LP-BANSAO",

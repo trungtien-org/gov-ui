@@ -1,5 +1,5 @@
 /**
- * @registry name="official-banner" type="block" title="Official Government & University Banner" description="Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable .gov.vn/.edu.vn HTTPS disclosure panel." dependencies=""
+ * @registry name="official-banner" type="block" title="Official Government & University Banner" description="Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable example domain & HTTPS disclosure panel." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -18,7 +18,7 @@ export interface OfficialBannerProps {
 
 export function OfficialBanner({
   agencyLabel,
-  domainHint = ".gov.vn / .edu.vn",
+  domainHint = "coquan-mau.example.vn",
   locale = "vi",
   onLocaleChange,
   showAccessibilityControls = true,
@@ -29,8 +29,8 @@ export function OfficialBanner({
 
   const defaultAgency =
     locale === "vi"
-      ? "Trang thông tin chính thức của Cơ quan Nhà nước & Đại học Công lập Việt Nam"
-      : "An official portal for Vietnamese Public Institutions & Universities";
+      ? "Cổng Thông tin Minh họa (gov-ui) — Giao diện mẫu cho Đại học & Cơ quan Công lập"
+      : "Example Institutional Portal (gov-ui) — Open-source UI Demo for Universities & Public Agencies";
 
   const scales: Array<{ id: GovScale; label: string; aria: string }> = [
     { id: "sm", label: "A-", aria: "Cỡ chữ nhỏ" },
@@ -125,13 +125,13 @@ export function OfficialBanner({
               <div>
                 <div className="font-semibold text-[var(--gov-text)]">
                   {locale === "vi"
-                    ? `Tên miền chính thức kết thúc bằng ${domainHint}`
-                    : `Official domains end in ${domainHint}`}
+                    ? `Mẫu xác nhận tên miền (${domainHint})`
+                    : `Example domain verification (${domainHint})`}
                 </div>
                 <p className="text-[var(--gov-muted)] mt-0.5 leading-relaxed">
                   {locale === "vi"
-                    ? "Các cơ quan nhà nước và trường đại học công lập tại Việt Nam chỉ sử dụng tên miền xác thực .gov.vn hoặc .edu.vn."
-                    : "Public agencies and accredited public universities operate exclusively on verified .gov.vn and .edu.vn domains."}
+                    ? "Khi triển khai thực tế, cơ quan và trường đại học thay bằng tên miền chính thức của đơn vị. Bản xem trước gov-ui chỉ dùng dữ liệu & tên miền ví dụ (*.example.vn), không đại diện cho cơ quan thực tế."
+                    : "In production, replace this banner with your institution’s verified domain. This gov-ui preview uses example domains (*.example.vn) and does not represent any real agency or university."}
                 </p>
               </div>
             </div>

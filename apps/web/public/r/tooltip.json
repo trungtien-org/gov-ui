@@ -8,13 +8,14 @@
     "@base-ui/react"
   ],
   "registryDependencies": [
-    "gov-provider"
+    "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
   ],
   "files": [
     {
       "path": "gov-ui/components/tooltip.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"tooltip\" type=\"ui\" title=\"Tooltip\" description=\"Accessible tooltip built on @base-ui/react for explaining administrative acronyms and toolbar actions.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"../lib/cn\";\n\nexport interface TooltipProps {\n  content: string;\n  children: React.ReactElement;\n  className?: string;\n}\n\nexport function Tooltip({ content, children, className }: TooltipProps) {\n  return (\n    <BaseTooltip.Provider delay={150}>\n      <BaseTooltip.Root>\n        <BaseTooltip.Trigger render={children} />\n        <BaseTooltip.Portal>\n          <BaseTooltip.Positioner sideOffset={6} className=\"z-50\">\n            <BaseTooltip.Popup\n              className={cn(\n                \"max-w-xs rounded-[var(--gov-radius-sm)] bg-[var(--gov-text)] text-[var(--gov-bg)] px-2.5 py-1.5 text-xs font-medium shadow-md\",\n                className,\n              )}\n            >\n              {content}\n            </BaseTooltip.Popup>\n          </BaseTooltip.Positioner>\n        </BaseTooltip.Portal>\n      </BaseTooltip.Root>\n    </BaseTooltip.Provider>\n  );\n}\n"
+      "target": "src/components/ui/gov/tooltip.tsx",
+      "content": "/**\n * @registry name=\"tooltip\" type=\"ui\" title=\"Tooltip\" description=\"Accessible tooltip built on @base-ui/react for explaining administrative acronyms and toolbar actions.\" dependencies=\"@base-ui/react\"\n */\nimport * as React from \"react\";\nimport { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport interface TooltipProps {\n  content: string;\n  children: React.ReactElement;\n  className?: string;\n}\n\nexport function Tooltip({ content, children, className }: TooltipProps) {\n  return (\n    <BaseTooltip.Provider delay={150}>\n      <BaseTooltip.Root>\n        <BaseTooltip.Trigger render={children} />\n        <BaseTooltip.Portal>\n          <BaseTooltip.Positioner sideOffset={6} className=\"z-50\">\n            <BaseTooltip.Popup\n              className={cn(\n                \"max-w-xs rounded-[var(--gov-radius-sm)] bg-[var(--gov-text)] text-[var(--gov-bg)] px-2.5 py-1.5 text-xs font-medium shadow-md\",\n                className,\n              )}\n            >\n              {content}\n            </BaseTooltip.Popup>\n          </BaseTooltip.Positioner>\n        </BaseTooltip.Portal>\n      </BaseTooltip.Root>\n    </BaseTooltip.Provider>\n  );\n}\n"
     }
   ]
 }

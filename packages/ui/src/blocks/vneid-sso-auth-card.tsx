@@ -1,5 +1,5 @@
 /**
- * @registry name="vneid-sso-auth-card" type="block" title="VNeID & University SSO Auth Card" description="Official login card supporting VNeID Level 2 citizen authentication, Official Cadre SSO, and University Student SSO with 6-digit OTP verification." dependencies=""
+ * @registry name="vneid-sso-auth-card" type="block" title="Citizen & University SSO Auth Card (Demo)" description="Sample login card illustrating citizen digital ID SSO (UI demo), Official Cadre SSO, and University Student SSO with 6-digit OTP verification." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -17,7 +17,7 @@ export interface VneidSsoAuthCardProps {
 }
 
 export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
-  const [identifier, setIdentifier] = React.useState("001098014529");
+  const [identifier, setIdentifier] = React.useState("000000000001");
   const [step, setStep] = React.useState<"credentials" | "otp" | "done">("credentials");
   const [otp, setOtp] = React.useState("482910");
 
@@ -51,7 +51,7 @@ export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
         ) : step === "otp" ? (
           <div className="space-y-4">
             <p className="text-xs text-[var(--gov-muted)]">
-              Nhập mã OTP 6 chữ số gửi tới ứng dụng VNeID / SMS cho định danh{" "}
+              Nhập mã OTP 6 chữ số minh họa gửi tới ứng dụng Định danh điện tử (SSO Mẫu) / SMS cho tài khoản{" "}
               <strong className="font-mono text-[var(--gov-text)]">{identifier}</strong>:
             </p>
             <OtpInput value={otp} onChange={setOtp} />
@@ -74,12 +74,12 @@ export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
             items={[
               {
                 value: "vneid",
-                label: "VNeID Mức 2",
+                label: "Định danh điện tử (SSO Mẫu)",
                 content: (
                   <div className="space-y-3">
                     <FormField
                       htmlFor="sso-cccd"
-                      label="Số định danh cá nhân (CCCD 12 số)"
+                      label="Số định danh cá nhân mẫu (12 chữ số)"
                       required
                     >
                       <Input
@@ -90,7 +90,7 @@ export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
                       />
                     </FormField>
                     <Button variant="primary" className="w-full" onClick={() => setStep("otp")}>
-                      Tiếp tục với VNeID
+                      Tiếp tục với SSO Mẫu (Minh họa UI)
                     </Button>
                   </div>
                 ),
@@ -100,12 +100,12 @@ export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
                 label: "SSO Sinh viên / Cán bộ",
                 content: (
                   <div className="space-y-3">
-                    <FormField htmlFor="sso-edu" label="Email cơ quan / Mã sinh viên (.edu.vn)" required>
+                    <FormField htmlFor="sso-edu" label="Email trường mẫu / Mã sinh viên (*.example.vn)" required>
                       <Input
                         id="sso-edu"
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
-                        placeholder="23020418@vnu.edu.vn"
+                        placeholder="sv230001@truong-mau.example.vn"
                       />
                     </FormField>
                     <Button variant="primary" className="w-full" onClick={() => setStep("otp")}>

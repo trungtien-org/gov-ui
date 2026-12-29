@@ -25,8 +25,8 @@ export function UniversityPortalTemplate({ className }: UniversityPortalTemplate
       )}
     >
       <OfficialBanner
-        agencyLabel="Cổng Thông tin Sinh viên & Đào tạo Tín chỉ — Đại học Quốc gia (.edu.vn)"
-        domainHint=".edu.vn"
+        agencyLabel="Cổng Thông tin Sinh viên & Đào tạo Tín chỉ — Trường ĐH Minh họa (daihoc-mau.example.vn)"
+        domainHint="daihoc-mau.example.vn"
       />
       <div className="px-4 sm:px-6 space-y-5">
         <div className="gov-card p-4 flex flex-wrap items-center justify-between gap-4">

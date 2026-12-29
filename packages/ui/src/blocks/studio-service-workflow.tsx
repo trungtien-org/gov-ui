@@ -21,7 +21,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
   const [slaDays, setSlaDays] = React.useState(2);
   const [fee, setFee] = React.useState("20.000 ₫/bản");
   const [steps, setSteps] = React.useState([
-    "Tiếp nhận hồ sơ trực tuyến qua VNeID",
+    "Tiếp nhận hồ sơ trực tuyến qua Định danh điện tử (SSO Mẫu)",
     "Phòng Đào tạo đối chiếu sổ gốc",
     "Lãnh đạo phê duyệt & ký số CA",
     "Văn thư trả kết quả điện tử",
@@ -45,7 +45,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-3">
-            <FormField htmlFor="wf-code" label="Mã TTHC Quốc gia">
+            <FormField htmlFor="wf-code" label="Mã TTHC Mẫu">
               <Input
                 id="wf-code"
                 value={code}

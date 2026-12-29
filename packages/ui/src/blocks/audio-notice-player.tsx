@@ -16,7 +16,7 @@ export interface AudioNoticePlayerProps {
 
 export function AudioNoticePlayer({
   title = "Bản tin Đọc tự động — Hướng dẫn Nộp Hồ sơ Dịch vụ công Mức độ 4",
-  transcript = "Công dân sử dụng tài khoản định danh điện tử VNeID mức 2 để nộp hồ sơ trực tuyến 24 giờ trên 7 ngày. Kết quả có chữ ký số cơ quan có giá trị pháp lý tương đương bản giấy theo Nghị định 30.",
+  transcript = "Công dân sử dụng tài khoản Định danh điện tử (SSO Mẫu) để nộp hồ sơ trực tuyến 24 giờ trên 7 ngày. Kết quả có chữ ký số cơ quan mẫu (Demo-CA) minh họa thể thức Nghị định 30.",
   className,
 }: AudioNoticePlayerProps) {
   const [playing, setPlaying] = React.useState(false);

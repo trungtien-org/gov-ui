@@ -13,7 +13,7 @@ export interface ExportPanelProps {
 
 export function ExportPanel({
   payload = {
-    agency: "ĐHQGHN",
+    agency: "MHU-DEMO",
     period: "Q4-2026",
     onTimeRate: "99.4%",
     signedDecrees: 428,
