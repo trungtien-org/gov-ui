@@ -13,9 +13,30 @@ interface ReleaseNote {
 
 const RELEASES: ReleaseNote[] = [
   {
-    version: "v2.1.0",
+    version: "v2.2.0",
     date: "2026-12-29",
     tag: "Latest",
+    titleVi: "Đối chiếu trực tiếp GOV.UK / USWDS / Nigeria / GGDS, Nâng cấp Pattern Công vụ & README Hoàn chỉnh",
+    titleEn: "Direct Public-Sector Competitor Study, Civic Form Pattern Polish & Comprehensive README",
+    highlightsVi: [
+      "Hoàn thành nghiên cứu đối chiếu trực tiếp 4 hệ thống thiết kế chính phủ (GOV.UK, USWDS, Nigerian Design System, Ghana GGDS) trong docs/competitor-study.md.",
+      "Bổ sung 2 khối chuyên ngành mới: PhaseBanner (thanh trạng thái Alpha/Beta/Thí điểm chuẩn GOV.UK) và StepByStep (hướng dẫn quy trình đánh số 1..N có aria-current='step' & mở rộng giấy tờ) — nâng tổng số lên 108/108 mục Registry live.",
+      "Tinh chỉnh ErrorSummary (unique useId, tự focus trường con đầu tiên, khung viền đỏ chuẩn GOV.UK trong civic-aaa), CheckAnswers (bổ sung ngữ cảnh sr-only cho từng nút Thay đổi) và tích hợp trực tiếp vào PublicServiceWizard bước 4.",
+      "Nâng cấp trang /skills theo lộ trình 01/02/03 kèm mẫu Prompt copy 1 chạm (học từ Nigeria Design System) và gắn nhãn WCAG 2.2 AA/AAA trên 108 trang tài liệu /docs/:slug.",
+      "Viết lại toàn diện README.md và packages/*/README.md kèm ảnh chụp thực tế v2.2.0, danh mục đầy đủ 108 mục và bảng hệ sinh thái 7 thư viện trungtien-org.",
+    ],
+    highlightsEn: [
+      "Completed direct visual and architectural benchmark study across GOV.UK, USWDS, Nigerian Design System, and Ghana GGDS in docs/competitor-study.md.",
+      "Added 2 new public-sector blocks: PhaseBanner (GOV.UK Alpha/Beta/Pilot service strip) and StepByStep (numbered vertical procedure guide with aria-current='step' and SLA hints), bringing the registry to 108/108 live items.",
+      "Refined ErrorSummary (unique React.useId, smart descendant focus, authentic GOV.UK civic-aaa crimson frame), CheckAnswers (screen-reader sr-only context per Change action), and wired live CheckAnswers step-jumping into PublicServiceWizard.",
+      "Upgraded /skills with a numbered 01/02/03 AI integration path + 1-click prompt recipes (inspired by Nigeria Design System) and added WCAG 2.2 AA/AAA badges to all 108 /docs/:slug pages.",
+      "Rewrote README.md and packages/*/README.md with real v2.2.0 showcase screenshots, complete 108-item catalog, and the 7-library trungtien-org ecosystem table.",
+    ],
+  },
+  {
+    version: "v2.1.0",
+    date: "2026-12-29",
+    tag: "Hygiene",
     titleVi: "100% Dữ liệu Ví dụ Thuần túy, Phân phối @trungtien-org & SPA Router",
     titleEn: "100% Example-Only Data Hygiene, @trungtien-org Distribution & SPA Router",
     highlightsVi: [
@@ -82,7 +103,7 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
           </p>
         </div>
         <Badge variant="primary" size="sm" className="font-mono">
-          v2.1.0
+          v2.2.0
         </Badge>
       </div>
 

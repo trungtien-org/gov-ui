@@ -160,7 +160,7 @@ function DocsShell({
                   gov-ui
                 </span>
                 <span className="hidden xl:inline-flex text-[11px] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
-                  v2.1
+                  v2.2
                 </span>
               </a>
 

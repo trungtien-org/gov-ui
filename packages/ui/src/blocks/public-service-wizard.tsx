@@ -11,6 +11,8 @@ import { FileDropzone, type UploadedFileItem } from "../components/file-dropzone
 import { FormField } from "../components/form-field";
 import { Input } from "../components/input";
 import { RadioGroup } from "../components/radio-group";
+import { CheckAnswers } from "./check-answers";
+import { PhaseBanner } from "./phase-banner";
 
 const PROCEDURES = [
   {
@@ -38,10 +40,14 @@ const STEPS = [
 ];
 
 export interface PublicServiceWizardProps {
+  showPhaseBanner?: boolean;
   className?: string;
 }
 
-export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
+export function PublicServiceWizard({
+  showPhaseBanner = true,
+  className,
+}: PublicServiceWizardProps) {
   const [step, setStep] = React.useState(0);
   const [procedure, setProcedure] = React.useState(PROCEDURES[0].value);
   const [fullName, setFullName] = React.useState("Nguyễn Minh Quang");
@@ -93,6 +99,7 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
           {STEPS.map((label, idx) => (
             <li
               key={label}
+              aria-current={idx === step ? "step" : undefined}
               className={cn(
                 "px-2.5 py-1.5 rounded-[var(--gov-radius-sm)] border font-semibold",
                 idx === step
@@ -108,6 +115,13 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
           ))}
         </ol>
       </CardHeader>
+
+      {showPhaseBanner && (
+        <PhaseBanner
+          phase="beta"
+          message="Biểu mẫu Một cửa điện tử phiên bản thử nghiệm (dữ liệu mẫu) — hỗ trợ đối soát Check Answers và kiểm lỗi ErrorSummary."
+        />
+      )}
 
       <CardContent className="space-y-4">
         {submittedCode ? (
@@ -207,31 +221,22 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
             )}
 
             {step === 3 && (
-              <div className="space-y-3 text-sm">
-                <div className="font-semibold text-[var(--gov-text)]">
-                  Kiểm tra lại thông tin trước khi nộp (Check Answers)
-                </div>
-                <dl className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-sm)]">
-                  <div className="grid sm:grid-cols-3 gap-2 px-3.5 py-2.5">
-                    <dt className="font-semibold text-[var(--gov-muted)]">Thủ tục</dt>
-                    <dd className="sm:col-span-2 font-semibold">{selectedProc.label}</dd>
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-2 px-3.5 py-2.5">
-                    <dt className="font-semibold text-[var(--gov-muted)]">Người nộp</dt>
-                    <dd className="sm:col-span-2">
-                      {fullName} — CCCD: <span className="font-mono">{cccd}</span>
-                    </dd>
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-2 px-3.5 py-2.5">
-                    <dt className="font-semibold text-[var(--gov-muted)]">Liên hệ</dt>
-                    <dd className="sm:col-span-2 font-mono">{phone}</dd>
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-2 px-3.5 py-2.5">
-                    <dt className="font-semibold text-[var(--gov-muted)]">Tài liệu đính kèm</dt>
-                    <dd className="sm:col-span-2">{files.length} tệp đã tải lên</dd>
-                  </div>
-                </dl>
-              </div>
+              <CheckAnswers
+                title="Kiểm tra lại thông tin trước khi nộp (Check Answers)"
+                inlineEdit={false}
+                rows={[
+                  { key: "procedure", label: "Thủ tục hành chính", value: selectedProc.label },
+                  { key: "citizen", label: "Người nộp & CCCD mẫu", value: `${fullName} — CCCD: ${cccd}` },
+                  { key: "phone", label: "Điện thoại nhận SMS", value: phone },
+                  { key: "files", label: "Tài liệu đính kèm", value: `${files.length} tệp đã tải lên` },
+                ]}
+                onChangeRow={(key) => {
+                  setErrors([]);
+                  if (key === "procedure") setStep(0);
+                  else if (key === "files") setStep(2);
+                  else setStep(1);
+                }}
+              />
             )}
 
             <div className="pt-2 flex items-center justify-between gap-3 border-t border-[var(--gov-border)]">

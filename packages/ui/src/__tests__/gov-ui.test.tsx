@@ -12,7 +12,9 @@ import {
   GovProvider,
   OfficialBanner,
   OfficialDocumentViewer,
+  PhaseBanner,
   PublicServiceWizard,
+  StepByStep,
   StudentTranscriptTable,
 } from "../index";
 
@@ -88,5 +90,20 @@ describe("gov-ui core system", () => {
     fireEvent.click(screen.getByText(/Cách nhận biết/i));
     expect(screen.getByText(/Kết nối mã hóa an toàn HTTPS/i)).toBeInTheDocument();
     expect(screen.getByText(/Cấp bản sao bằng tốt nghiệp đại học từ sổ gốc/i)).toBeInTheDocument();
+  });
+
+  it("renders GOV.UK PhaseBanner, StepByStep with aria-current='step', and CheckAnswers with sr-only context", () => {
+    render(
+      <GovProvider target="self" theme="civic-aaa">
+        <PhaseBanner phase="beta" />
+        <StepByStep />
+        <CheckAnswers inlineEdit={false} />
+      </GovProvider>,
+    );
+    expect(screen.getByRole("region", { name: /Trạng thái triển khai dịch vụ/i })).toBeInTheDocument();
+    expect(screen.getByText("Beta")).toBeInTheDocument();
+    const currentStep = document.querySelector('[aria-current="step"]');
+    expect(currentStep).not.toBeNull();
+    expect(screen.getByRole("button", { name: /Thay đổi Họ và tên người nộp/i })).toBeInTheDocument();
   });
 });

@@ -2,6 +2,21 @@
 
 All notable changes to **`@trungtien-org/gov-ui`** (`gov-ui`) are documented in this file.
 
+## [2.2.0] - 2026-12-29
+
+### Direct Public-Sector Benchmark Study & Civic Pattern Upgrades
+- Added `docs/competitor-study.md` documenting direct browser & repository analysis of **GOV.UK Design System**, **USWDS**, **Nigerian Design System (NDS)**, and **Ghana Government Design System (GGDS)** with zero copied code/assets.
+- Added **`PhaseBanner`** (`phase-banner`) — compact GOV.UK-inspired service lifecycle banner (`alpha` / `beta` / `pilot` / `live`) with accessible feedback action.
+- Added **`StepByStep`** (`step-by-step`) — numbered vertical procedure guide inspired by GOV.UK Step-by-Step Navigation and USWDS Step Indicator, complete with `aria-current="step"`, SLA duration hints, and expandable checklists.
+- Upgraded **`ErrorSummary`** with unique `React.useId()` `aria-labelledby`, smart focus delegation to inner form controls, and a crisp `3px` crimson GOV.UK frame in `civic-aaa`.
+- Upgraded **`CheckAnswers`** with per-row `sr-only` context on each `Thay đổi` button, prop synchronization, and wired it directly into Step 4 of **`PublicServiceWizard`** (with `PhaseBanner` and `aria-current="step"`).
+- Expanded Registry from **106 → 108 live interactive items** (`108/108` verified by `scripts/verify-showcase-coverage.mjs`).
+
+### AI Skills Spotlight & Open-Source Documentation
+- Upgraded `/skills` (`SkillsMcpSection`) with a numbered `01 / 02 / 03` developer & AI agent onboarding path and 1-click copyable prompt recipes.
+- Added `WCAG 2.2 AA/AAA` compliance status badges across all 108 `/docs/:slug` detail pages.
+- Rewrote `README.md`, `packages/ui/README.md`, and `packages/cli/README.md` with real `v2.2.0` showcase screenshots (`docs/screenshots/`), explicit example-only data disclaimer, verified `shadcn` Quick Start, full 108-item catalog, AI-Native CLI/MCP/Skills guide, `7/7 knu-*` benchmark summary, and the 7-library `trungtien-org` ecosystem table.
+
 ## [2.1.0] - 2026-12-29
 
 ### Security & Example-Only Data Hygiene
