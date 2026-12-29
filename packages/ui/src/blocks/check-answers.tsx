@@ -21,6 +21,9 @@ const DEFAULT_ROWS: CheckAnswerRow[] = [
 export interface CheckAnswersProps {
   title?: string;
   rows?: CheckAnswerRow[];
+  inlineEdit?: boolean;
+  actionLabel?: string;
+  saveLabel?: string;
   onChangeRow?: (key: string) => void;
   className?: string;
 }
@@ -28,11 +31,18 @@ export interface CheckAnswersProps {
 export function CheckAnswers({
   title = "Kiểm tra lại thông tin kê khai trước khi gửi",
   rows = DEFAULT_ROWS,
+  inlineEdit = true,
+  actionLabel = "Thay đổi",
+  saveLabel = "Lưu",
   onChangeRow,
   className,
 }: CheckAnswersProps) {
   const [editingKey, setEditingKey] = React.useState<string | null>(null);
   const [items, setItems] = React.useState(rows);
+
+  React.useEffect(() => {
+    setItems(rows);
+  }, [rows]);
 
   return (
     <Card className={cn("w-full", className)}>
@@ -47,10 +57,11 @@ export function CheckAnswers({
               className="px-5 py-3.5 grid sm:grid-cols-[220px_1fr_auto] items-center gap-2"
             >
               <dt className="font-semibold text-[var(--gov-text)]">{row.label}</dt>
-              <dd className="text-[var(--gov-text)]">
-                {editingKey === row.key ? (
+              <dd className="text-[var(--gov-text)] min-w-0">
+                {inlineEdit && editingKey === row.key ? (
                   <input
                     type="text"
+                    aria-label={row.label}
                     value={row.value}
                     onChange={(e) =>
                       setItems((prev) =>
@@ -68,11 +79,14 @@ export function CheckAnswers({
                   type="button"
                   onClick={() => {
                     onChangeRow?.(row.key);
-                    setEditingKey((cur) => (cur === row.key ? null : row.key));
+                    if (inlineEdit) {
+                      setEditingKey((cur) => (cur === row.key ? null : row.key));
+                    }
                   }}
                   className="text-xs font-semibold text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
                 >
-                  {editingKey === row.key ? "Lưu" : "Thay đổi"}
+                  {inlineEdit && editingKey === row.key ? saveLabel : actionLabel}
+                  <span className="sr-only"> {row.label}</span>
                 </button>
               </div>
             </div>

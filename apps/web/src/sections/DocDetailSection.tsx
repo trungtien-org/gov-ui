@@ -91,6 +91,9 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
           <Badge variant="default" size="sm">
             {locale === "vi" ? entry.groupVi : entry.groupEn}
           </Badge>
+          <Badge variant="success" size="sm">
+            WCAG 2.2 AA/AAA
+          </Badge>
           <a
             href={`${REGISTRY_BASE}/${entry.slug}.json`}
             target="_blank"

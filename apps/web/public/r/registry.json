@@ -1708,6 +1708,24 @@
       ]
     },
     {
+      "name": "phase-banner",
+      "type": "registry:block",
+      "title": "Phase Banner (GOV.UK)",
+      "description": "Compact public-service lifecycle strip (Alpha / Beta / Pilot / Live) placed below agency headers with accessible tag, concise guidance, and feedback link.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/phase-banner.tsx",
+          "type": "registry:block",
+          "target": "src/components/ui/gov/phase-banner.tsx"
+        }
+      ]
+    },
+    {
       "name": "portal-404",
       "type": "registry:block",
       "title": "Official Portal 404 Page",
@@ -1776,11 +1794,13 @@
         "https://trungtien-org.github.io/gov-ui/r/badge.json",
         "https://trungtien-org.github.io/gov-ui/r/button.json",
         "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/check-answers.json",
         "https://trungtien-org.github.io/gov-ui/r/error-summary.json",
         "https://trungtien-org.github.io/gov-ui/r/file-dropzone.json",
         "https://trungtien-org.github.io/gov-ui/r/form-field.json",
         "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
         "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/phase-banner.json",
         "https://trungtien-org.github.io/gov-ui/r/radio-group.json"
       ],
       "files": [
@@ -1825,6 +1845,25 @@
           "path": "gov-ui/blocks/stat-bar.tsx",
           "type": "registry:block",
           "target": "src/components/ui/gov/stat-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-by-step",
+      "type": "registry:block",
+      "title": "Step-by-Step Procedure Guide (GOV.UK / USWDS)",
+      "description": "Numbered vertical public-service and academic procedure navigation with aria-current step indicators, SLA hints, and expandable requirements.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/step-by-step.tsx",
+          "type": "registry:block",
+          "target": "src/components/ui/gov/step-by-step.tsx"
         }
       ]
     },

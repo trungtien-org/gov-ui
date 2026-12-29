@@ -127,3 +127,14 @@
   border-color: #002D18;
   font-weight: 600;
 }
+
+/* GOV.UK Error Summary — high-visibility solid crimson frame in civic-aaa */
+[data-gov-theme="civic-aaa"] .gov-error-summary {
+  border: 3px solid var(--gov-danger);
+  background-color: var(--gov-surface);
+}
+
+[data-gov-theme="civic-aaa"] .gov-phase-banner {
+  border-bottom: 2px solid var(--gov-border);
+  background-color: var(--gov-surface);
+}

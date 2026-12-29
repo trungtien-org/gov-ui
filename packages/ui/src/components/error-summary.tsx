@@ -25,6 +25,7 @@ export function ErrorSummary({
   ...props
 }: ErrorSummaryProps) {
   const boxRef = React.useRef<HTMLDivElement>(null);
+  const titleId = React.useId();
 
   React.useEffect(() => {
     if (focusOnError && errors.length > 0) {
@@ -34,25 +35,39 @@ export function ErrorSummary({
 
   if (errors.length === 0) return null;
 
+  const focusFieldById = (fieldId: string) => {
+    const target = document.getElementById(fieldId);
+    if (!target) return false;
+    const focusable =
+      target.matches("input, select, textarea, button, a[href], [tabindex]")
+        ? target
+        : target.querySelector<HTMLElement>(
+            "input, select, textarea, button, a[href], [tabindex]",
+          );
+    (focusable ?? target).focus();
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return true;
+  };
+
   return (
     <div
       ref={boxRef}
       tabIndex={-1}
       role="alert"
-      aria-labelledby="gov-error-summary-title"
+      aria-labelledby={titleId}
       className={cn(
-        "border border-[var(--gov-danger)]/50 border-l-[3px] border-l-[var(--gov-danger)] bg-[var(--gov-danger-soft)] p-4 rounded-[var(--gov-radius-control)]",
+        "gov-error-summary border border-[var(--gov-danger)]/50 border-l-[3px] border-l-[var(--gov-danger)] bg-[var(--gov-danger-soft)] p-4 rounded-[var(--gov-radius-control)]",
         className,
       )}
       {...props}
     >
       <h2
-        id="gov-error-summary-title"
+        id={titleId}
         className="text-[14px] font-semibold text-[var(--gov-danger-fg)] mb-2"
       >
         {title}
       </h2>
-      <ul className="list-disc pl-5 space-y-1 text-[13px]">
+      <ul className="list-disc pl-5 space-y-1.5 text-[13px]">
         {errors.map((err) => (
           <li key={err.id}>
             <a
@@ -61,16 +76,11 @@ export function ErrorSummary({
                 if (onSelectError) {
                   e.preventDefault();
                   onSelectError(err.id);
-                } else {
-                  const target = document.getElementById(err.id);
-                  if (target) {
-                    e.preventDefault();
-                    target.focus();
-                    target.scrollIntoView({ behavior: "smooth", block: "center" });
-                  }
+                } else if (focusFieldById(err.id)) {
+                  e.preventDefault();
                 }
               }}
-              className="font-medium text-[var(--gov-danger-fg)] underline underline-offset-4 hover:opacity-80"
+              className="font-semibold text-[var(--gov-danger-fg)] underline underline-offset-4 hover:opacity-80"
             >
               {err.message}
             </a>

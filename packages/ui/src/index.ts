@@ -79,6 +79,8 @@ export * from "./blocks/department-directory";
 export * from "./blocks/gov-theme-bar";
 export * from "./blocks/check-answers";
 export * from "./blocks/gov-identifier";
+export * from "./blocks/phase-banner";
+export * from "./blocks/step-by-step";
 
 /* Enterprise / Data / AI / Workspace Blocks (24) */
 export * from "./blocks/data-table";

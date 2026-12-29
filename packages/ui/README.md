@@ -1,17 +1,25 @@
-# `@trungtien-org/gov-ui`
+# `@trungtien-org/gov-ui` (v2.2.0)
 
 Authoritative, WCAG 2.2 AA/AAA React 19 & Tailwind CSS v4 component library built for **Universities, Research Institutes, Public Service Portals, and Government Agencies**.
 
-- **5 Distinct Institutional Themes:** `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc` × Light/Dark × Citizen Font Scale (`A- / A / A+`)
-- **106 Registry Items** + **68 Custom Civic & Academic SVG Icons** (`@trungtien-org/gov-ui/icons`)
-- **Standards-Aligned:** GOV.UK ErrorSummary & Focus `#FFDD00`, USWDS Official Banner & Identifier, Vietnamese Decree 30/2020/NĐ-CP A4 Document Viewer & Sample CA Digital Signature Badge
+- **5 Institutional Themes:** `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc` × Light/Dark × Citizen Font Scale (`A- / A / A+`) + `@media print` A4 rules
+- **108 Registry Items** (`3` foundation, `56` `@base-ui/react` primitives, `19` public-sector & university blocks, `24` data/AI/workspace blocks, `3` studios, `3` templates) + **68 Civic & Academic SVG Icons** (`@trungtien-org/gov-ui/icons`)
+- **Standards-Aligned:** GOV.UK `ErrorSummary`, `CheckAnswers`, `PhaseBanner`, `StepByStep` & `#FFDD00` focus; USWDS `OfficialBanner` & `GovIdentifier`; Vietnamese Decree 30/2020/NĐ-CP A4 `OfficialDocumentViewer` & `DigitalSignatureBadge`
+- **Benchmarks:** `7/7 knu-* --strict` (`0` issues) · `108/108` live showcase coverage · `0` real entities
 
-## Quick Install (shadcn Registry — Works Immediately)
+## Quick Install via `shadcn` Registry (Works Immediately)
+
+> **Package status:** `@trungtien-org/gov-ui` is not yet published to `npmjs.org`. Install source directly from the live shadcn Registry JSON below (all dependencies resolve automatically over HTTPS):
 
 ```bash
 npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json
 npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-banner.json
+npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/phase-banner.json
+npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/step-by-step.json
 npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json
 ```
 
-> All demo domains (`*.example.vn`), agencies, hotlines (`1800 0000`), and certificates (`Demo-CA`) are fictional examples for open-source UI illustration only.
+> **Example-Only Disclaimer:** All sample portals, institutions (`MHU`), domains (`*.example.vn`), certificate authorities (`Demo-CA`), and hotlines (`1800 0000`) are fictional examples for UI demonstration only.
+
+- Live Docs: [https://trungtien-org.github.io/gov-ui/](https://trungtien-org.github.io/gov-ui/)
+- License: [MIT](./LICENSE)
