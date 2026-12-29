@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-bar",
+  "type": "registry:ui",
+  "title": "Announcement Bar",
+  "description": "Dismissible institutional top alert bar for urgent public advisories, admission deadlines, or scheduled maintenance.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/announcement-bar.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"announcement-bar\" type=\"ui\" title=\"Announcement Bar\" description=\"Dismissible institutional top alert bar for urgent public advisories, admission deadlines, or scheduled maintenance.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { Badge } from \"./badge\";\n\nexport interface AnnouncementBarProps extends React.HTMLAttributes<HTMLDivElement> {\n  tag?: string;\n  message: string;\n  actionLabel?: string;\n  onAction?: () => void;\n  dismissible?: boolean;\n  tone?: \"primary\" | \"warning\" | \"info\";\n}\n\nexport function AnnouncementBar({\n  tag = \"THÔNG BÁO\",\n  message,\n  actionLabel,\n  onAction,\n  dismissible = true,\n  tone = \"primary\",\n  className,\n  ...props\n}: AnnouncementBarProps) {\n  const [visible, setVisible] = React.useState(true);\n  if (!visible) return null;\n\n  const toneClass =\n    tone === \"warning\"\n      ? \"bg-[var(--gov-warning-soft)] text-[var(--gov-warning-fg)] border-b border-[var(--gov-warning)]/40\"\n      : tone === \"info\"\n        ? \"bg-[var(--gov-info-soft)] text-[var(--gov-info-fg)] border-b border-[var(--gov-info)]/40\"\n        : \"bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]\";\n\n  return (\n    <div\n      role=\"region\"\n      aria-label={tag}\n      className={cn(\n        \"w-full px-4 py-2.5 text-sm flex flex-wrap items-center justify-between gap-3 rounded-[var(--gov-radius-sm)]\",\n        toneClass,\n        className,\n      )}\n      {...props}\n    >\n      <div className=\"flex flex-wrap items-center gap-2.5\">\n        <Badge\n          variant={tone === \"primary\" ? \"accent\" : tone === \"warning\" ? \"warning\" : \"info\"}\n          size=\"sm\"\n        >\n          {tag}\n        </Badge>\n        <span className=\"font-medium leading-snug\">{message}</span>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        {actionLabel && (\n          <button\n            type=\"button\"\n            onClick={onAction}\n            className=\"text-xs font-bold underline underline-offset-4 cursor-pointer hover:opacity-80\"\n          >\n            {actionLabel}\n          </button>\n        )}\n        {dismissible && (\n          <button\n            type=\"button\"\n            aria-label=\"Đóng thông báo\"\n            onClick={() => setVisible(false)}\n            className=\"text-xs font-bold px-1.5 py-0.5 rounded hover:bg-black/10 cursor-pointer\"\n          >\n            ✕\n          </button>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Accessible government and university callout banner with left accent stripe and semantic ARIA roles.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/alert.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"alert\" type=\"ui\" title=\"Alert\" description=\"Accessible government and university callout banner with left accent stripe and semantic ARIA roles.\" dependencies=\"class-variance-authority\"\n */\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/cn\";\n\nconst alertVariants = cva(\n  \"relative w-full p-4 border border-l-4 rounded-[var(--gov-radius-sm)] text-sm\",\n  {\n    variants: {\n      variant: {\n        info: \"bg-[var(--gov-info-soft)] text-[var(--gov-info-fg)] border-[var(--gov-info)]/40 border-l-[var(--gov-info)]\",\n        success:\n          \"bg-[var(--gov-success-soft)] text-[var(--gov-success-fg)] border-[var(--gov-success)]/40 border-l-[var(--gov-success)]\",\n        warning:\n          \"bg-[var(--gov-warning-soft)] text-[var(--gov-warning-fg)] border-[var(--gov-warning)]/40 border-l-[var(--gov-warning)]\",\n        danger:\n          \"bg-[var(--gov-danger-soft)] text-[var(--gov-danger-fg)] border-[var(--gov-danger)]/40 border-l-[var(--gov-danger)]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"info\",\n    },\n  },\n);\n\nexport interface AlertProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof alertVariants> {\n  title?: string;\n}\n\nexport function Alert({ className, variant, title, children, ...props }: AlertProps) {\n  return (\n    <div\n      role={variant === \"danger\" || variant === \"warning\" ? \"alert\" : \"status\"}\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    >\n      {title && <div className=\"font-bold mb-1\">{title}</div>}\n      <div className=\"leading-relaxed\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

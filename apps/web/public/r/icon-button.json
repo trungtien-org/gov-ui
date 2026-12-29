@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "icon-button",
+  "type": "registry:ui",
+  "title": "Icon Button",
+  "description": "Accessible square icon-only button requiring an aria-label for institutional toolbars.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "gov-provider",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/icon-button.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"icon-button\" type=\"ui\" title=\"Icon Button\" description=\"Accessible square icon-only button requiring an aria-label for institutional toolbars.\" dependencies=\"class-variance-authority\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { buttonVariants, type ButtonProps } from \"./button\";\n\nexport interface IconButtonProps extends Omit<ButtonProps, \"size\"> {\n  \"aria-label\": string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nconst SIZE_MAP = {\n  sm: \"h-8 w-8 p-0\",\n  md: \"h-10 w-10 p-0\",\n  lg: \"h-11 w-11 p-0\",\n};\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(\n  ({ className, variant = \"outline\", size = \"md\", type = \"button\", ...props }, ref) => (\n    <button\n      ref={ref}\n      type={type}\n      className={cn(buttonVariants({ variant }), SIZE_MAP[size], className)}\n      {...props}\n    />\n  ),\n);\nIconButton.displayName = \"IconButton\";\n"
+    }
+  ]
+}

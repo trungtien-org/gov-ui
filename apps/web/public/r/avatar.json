@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "Accessible institutional user avatar with initials fallback for faculty, officials, and students.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/avatar.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"avatar\" type=\"ui\" title=\"Avatar\" description=\"Accessible institutional user avatar with initials fallback for faculty, officials, and students.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {\n  src?: string;\n  alt?: string;\n  name?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nfunction getInitials(name?: string) {\n  if (!name) return \"VN\";\n  const parts = name.trim().split(/\\s+/);\n  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();\n  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();\n}\n\nconst SIZE_CLASSES = {\n  sm: \"h-8 w-8 text-xs\",\n  md: \"h-10 w-10 text-sm\",\n  lg: \"h-12 w-12 text-base\",\n};\n\nexport function Avatar({ src, alt, name, size = \"md\", className, ...props }: AvatarProps) {\n  const [imgFailed, setImgFailed] = React.useState(false);\n\n  return (\n    <span\n      className={cn(\n        \"inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-primary-soft)] text-[var(--gov-primary)] font-bold select-none\",\n        SIZE_CLASSES[size],\n        className,\n      )}\n      {...props}\n    >\n      {src && !imgFailed ? (\n        <img\n          src={src}\n          alt={alt ?? name ?? \"Avatar\"}\n          onError={() => setImgFailed(true)}\n          className=\"h-full w-full object-cover\"\n        />\n      ) : (\n        <span aria-label={alt ?? name}>{getInitials(name)}</span>\n      )}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

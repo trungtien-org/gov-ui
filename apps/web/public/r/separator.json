@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "title": "Separator",
+  "description": "Horizontal or vertical structural divider supporting administrative double-rule variant.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/separator.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"separator\" type=\"ui\" title=\"Separator\" description=\"Horizontal or vertical structural divider supporting administrative double-rule variant.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n  double?: boolean;\n}\n\nexport function Separator({\n  orientation = \"horizontal\",\n  double = false,\n  className,\n  ...props\n}: SeparatorProps) {\n  return (\n    <div\n      role=\"separator\"\n      aria-orientation={orientation}\n      className={cn(\n        orientation === \"horizontal\"\n          ? double\n            ? \"w-full border-t-[3px] border-double border-[var(--gov-border-strong)]\"\n            : \"w-full h-px bg-[var(--gov-border)]\"\n          : \"h-full w-px bg-[var(--gov-border)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

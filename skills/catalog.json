@@ -1,0 +1,58 @@
+{
+  "name": "gov-ui-skills",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "name": "gov-ui",
+      "title": "Gov UI Core Architecture & 5 Institutional Themes",
+      "description": "Setup GovProvider, 5 institutional themes, citizen font scaling, and dual npm/shadcn distribution.",
+      "tags": ["core", "themes", "provider"]
+    },
+    {
+      "name": "gov-wcag-aaa",
+      "title": "WCAG 2.2 AA/AAA & GOV.UK Accessibility Audit",
+      "description": "Enforce WCAG AAA contrast, #FFDD00 focus rings, ErrorSummary auto-focus, and A-/A/A+ font scaling.",
+      "tags": ["accessibility", "wcag", "govuk"],
+      "scripts": ["scripts/check-contrast.mjs"]
+    },
+    {
+      "name": "gov-decree-30",
+      "title": "Vietnamese Decree 30/2020/ND-CP & CA Digital Signatures",
+      "description": "Format official administrative documents (Quốc hiệu, Tiêu ngữ, Số/Ký hiệu, Nơi nhận, CA seal) and A4 print CSS.",
+      "tags": ["decree-30", "legal", "print-a4"],
+      "scripts": ["scripts/check-decree30.mjs"]
+    },
+    {
+      "name": "gov-university-portal",
+      "title": "University Student Portal & Credit GPA Systems",
+      "description": "Design Vietnamese higher-education portals with timetables, 10/4 GPA transcripts, tuition calculators, and AI advisors.",
+      "tags": ["university", "academic", "gpa"]
+    },
+    {
+      "name": "gov-public-service-flow",
+      "title": "One-Stop Public Service Flows & VNeID SSO",
+      "description": "Build 4-step online dossier wizards, Check Answers summaries, SLA trackers, and VNeID Level 2 authentication.",
+      "tags": ["dvc", "vneid", "wizard"]
+    },
+    {
+      "name": "gov-bilingual-vietnamese",
+      "title": "Vietnamese-First Bilingual Typography & Diacritic Audit",
+      "description": "Ensure crisp Be Vietnam Pro / Source Serif 4 diacritics, tabular numerals, and Vietnamese-first VI/EN switching.",
+      "tags": ["vietnamese", "i18n", "typography"],
+      "scripts": ["scripts/check-vietnamese.mjs"]
+    },
+    {
+      "name": "gov-admin-ops-density",
+      "title": "High-Density QLVB & Admin Operations Workbenches",
+      "description": "Configure compact 8-hour admin-ops tables, dispatch Kanban boards, split panes, and audit logs without visual clutter.",
+      "tags": ["qlvb", "admin-ops", "tables"]
+    },
+    {
+      "name": "gov-mcp-registry",
+      "title": "Gov UI CLI, shadcn Registry & MCP Integration",
+      "description": "Install Gov UI items via CLI or shadcn registry JSON, run stdio MCP server, and validate 100% showcase coverage.",
+      "tags": ["cli", "mcp", "registry"],
+      "scripts": ["scripts/check-registry.mjs"]
+    }
+  ]
+}

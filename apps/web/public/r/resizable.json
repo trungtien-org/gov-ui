@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "title": "Resizable",
+  "description": "Adjustable split-pane container for side-by-side Decree 30 document viewing and QLVB routing metadata.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/resizable.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"resizable\" type=\"ui\" title=\"Resizable\" description=\"Adjustable split-pane container for side-by-side Decree 30 document viewing and QLVB routing metadata.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface ResizableProps {\n  left: React.ReactNode;\n  right: React.ReactNode;\n  defaultSplit?: number;\n  className?: string;\n}\n\nexport function Resizable({\n  left,\n  right,\n  defaultSplit = 48,\n  className,\n}: ResizableProps) {\n  const [split, setSplit] = React.useState(defaultSplit);\n  const containerRef = React.useRef<HTMLDivElement>(null);\n\n  const onDragStart = (e: React.MouseEvent) => {\n    e.preventDefault();\n    const onMove = (ev: MouseEvent) => {\n      const rect = containerRef.current?.getBoundingClientRect();\n      if (!rect) return;\n      const pct = ((ev.clientX - rect.left) / rect.width) * 100;\n      setSplit(Math.min(75, Math.max(25, pct)));\n    };\n    const onUp = () => {\n      window.removeEventListener(\"mousemove\", onMove);\n      window.removeEventListener(\"mouseup\", onUp);\n    };\n    window.addEventListener(\"mousemove\", onMove);\n    window.addEventListener(\"mouseup\", onUp);\n  };\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"flex flex-col sm:flex-row rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden\",\n        className,\n      )}\n    >\n      <div style={{ flexBasis: `${split}%` }} className=\"p-3.5 min-w-0\">\n        {left}\n      </div>\n      <div\n        role=\"separator\"\n        aria-orientation=\"vertical\"\n        aria-valuenow={Math.round(split)}\n        tabIndex={0}\n        onMouseDown={onDragStart}\n        onKeyDown={(e) => {\n          if (e.key === \"ArrowLeft\") setSplit((s) => Math.max(25, s - 5));\n          if (e.key === \"ArrowRight\") setSplit((s) => Math.min(75, s + 5));\n        }}\n        className=\"hidden sm:flex w-2 cursor-col-resize items-center justify-center bg-[var(--gov-surface-alt)] border-x border-[var(--gov-border)] hover:bg-[var(--gov-primary-soft)]\"\n      >\n        <span className=\"h-6 w-0.5 bg-[var(--gov-border-strong)]\" />\n      </div>\n      <div style={{ flexBasis: `${100 - split}%` }} className=\"p-3.5 min-w-0\">\n        {right}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

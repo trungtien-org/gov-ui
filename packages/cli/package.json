@@ -1,0 +1,51 @@
+{
+  "name": "@gov-ui/cli",
+  "version": "1.0.0",
+  "description": "CLI and stdio MCP server for scaffolding and installing Gov UI components, skills, and registry items",
+  "license": "MIT",
+  "author": "trungtien-org",
+  "homepage": "https://trungtien-org.github.io/gov-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trungtien-org/gov-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/trungtien-org/gov-ui/issues"
+  },
+  "keywords": [
+    "gov-ui",
+    "cli",
+    "mcp",
+    "shadcn",
+    "registry",
+    "government",
+    "university",
+    "wcag-aaa",
+    "react",
+    "tailwindcss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "gov-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test src/__tests__/cli-mcp.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}

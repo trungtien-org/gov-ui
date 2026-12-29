@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tag-input",
+  "type": "registry:ui",
+  "title": "Tag Input",
+  "description": "Accessible keyword/recipient tag input for Decree 30 distribution lists (Nơi nhận) and research keywords.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/tag-input.tsx",
+      "type": "registry:ui",
+      "content": "/**\n * @registry name=\"tag-input\" type=\"ui\" title=\"Tag Input\" description=\"Accessible keyword/recipient tag input for Decree 30 distribution lists (Nơi nhận) and research keywords.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\nimport { Badge } from \"./badge\";\n\nexport interface TagInputProps {\n  initialTags?: string[];\n  placeholder?: string;\n  onChange?: (tags: string[]) => void;\n  className?: string;\n}\n\nexport function TagInput({\n  initialTags = [\"Phòng Đào tạo\", \"Văn thư lưu trữ\"],\n  placeholder = \"Nhập đơn vị nhận rồi nhấn Enter...\",\n  onChange,\n  className,\n}: TagInputProps) {\n  const [tags, setTags] = React.useState<string[]>(initialTags);\n  const [draft, setDraft] = React.useState(\"\");\n\n  const addTag = () => {\n    const clean = draft.trim();\n    if (!clean || tags.includes(clean)) return;\n    const next = [...tags, clean];\n    setTags(next);\n    setDraft(\"\");\n    onChange?.(next);\n  };\n\n  return (\n    <div\n      className={cn(\n        \"gov-input-surface flex flex-wrap items-center gap-1.5 p-2 min-h-[42px]\",\n        className,\n      )}\n    >\n      {tags.map((tag) => (\n        <Badge key={tag} variant=\"default\" size=\"sm\" className=\"gap-1\">\n          <span>{tag}</span>\n          <button\n            type=\"button\"\n            aria-label={`Gỡ ${tag}`}\n            onClick={() => {\n              const next = tags.filter((t) => t !== tag);\n              setTags(next);\n              onChange?.(next);\n            }}\n            className=\"text-[var(--gov-muted)] hover:text-[var(--gov-danger)] cursor-pointer font-bold\"\n          >\n            ×\n          </button>\n        </Badge>\n      ))}\n      <input\n        type=\"text\"\n        value={draft}\n        onChange={(e) => setDraft(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\") {\n            e.preventDefault();\n            addTag();\n          }\n        }}\n        placeholder={placeholder}\n        className=\"flex-1 min-w-[140px] bg-transparent px-1.5 py-0.5 text-sm text-[var(--gov-text)] focus:outline-none\"\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Nghiên cứu & Tuyên ngôn Thiết kế `gov-ui` (Research & Design Manifesto)
+
+> **Chuẩn mực — Dễ đọc — Tiếp cận Tối đa — Tôn trọng Thể thức Công lập Việt Nam**
+> Tài liệu nghiên cứu gốc và tuyên ngôn kiến trúc của **`gov-ui`** — thư viện giao diện mã nguồn mở cho **Trường Đại học, Viện Nghiên cứu, Cổng Dịch vụ công và Cơ quan Nhà nước Việt Nam**.
+
+---
+
+## 1. Tổng hợp Nghiên cứu Chuẩn Thiết kế Công lập Quốc tế & Việt Nam
+
+Trước khi viết dòng mã đầu tiên, `gov-ui` tổng hợp và chuẩn hóa các quy chuẩn đã được kiểm chứng trên hàng chục triệu người dân và sinh viên từ 6 hệ thống hàng đầu:
+
+### 1.1. GOV.UK Design System (Vương quốc Anh — WCAG 2.2 AA/AAA)
+- **Vòng focus vàng–đen chuẩn mực (`#FFDD00` + gạch chân `3px solid #0B0C0C`):** Đáp ứng tuyệt đối WCAG 2.2 Focus Appearance & Non-Text Contrast (1.4.11). Khi công dân di chuyển bằng bàn phím (`Tab`), mọi liên kết, nút và ô nhập liệu đều có nền vàng sáng `#FFDD00`, chữ đen `#0B0C0C` và viền đáy đen đậm `3px` không thể nhầm lẫn trên mọi nền sáng/tối.
+- **Error Summary Box (`ErrorSummary`):** Đặt ngay đầu trang/form, tự động nhận `focus()` bằng JavaScript (`tabIndex={-1}`, `role="alert"`) khi có lỗi hợp lệ hóa; mỗi dòng lỗi là một liên kết nhảy thẳng tới đúng trường nhập liệu bị lỗi (`aria-describedby`), đạt chuẩn WCAG 3.3.1 & 3.3.3.
+- **Nút hành động chính xanh lá (`#00703C`) kèm cạnh đáy 3D (`0 2px 0 #002d18`):** Tạo phân cấp hành động rõ ràng, độ tương phản cao, loại bỏ nhầm lẫn giữa nút gửi hồ sơ chính và nút phụ.
+- **Mẫu Task List & Check Answers (`CheckAnswers`):** Cho phép công dân kiểm tra lại toàn bộ dữ liệu kê khai kèm nút *"Thay đổi / Change"* trên từng dòng trước khi ký/nộp hồ sơ chính thức.
+
+### 1.2. USWDS (U.S. Web Design System — GSA Hoa Kỳ)
+- **Official Government Banner (`OfficialBanner`):** Thanh xác nhận đầu trang (*"Trang thông tin chính thức của Cơ quan Nhà nước / Trường Đại học"*), kèm bảng xổ xuống giải thích cách nhận diện tên miền `.gov.vn` / `.edu.vn` và kết nối bảo mật HTTPS.
+- **Identifier (`GovIdentifier`):** Chân trang định danh cơ quan chủ quản bắt buộc (cơ quan cấp trên, liên kết pháp lý, chính sách bảo mật, công khai thông tin, đường dây nóng tiếp nhận phản ánh).
+- **Process List & Step Indicator (`PublicServiceWizard`):** Hiển thị rõ vị trí hiện tại trong quy trình nhiều bước (*Bước 2/4: Kê khai thông tin*), giảm tỷ lệ bỏ dở khi nộp hồ sơ trực tuyến.
+- **Summary Box:** Hộp tóm tắt điều kiện, thành phần hồ sơ bắt buộc trước khi thực hiện thủ tục.
+
+### 1.3. SGDS (Singapore Government Design System — GovTech) & French DSFR (Système de Design de l'État)
+- **Institutional Masthead & Brand Block:** Bố cục đầu trang trang nghiêm, cân đối logo cơ quan, thanh tìm kiếm thủ tục, chuyển đổi ngôn ngữ VI/EN và chế độ Sáng/Tối.
+- **Typography dễ đọc:** SGDS ưu tiên **Inter** (x-height cao, chữ số `tabular-nums` rõ nét); DSFR tách bạch **sans-serif** cho giao diện điều hướng và **serif** cho văn bản chính sách/pháp quy.
+- **Thẻ thông tin rõ nét (High-clarity cards) & Xác thực công dân (FranceConnect → VNeID SSO):** Tách rõ tầng thông tin, không lạm dụng đổ bóng hay hiệu ứng giải trí.
+
+### 1.4. Cổng Dịch vụ công Quốc gia Việt Nam (`dichvucong.gov.vn`) & Nghị định 30/2020/NĐ-CP
+- **Thể thức văn bản hành chính theo Phụ lục I — Nghị định 30/2020/NĐ-CP (05/03/2020):**
+  1. **Quốc hiệu & Tiêu ngữ (góc trên bên phải):** `CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM` (in hoa, đậm, 12–13pt) và `Độc lập - Tự do - Hạnh phúc` (in thường, đậm, 13–14pt, canh giữa, có đường kẻ ngang liền bên dưới bằng độ dài dòng chữ).
+  2. **Tên cơ quan chủ quản & cơ quan ban hành (góc trên bên trái):** Cơ quan cấp trên in hoa thường, cơ quan ban hành in hoa đậm, có đường kẻ ngang dài 1/3–1/2 phía dưới.
+  3. **Số và ký hiệu văn bản:** Định dạng chuẩn `Số: 128/QĐ-ĐHQG`, `Số: 452/TB-UBND`, `Số: 1024/CV-VP`.
+  4. **Địa danh & ngày, tháng, năm ban hành:** Chữ nghiêng, đặt dưới Tiêu ngữ (ví dụ: *Hà Nội, ngày 29 tháng 12 năm 2026*).
+  5. **Tên loại văn bản & Trích yếu nội dung:** Canh giữa, chữ đậm, có đường kẻ ngắn cân đối bên dưới.
+  6. **Nơi nhận & Chữ ký số CA:** Cột trái ghi `Nơi nhận:` (nghiêng đậm 12pt) + danh sách nhận/Lưu VT (11pt); cột phải là khối thẩm quyền ký, họ tên và **Khung Chữ ký số CA** (Ban Cơ yếu Chính phủ / VNPT-CA / Viettel-CA — hiển thị rõ đơn vị ký, thời gian ký và trạng thái hợp lệ tương đương bản gốc giấy).
+- **Quy trình Một cửa điện tử & Mã hồ sơ chuẩn:** Định dạng mã hồ sơ hành chính công (ví dụ `H29.26-004821`), luồng trạng thái chuẩn: *Tiếp nhận → Phân công thụ lý → Thẩm định/Trình ký → Ban hành & Trả kết quả*, tích hợp xác thực **VNeID định danh mức 2**.
+
+### 1.5. Hệ thống Phần mềm Đại học Công lập Việt Nam
+- **Cổng thông tin Sinh viên & Đào tạo Tín chỉ:** Thời khóa biểu tuần theo tiết (Tiết 1–12), phòng học, giảng viên; bảng điểm học phần với quy đổi chuẩn Bộ GD&ĐT (thang điểm 10 → điểm chữ `A+, A, B+, B, C+, C, D+, D, F` → thang hệ 4.0, tự tính GPA tích lũy và xếp loại Xuất sắc/Giỏi/Khá/Trung bình); biểu học phí tín chỉ minh bạch; danh bạ Khoa/Viện/Phòng ban; cố vấn học tập AI.
+- **Quản lý Văn bản & Điều hành nội bộ (QLVB):** Xử lý mật độ dữ liệu cao suốt 8 tiếng/ngày cho văn thư và chuyên viên: lọc nhanh công văn Hỏa tốc/Khẩn, xem bản NĐ30 song song luồng trình ký và xác thực chữ ký số.
+
+---
+
+## 2. Tuyên ngôn Kiến trúc `gov-ui`
+
+1. **Tuyệt đối không dùng font kỳ dị hay phong cách pixel/trò chơi:** Mọi pixel của `gov-ui` phục vụ tính dễ đọc, trang nghiêm và tin cậy.
+   - **UI Sans:** `Be Vietnam Pro`, `Inter`, `system-ui` — tối ưu dấu xếp tầng tiếng Việt (`ắ, ặ, ệ, ộ, ứ, ự`).
+   - **Văn bản pháp quy & Học thuật:** `Source Serif 4`, `Times New Roman`, `Georgia`.
+   - **Mã hồ sơ / Số văn bản / Mã SV (`tabular-nums`):** `IBM Plex Mono`, `ui-monospace`.
+2. **Trợ năng chủ động cho mọi công dân:** `<GovProvider>` tích hợp sẵn điều chỉnh cỡ chữ tức thì `scale: "sm" | "md" | "lg"` (`A- / A / A+`), `highContrast`, `reducedMotion`, và bộ quy tắc `@media print` để in thẳng văn bản hành chính khổ A4 sạch đẹp (ẩn thanh điều hướng, giữ nguyên thể thức NĐ30).
+3. **5 Biến thể Thể chế KHÁC BIỆT CẤU TRÚC & BỀ MẶT (1 API duy nhất):**
+
+| Biến thể (`data-gov-theme`) | Ngữ cảnh triển khai | Kiến trúc bề mặt & Hình học đặc trưng |
+|---|---|---|
+| `gov-portal` | Cổng Dịch vụ công, Bộ ngành, UBND | Nền trắng ngà `#F8F9FA`, thẻ trắng `#FFFFFF`, **dải tiêu đề đỏ thẫm quốc gia `#B91C1C` + chỉ vàng đồng `#CA8A04`**, bo `6px`, đổ bóng trang trọng nhẹ. |
+| `university` | Cổng Đại học, Viện nghiên cứu, Đào tạo | Nền xanh lam siêu nhạt `#F4F7FC`, **xanh navy học thuật `#0F3D7A` + lam tri thức `#2563EB` + chỉ vàng `#D97706`**, thẻ có **dải nhấn dọc cạnh trái (`border-l-4`)**, bo `8px`. |
+| `admin-ops` | Văn thư, QLVB, Chuyên viên nội bộ | Mật độ cao (`compact`), nền xám lạnh `#F1F5F9` / `#0F172A`, **viền `1px` sắc nét, bo vuông gọn `4px`, 0 bóng thừa**, thanh tiêu đề bảng xám header rõ rệt. |
+| `civic-aaa` | Tiếp cận Tối đa (chuẩn GOV.UK AAA) | Tương phản cực đại **`#0B0C0C` trên `#FFFFFF`**, **bo `0px`, viền đen `2px solid`**, **focus vàng `#FFDD00` + gạch chân đen `3px`**, nút chính xanh lá `#00703C` cạnh đáy 3D `0 2px 0 #002d18`, cỡ chữ nền lớn `18px`. |
+| `decree-doc` | Văn bản Pháp quy & Biểu mẫu A4 (NĐ30) | Nền bàn giấy `#ECEAE4` nâng **tờ giấy A4 `#FFFFFF`**, **font Serif `Source Serif 4`**, **đường kẻ đôi hành chính (`3px double`)**, mực xanh than `#1E293B` + dấu đỏ cơ quan `#B91C1C`, chuẩn in A4. |
+
+4. **Song song hai kênh phân phối & AI-Native:**
+   - Gói npm độc lập `gov-ui` + `gov-ui/icons` + `gov-ui/styles.css`.
+   - Registry JSON tương thích shadcn (`/r/*.json`, `/r/registry.json`) + `llms.txt` + CLI `@gov-ui/cli` + stdio MCP Server (8 tools) + 8 kỹ năng AI (`gov-*`).
+   - **100% Live Interactive Showcase** kiểm chứng tự động bằng `scripts/verify-showcase-coverage.mjs`.

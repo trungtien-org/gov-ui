@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-bar",
+  "type": "registry:block",
+  "title": "Institutional Stat Bar",
+  "description": "Compact horizontal executive KPI strip for top-of-page transparency reporting.",
+  "dependencies": [],
+  "registryDependencies": [
+    "gov-provider"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/blocks/stat-bar.tsx",
+      "type": "registry:block",
+      "content": "/**\n * @registry name=\"stat-bar\" type=\"block\" title=\"Institutional Stat Bar\" description=\"Compact horizontal executive KPI strip for top-of-page transparency reporting.\" dependencies=\"\"\n */\nimport { cn } from \"../lib/cn\";\n\nexport interface StatBarItem {\n  label: string;\n  value: string;\n  note?: string;\n}\n\nconst DEFAULT_ITEMS: StatBarItem[] = [\n  { label: \"Thủ tục trực tuyến\", value: \"1.428\", note: \"Mức độ 4\" },\n  { label: \"Sinh viên đang theo học\", value: \"38.650\", note: \"12 Trường/Khoa\" },\n  { label: \"Văn bản ký số CA\", value: \"98,7%\", note: \"Nghị định 30\" },\n  { label: \"Tiếp cận WCAG\", value: \"AA / AAA\", note: \"Đã kiểm định\" },\n];\n\nexport interface StatBarProps {\n  items?: StatBarItem[];\n  className?: string;\n}\n\nexport function StatBar({ items = DEFAULT_ITEMS, className }: StatBarProps) {\n  return (\n    <div\n      className={cn(\n        \"gov-card grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--gov-border)]\",\n        className,\n      )}\n    >\n      {items.map((item) => (\n        <div key={item.label} className=\"p-4\">\n          <div className=\"text-xs font-semibold text-[var(--gov-muted)]\">{item.label}</div>\n          <div className=\"text-xl font-mono font-bold text-[var(--gov-primary)] mt-1 gov-tabular\">\n            {item.value}\n          </div>\n          {item.note && <div className=\"text-[11px] text-[var(--gov-muted)] mt-0.5\">{item.note}</div>}\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ]
+}
