@@ -65,7 +65,7 @@ export function GovMetricGrid({ metrics = DEFAULT_METRICS, className }: GovMetri
         <Card key={m.id}>
           <CardContent className="p-4 space-y-2">
             <div className="text-xs font-semibold text-[var(--gov-muted)]">{m.label}</div>
-            <div className="text-2xl font-bold text-[var(--gov-text)]">
+            <div className="text-2xl font-semibold text-[var(--gov-text)]">
               <AnimatedNumber value={m.value} decimals={m.decimals ?? 0} suffix={m.suffix ?? ""} />
             </div>
             <Badge size="sm" variant={m.tone ?? "default"}>

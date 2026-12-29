@@ -37,7 +37,7 @@ export function VneidSsoAuthCard({ className }: VneidSsoAuthCardProps) {
       <CardContent>
         {step === "done" ? (
           <div className="space-y-3 text-sm">
-            <div className="flex items-center gap-2 text-[var(--gov-success)] font-bold">
+            <div className="flex items-center gap-2 text-[var(--gov-success)] font-semibold">
               <ShieldCheckIcon size={18} />
               <span>Xác thực định danh mức 2 thành công!</span>
             </div>

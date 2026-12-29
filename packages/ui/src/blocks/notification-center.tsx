@@ -58,7 +58,7 @@ export function NotificationCenter({ className }: NotificationCenterProps) {
               )}
             >
               <div className="space-y-0.5">
-                <div className={cn("text-xs leading-snug", item.unread ? "font-bold" : "font-medium")}>
+                <div className={cn("text-xs leading-snug", item.unread ? "font-semibold" : "font-medium")}>
                   {item.title}
                 </div>
                 <div className="text-[11px] text-[var(--gov-muted)]">{item.time}</div>

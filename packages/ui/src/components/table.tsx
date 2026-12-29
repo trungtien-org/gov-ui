@@ -1,14 +1,14 @@
 /**
- * @registry name="table" type="ui" title="Table" description="Clean authoritative HTML table primitives with tabular numerals, shaded institutional headers, and horizontal overflow protection." dependencies=""
+ * @registry name="table" type="ui" title="Table" description="Clean authoritative HTML table primitives with 40px default rows (32px compact in admin-ops), tabular numerals, and quiet neutral headers." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
 
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)]">
+    <div className="w-full overflow-x-auto rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)]">
       <table
-        className={cn("w-full border-collapse text-left text-sm gov-tabular", className)}
+        className={cn("w-full border-collapse text-left text-[13px] gov-tabular", className)}
         {...props}
       />
     </div>
@@ -21,7 +21,10 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn("gov-card-header-surface text-xs font-bold text-[var(--gov-text)]", className)}
+      className={cn(
+        "bg-[var(--gov-surface-alt)]/55 border-b border-[var(--gov-border)] text-[12px] font-medium text-[var(--gov-muted)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -37,14 +40,17 @@ export function TableBody({
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
   return (
     <tr
-      className={cn("hover:bg-[var(--gov-surface-alt)]/60 transition-colors", className)}
+      className={cn(
+        "hover:bg-[var(--gov-surface-alt)]/45 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+        className,
+      )}
       {...props}
     />
   );
 }
 
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th className={cn("px-3.5 py-2.5 font-bold whitespace-nowrap", className)} {...props} />;
+  return <th className={cn("px-3.5 py-2.5 font-medium whitespace-nowrap", className)} {...props} />;
 }
 
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {

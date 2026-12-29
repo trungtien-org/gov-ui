@@ -37,44 +37,44 @@ export function IconsSection({ locale }: { locale: Locale }) {
   });
 
   return (
-    <section className="space-y-5">
-      <div className="gov-card p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xl font-bold text-[var(--gov-text)]">
+    <section className="space-y-6">
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="space-y-1">
+            <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--gov-text)]">
               {locale === "vi"
-                ? `68 Biểu tượng Hành chính & Học thuật (gov-ui/icons)`
-                : `68 Custom Civic & Academic Vector Icons (gov-ui/icons)`}
-            </h2>
-            <p className="text-sm text-[var(--gov-muted)] mt-1">
+                ? "68 Biểu tượng Hành chính & Học thuật"
+                : "68 Civic & Academic Vector Icons"}
+            </h1>
+            <p className="text-[13px] text-[var(--gov-muted)] max-w-[65ch]">
               {locale === "vi"
-                ? "Nét 1.75px chuẩn mực, không rối mắt — nhấp vào bất kỳ biểu tượng nào để sao chép thẻ JSX."
+                ? "Nét 1.75px chuẩn mực, đồng nhất quang học — nhấp vào bất kỳ biểu tượng nào để sao chép thẻ JSX."
                 : "Crisp 1.75px stroke institutional SVG icons — click any icon to copy its JSX snippet."}
             </p>
           </div>
-          <Badge variant="primary" className="gov-tabular">
+          <Badge variant="default" size="sm" className="gov-tabular font-mono">
             {filtered.length} / {GOV_ICON_NAMES.length}
           </Badge>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-3 justify-between">
+        <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
           <Input
-            aria-label="Tìm kiếm biểu tượng"
+            aria-label={locale === "vi" ? "Tìm kiếm biểu tượng" : "Search icons"}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={locale === "vi" ? "Tìm biểu tượng (VD: dấu, văn bằng, VNeID)..." : "Search icons..."}
-            className="md:max-w-sm"
+            className="md:max-w-xs"
           />
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-1">
             {CATEGORIES.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setCat(c.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] border cursor-pointer ${
+                className={`h-8 px-3 text-[12px] font-medium rounded-[var(--gov-radius-control)] border cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                   cat === c.id
                     ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
-                    : "bg-[var(--gov-surface)] text-[var(--gov-text)] border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)]"
+                    : "bg-[var(--gov-surface)] text-[var(--gov-muted)] border-[var(--gov-border)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]"
                 }`}
               >
                 {locale === "vi" ? c.vi : c.en}
@@ -102,11 +102,11 @@ export function IconsSection({ locale }: { locale: Locale }) {
                 setCopied(name);
                 window.setTimeout(() => setCopied(null), 1500);
               }}
-              className="gov-card p-3.5 text-left flex flex-col items-center justify-center gap-2 text-center hover:border-[var(--gov-primary)] cursor-pointer transition-colors"
+              className="gov-card p-3.5 flex flex-col items-center justify-center gap-2 text-center hover:border-[var(--gov-border-strong)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
             >
-              <Icon size={24} className="text-[var(--gov-primary)]" />
-              <div className="text-xs font-bold text-[var(--gov-text)] leading-tight">
-                {isCopied ? "✓ Đã chép JSX" : locale === "vi" ? meta.labelVi : meta.labelEn}
+              <Icon size={20} className="text-[var(--gov-text)]" />
+              <div className="text-[12px] font-medium text-[var(--gov-text)] leading-tight">
+                {isCopied ? "✓ Đã chép" : locale === "vi" ? meta.labelVi : meta.labelEn}
               </div>
               <div className="font-mono text-[10px] text-[var(--gov-muted)] truncate max-w-full">
                 {name}

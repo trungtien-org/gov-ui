@@ -31,7 +31,7 @@ export function RadioGroup({
   return (
     <fieldset className={cn("space-y-2.5", className)}>
       {legend && (
-        <legend className="text-sm font-bold text-[var(--gov-text)] mb-2">{legend}</legend>
+        <legend className="text-sm font-semibold text-[var(--gov-text)] mb-2">{legend}</legend>
       )}
       <BaseRadioGroup
         value={value}

@@ -111,11 +111,11 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
 
       <CardContent className="space-y-4">
         {submittedCode ? (
-          <div className="rounded-[var(--gov-radius-sm)] border-2 border-[var(--gov-success)] bg-[var(--gov-success-soft)] p-5 space-y-2.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--gov-success-fg)]">
+          <div className="rounded-[var(--gov-radius-control)] border border-[var(--gov-success)]/40 bg-[var(--gov-success-soft)] p-5 space-y-2.5">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--gov-success-fg)]">
               Tiếp nhận hồ sơ thành công
             </div>
-            <div className="text-2xl font-mono font-bold text-[var(--gov-success-fg)] gov-tabular">
+            <div className="text-2xl font-mono font-semibold text-[var(--gov-success-fg)] gov-tabular">
               Mã hồ sơ: {submittedCode}
             </div>
             <p className="text-sm text-[var(--gov-success-fg)]">
@@ -135,7 +135,7 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
           </div>
         ) : (
           <>
-            <ErrorSummary errors={errors} autoFocus />
+            <ErrorSummary errors={errors} focusOnError />
 
             {step === 0 && (
               <RadioGroup
@@ -208,7 +208,7 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
 
             {step === 3 && (
               <div className="space-y-3 text-sm">
-                <div className="font-bold text-[var(--gov-text)]">
+                <div className="font-semibold text-[var(--gov-text)]">
                   Kiểm tra lại thông tin trước khi nộp (Check Answers)
                 </div>
                 <dl className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-sm)]">

@@ -75,16 +75,16 @@ export function Calendar({
           type="button"
           onClick={prevMonth}
           aria-label="Tháng trước"
-          className="h-8 w-8 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)] cursor-pointer font-bold"
+          className="h-8 w-8 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)] cursor-pointer font-semibold"
         >
           ‹
         </button>
-        <div className="text-sm font-bold text-[var(--gov-text)]">{monthLabel}</div>
+        <div className="text-sm font-semibold text-[var(--gov-text)]">{monthLabel}</div>
         <button
           type="button"
           onClick={nextMonth}
           aria-label="Tháng sau"
-          className="h-8 w-8 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)] cursor-pointer font-bold"
+          className="h-8 w-8 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)] cursor-pointer font-semibold"
         >
           ›
         </button>
@@ -116,7 +116,7 @@ export function Calendar({
               className={cn(
                 "h-8 w-full rounded-[var(--gov-radius-sm)] font-medium cursor-pointer transition-colors",
                 isSelected
-                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] font-bold"
+                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] font-semibold"
                   : "text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
               )}
             >

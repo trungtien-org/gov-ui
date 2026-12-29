@@ -46,7 +46,7 @@ export function CheckAnswers({
               key={row.key}
               className="px-5 py-3.5 grid sm:grid-cols-[220px_1fr_auto] items-center gap-2"
             >
-              <dt className="font-bold text-[var(--gov-text)]">{row.label}</dt>
+              <dt className="font-semibold text-[var(--gov-text)]">{row.label}</dt>
               <dd className="text-[var(--gov-text)]">
                 {editingKey === row.key ? (
                   <input

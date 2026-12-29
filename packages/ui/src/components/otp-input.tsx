@@ -57,7 +57,7 @@ export function OtpInput({ length = 6, value, onChange, className }: OtpInputPro
               refs.current[idx - 1]?.focus();
             }
           }}
-          className="gov-input-surface h-11 w-10 text-center font-mono text-base font-bold gov-tabular"
+          className="gov-input-surface h-11 w-10 text-center font-mono text-base font-semibold gov-tabular"
         />
       ))}
     </div>

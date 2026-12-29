@@ -23,10 +23,10 @@ export function Portal404({
   return (
     <Card className={cn("w-full", className)}>
       <CardContent className="p-6 sm:p-8 space-y-4">
-        <div className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--gov-danger)]">
+        <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--gov-danger)]">
           Mã lỗi HTTP 404 · Không tìm thấy trang
         </div>
-        <h2 className="text-2xl font-bold text-[var(--gov-text)]">
+        <h2 className="text-2xl font-semibold text-[var(--gov-text)]">
           Trang hoặc thủ tục bạn tìm hiện không tồn tại
         </h2>
         <p className="text-sm text-[var(--gov-muted)] max-w-xl leading-relaxed">

@@ -24,10 +24,10 @@ export function DocumentManagementTemplate({ className }: DocumentManagementTemp
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--gov-border)] pb-3">
         <div>
-          <div className="text-xs font-mono font-bold uppercase text-[var(--gov-primary)]">
+          <div className="text-xs font-mono font-semibold uppercase text-[var(--gov-primary)]">
             QLVB · Hệ thống Quản lý Văn bản & Điều hành Nội bộ
           </div>
-          <h2 className="text-lg font-bold text-[var(--gov-text)]">
+          <h2 className="text-lg font-semibold text-[var(--gov-text)]">
             Văn thư Điện tử, Luồng Trình ký & Chứng thực Chữ ký số CA
           </h2>
         </div>

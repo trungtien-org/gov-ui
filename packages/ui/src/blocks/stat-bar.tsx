@@ -1,5 +1,5 @@
 /**
- * @registry name="stat-bar" type="block" title="Institutional Stat Bar" description="Compact horizontal executive KPI strip for top-of-page transparency reporting." dependencies=""
+ * @registry name="stat-bar" type="block" title="Institutional Stat Bar" description="Quiet executive KPI strip with 12px muted labels, 22px semibold tabular numbers, and hairline dividers." dependencies=""
  */
 import { cn } from "../lib/cn";
 
@@ -11,7 +11,7 @@ export interface StatBarItem {
 
 const DEFAULT_ITEMS: StatBarItem[] = [
   { label: "Thủ tục trực tuyến", value: "1.428", note: "Mức độ 4" },
-  { label: "Sinh viên đang theo học", value: "38.650", note: "12 Trường/Khoa" },
+  { label: "Sinh viên đang theo học", value: "38.650", note: "12 Trường / Khoa" },
   { label: "Văn bản ký số CA", value: "98,7%", note: "Nghị định 30" },
   { label: "Tiếp cận WCAG", value: "AA / AAA", note: "Đã kiểm định" },
 ];
@@ -30,12 +30,14 @@ export function StatBar({ items = DEFAULT_ITEMS, className }: StatBarProps) {
       )}
     >
       {items.map((item) => (
-        <div key={item.label} className="p-4">
-          <div className="text-xs font-semibold text-[var(--gov-muted)]">{item.label}</div>
-          <div className="text-xl font-mono font-bold text-[var(--gov-primary)] mt-1 gov-tabular">
+        <div key={item.label} className="px-5 py-4">
+          <div className="text-[12px] font-medium text-[var(--gov-muted)]">{item.label}</div>
+          <div className="text-[22px] font-semibold tracking-tight text-[var(--gov-text)] mt-1 gov-tabular leading-tight">
             {item.value}
           </div>
-          {item.note && <div className="text-[11px] text-[var(--gov-muted)] mt-0.5">{item.note}</div>}
+          {item.note && (
+            <div className="text-[11px] text-[var(--gov-muted)] mt-1">{item.note}</div>
+          )}
         </div>
       ))}
     </div>

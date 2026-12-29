@@ -17,7 +17,7 @@ export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
     >
       {children}
       {required && (
-        <span aria-hidden="true" className="text-[var(--gov-danger)] font-bold">
+        <span aria-hidden="true" className="text-[var(--gov-danger)] font-semibold">
           *
         </span>
       )}

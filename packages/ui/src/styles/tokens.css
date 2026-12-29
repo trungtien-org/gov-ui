@@ -1,8 +1,11 @@
 /* ==========================================================================
-   Gov UI — Core Design Tokens, Typography, Accessibility & Print A4 System
+   Gov UI v2.0 — Knowns-Craft OKLCH Surface Architecture, Typography Ladder,
+   Concentric Radii, Tactile Motion Tokens, WCAG 2.2 AA/AAA & A4 Print System
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* Authoritative Standard Typography Stack (100% Vietnamese diacritic safe) */
   --gov-font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gov-font-serif: "Source Serif 4", "Times New Roman", Georgia, Cambria, serif;
@@ -12,68 +15,122 @@
 
   /* Citizen Font Scale (sm=A-, md=A, lg=A+) */
   --gov-text-scale: 1;
-  --gov-font-size-base: 15px;
-  --gov-line-height-base: 1.6;
+  --gov-font-size-base: 14px;
+  --gov-line-height-base: 1.5;
 
-  /* Core Neutral & Surface Defaults (overridden by each theme) */
-  --gov-bg: #F8F9FA;
-  --gov-surface: #FFFFFF;
-  --gov-surface-alt: #F3F4F6;
-  --gov-header-bg: #F8F9FA;
-  --gov-text: #111827;
-  --gov-muted: #4B5563;
-  --gov-border: #D1D5DB;
-  --gov-border-strong: #6B7280;
+  /* 4-Layer Quiet OKLCH Surface Hierarchy (Canvas -> Surface -> Muted -> Hairline) */
+  --gov-bg: oklch(0.99 0.002 90);
+  --gov-surface: oklch(1 0 0);
+  --gov-surface-alt: oklch(0.962 0.003 90);
+  --gov-header-bg: oklch(0.978 0.002 90);
+  --gov-text: oklch(0.185 0.006 250);
+  --gov-muted: oklch(0.46 0.008 250);
+  --gov-border: oklch(0.90 0.005 90);
+  --gov-border-strong: oklch(0.76 0.008 250);
 
-  /* Institutional Brand Tokens */
-  --gov-primary: #B91C1C;
-  --gov-primary-hover: #991B1B;
-  --gov-primary-fg: #FFFFFF;
-  --gov-primary-soft: #FEF2F2;
-  --gov-secondary: #1E3A8A;
-  --gov-accent: #CA8A04;
-  --gov-accent-soft: #FEF9C3;
-  --gov-accent-fg: #713F12;
-  --gov-link: #1D4ED8;
+  /* Single Calibrated Institutional Accent (default: gov-portal crimson) */
+  --gov-primary: oklch(0.47 0.175 26);
+  --gov-primary-hover: oklch(0.41 0.175 26);
+  --gov-primary-fg: oklch(0.99 0 0);
+  --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 10%, transparent);
+  --gov-secondary: oklch(0.38 0.12 258);
+  --gov-accent: oklch(0.64 0.13 82);
+  --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 13%, transparent);
+  --gov-accent-fg: oklch(0.40 0.09 78);
+  --gov-strip-accent: oklch(0.66 0.12 82);
+  --gov-link: var(--gov-primary);
 
-  /* Semantic Status (WCAG AA/AAA verified) */
-  --gov-success: #15803D;
-  --gov-success-soft: #DCFCE7;
-  --gov-success-fg: #14532D;
-  --gov-warning: #B45309;
-  --gov-warning-soft: #FEF3C7;
-  --gov-warning-fg: #78350F;
-  --gov-danger: #B91C1C;
-  --gov-danger-soft: #FEE2E2;
-  --gov-danger-fg: #7F1D1D;
-  --gov-info: #0369A1;
-  --gov-info-soft: #E0F2FE;
-  --gov-info-fg: #0C4A6E;
+  /* Semantic Status — 10-12% quiet tint with WCAG >= 4.5:1 ink */
+  --gov-success: oklch(0.50 0.14 152);
+  --gov-success-soft: color-mix(in oklch, var(--gov-success) 11%, transparent);
+  --gov-success-fg: oklch(0.37 0.11 152);
+  --gov-warning: oklch(0.60 0.15 72);
+  --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 12%, transparent);
+  --gov-warning-fg: oklch(0.42 0.11 68);
+  --gov-danger: oklch(0.50 0.18 25);
+  --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 11%, transparent);
+  --gov-danger-fg: oklch(0.40 0.15 25);
+  --gov-info: oklch(0.50 0.13 242);
+  --gov-info-soft: color-mix(in oklch, var(--gov-info) 11%, transparent);
+  --gov-info-fg: oklch(0.38 0.11 242);
 
-  /* Structural Geometry */
-  --gov-radius: 6px;
+  /* Semantic Terminal & Archival Document Surface Tokens */
+  --gov-terminal-bg: oklch(0.175 0.012 255);
+  --gov-terminal-fg: oklch(0.92 0.008 255);
+  --gov-terminal-muted: oklch(0.68 0.012 255);
+  --gov-terminal-border: oklch(0.29 0.014 255);
+  --gov-doc-paper: oklch(1 0 0);
+  --gov-doc-ink: oklch(0.20 0.014 255);
+  --gov-doc-muted: oklch(0.42 0.015 255);
+  --gov-doc-rule: oklch(0.76 0.012 255);
+
+  /* Concentric Geometry & Density Scale (Knowns 4px grid) */
+  --gov-radius: 10px;
+  --gov-radius-control: 6px;
   --gov-radius-sm: 4px;
-  --gov-radius-lg: 8px;
+  --gov-radius-lg: 14px;
   --gov-border-width: 1px;
-  --gov-shadow: 0 2px 6px rgba(17, 24, 39, 0.06);
-  --gov-shadow-lg: 0 10px 25px rgba(17, 24, 39, 0.12);
+  --gov-shadow: 0 1px 2px oklch(0.18 0.01 250 / 0.04);
+  --gov-shadow-lg: 0 12px 32px oklch(0.18 0.01 250 / 0.12), 0 2px 6px oklch(0.18 0.01 250 / 0.06);
   --gov-btn-ledge: none;
 
-  /* Card Structural Signatures (customized per theme) */
+  /* Control & Row Density */
+  --gov-ctrl-h-sm: 28px;
+  --gov-ctrl-h-md: 32px;
+  --gov-ctrl-h-lg: 36px;
+  --gov-row-h: 40px;
+  --gov-card-pad: 20px;
   --gov-card-border-top: var(--gov-border-width) solid var(--gov-border);
   --gov-card-border-left: var(--gov-border-width) solid var(--gov-border);
-  --gov-card-pad: 1.25rem;
 
-  /* Focus Ring (accessible baseline, upgraded to GOV.UK yellow in civic-aaa) */
+  /* Focus Ring (2px visible outline, upgraded to GOV.UK yellow in civic-aaa) */
   --gov-focus-bg: transparent;
-  --gov-focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.35);
   --gov-focus-outline: 2px solid var(--gov-primary);
-  --gov-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --gov-focus-ring: 0 0 0 3px color-mix(in oklch, var(--gov-primary) 22%, transparent);
+
+  /* Canonical Motion Tokens (knu-motion-tokens & knu-motion-choreography) */
+  --gov-dur-fast: 120ms;
+  --gov-dur: 180ms;
+  --gov-dur-slow: 280ms;
+  --gov-dur-travel: 420ms;
+  --gov-dur-glide: 410ms;
+  --gov-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gov-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --gov-ease-glide: linear(
+    0, 0.024, 0.084, 0.165, 0.257, 0.351, 0.443, 0.529, 0.607, 0.677,
+    0.738, 0.79, 0.834, 0.871, 0.901, 0.926, 0.945, 0.961, 0.973, 0.982,
+    0.989, 0.994, 0.998, 1, 1.002, 1.003, 1.003, 1.004, 1.004, 1.003,
+    1.003, 1.003, 1.003, 1.002, 1
+  );
+  --gov-transition: var(--gov-dur-fast) var(--gov-ease-out);
+
+  /* shadcn / Knowns UI Semantic Token Bridge */
+  --background: var(--gov-bg);
+  --foreground: var(--gov-text);
+  --card: var(--gov-surface);
+  --muted: var(--gov-surface-alt);
+  --muted-foreground: var(--gov-muted);
+  --border: var(--gov-border);
+  --ring: var(--gov-primary);
+}
+
+/* Native dark color-scheme parity */
+[data-gov-mode="dark"],
+.dark {
+  color-scheme: dark;
+}
+
+/* Suppress transition storms during one-frame theme switches */
+[data-theme-switching],
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
 }
 
 /* Font Scale Modifiers (A- / A / A+) */
 [data-gov-scale="sm"] {
-  --gov-text-scale: 0.92;
+  --gov-text-scale: 0.93;
   font-size: 14px;
 }
 
@@ -83,7 +140,7 @@
 }
 
 [data-gov-scale="lg"] {
-  --gov-text-scale: 1.14;
+  --gov-text-scale: 1.125;
   font-size: 18px;
 }
 
@@ -95,13 +152,24 @@
   --gov-muted: var(--gov-text);
 }
 
-/* Reduced Motion */
+/* Reduced Motion Parity (explicit attribute + OS media query) */
 [data-gov-reduced-motion="true"],
 [data-gov-reduced-motion="true"] * {
-  animation-duration: 0.001ms !important;
+  animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.001ms !important;
+  transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Base Document Defaults */
@@ -142,7 +210,7 @@ body {
   box-shadow: var(--gov-focus-ring);
 }
 
-/* Card Structural Surface Classes */
+/* Quiet Hairline Card Surface (Zero thick colored stripes) */
 .gov-card {
   background-color: var(--gov-surface);
   color: var(--gov-text);
@@ -158,33 +226,71 @@ body {
   border-bottom: var(--gov-border-width) solid var(--gov-border);
 }
 
+/* Tactile Primary Button (compositor-only, hover gated to fine pointers) */
 .gov-btn-primary {
   background-color: var(--gov-primary);
   color: var(--gov-primary-fg);
   border: var(--gov-border-width) solid var(--gov-primary);
-  border-radius: var(--gov-radius-sm);
+  border-radius: var(--gov-radius-control);
   box-shadow: var(--gov-btn-ledge);
-  transition: background-color var(--gov-transition), transform var(--gov-transition);
+  transition:
+    background-color var(--gov-dur-fast) var(--gov-ease-out),
+    opacity var(--gov-dur-fast) var(--gov-ease-out),
+    transform var(--gov-dur-fast) var(--gov-ease-out);
 }
 
-.gov-btn-primary:hover:not(:disabled) {
-  background-color: var(--gov-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .gov-btn-primary:hover:not(:disabled) {
+    background-color: var(--gov-primary-hover);
+  }
 }
 
+.gov-btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Quiet Hairline Input Surface */
 .gov-input-surface {
   background-color: var(--gov-surface);
   color: var(--gov-text);
-  border: var(--gov-border-width) solid var(--gov-border-strong);
-  border-radius: var(--gov-radius-sm);
+  border: var(--gov-border-width) solid var(--gov-border);
+  border-radius: var(--gov-radius-control);
+  transition:
+    border-color var(--gov-dur-fast) var(--gov-ease-out),
+    box-shadow var(--gov-dur-fast) var(--gov-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gov-input-surface:hover:not(:disabled) {
+    border-color: var(--gov-border-strong);
+  }
+}
+
+/* Concentric Inner Surface Helper (outer - inset, floor 2px) */
+.gov-concentric-inner {
+  border-radius: max(2px, calc(var(--gov-radius) - 4px));
 }
 
 /* Decree 30 A4 Sheet Utilities */
 .gov-a4-sheet {
-  background-color: #FFFFFF;
-  color: #111827;
+  background-color: var(--gov-doc-paper);
+  color: var(--gov-doc-ink);
   font-family: var(--gov-font-serif);
-  border: 1px solid #94A3B8;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--gov-doc-rule);
+  box-shadow: 0 2px 10px oklch(0.18 0.01 80 / 0.06);
+}
+
+/* Forced Colors (Windows High Contrast) Parity */
+@media (forced-colors: active) {
+  .gov-card,
+  .gov-input-surface,
+  .gov-btn-primary {
+    border: 1px solid CanvasText;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 
 /* Print Styles for Nghị định 30 / A4 Forms */

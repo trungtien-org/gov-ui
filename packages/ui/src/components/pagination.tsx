@@ -38,7 +38,7 @@ export function Pagination({
           aria-current={p === page ? "page" : undefined}
           onClick={() => onPageChange(p)}
           className={cn(
-            "h-9 min-w-9 px-2.5 text-xs font-bold rounded-[var(--gov-radius-sm)] border cursor-pointer",
+            "h-9 min-w-9 px-2.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] border cursor-pointer",
             p === page
               ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
               : "bg-[var(--gov-surface)] text-[var(--gov-text)] border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)]",

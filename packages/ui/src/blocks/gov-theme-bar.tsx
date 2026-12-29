@@ -1,5 +1,5 @@
 /**
- * @registry name="gov-theme-bar" type="block" title="Gov Institutional Theme Bar" description="Interactive control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale (A-/A/A+)." dependencies=""
+ * @registry name="gov-theme-bar" type="block" title="Gov Institutional Theme Bar" description="Refined segmented control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale." dependencies=""
  */
 import { cn } from "../lib/cn";
 import { useGov } from "../provider/GovProvider";
@@ -22,11 +22,15 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
   return (
     <div
       className={cn(
-        "gov-card p-3 flex flex-wrap items-center justify-between gap-3",
+        "rounded-[var(--gov-radius)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-1.5 flex flex-wrap items-center justify-between gap-2",
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Chọn biến thể giao diện">
+      <div
+        className="flex flex-wrap items-center gap-1"
+        role="group"
+        aria-label={locale === "vi" ? "Chọn biến thể giao diện" : "Select institutional theme"}
+      >
         {GOV_THEMES.map((t) => {
           const meta = GOV_THEME_META[t];
           const active = theme === t;
@@ -37,30 +41,28 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
               aria-pressed={active}
               onClick={() => setTheme(t)}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] border cursor-pointer transition-colors",
+                "inline-flex h-7 items-center gap-1.5 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
                 active
-                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
-                  : "bg-[var(--gov-surface)] text-[var(--gov-text)] border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)]",
+                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
+                  : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
               )}
             >
               <span
                 aria-hidden="true"
-                className="h-2.5 w-2.5 rounded-full border border-black/20"
-                style={{ backgroundColor: meta.primaryHex }}
+                className="h-2 w-2 rounded-full shrink-0"
+                style={{ backgroundColor: active ? "currentColor" : meta.primaryHex }}
               />
-              <span>
-                {meta.code} {locale === "vi" ? meta.labelVi : meta.labelEn}
-              </span>
+              <span>{locale === "vi" ? meta.labelVi : meta.labelEn}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         <div
           role="group"
-          aria-label="Cỡ chữ"
-          className="inline-flex rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] overflow-hidden"
+          aria-label={locale === "vi" ? "Cỡ chữ" : "Font scale"}
+          className="inline-flex h-7 items-center rounded-[var(--gov-radius-control)] bg-[var(--gov-surface-alt)] p-0.5"
         >
           {scales.map((s) => (
             <button
@@ -69,10 +71,10 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
               aria-pressed={scale === s.id}
               onClick={() => setScale(s.id)}
               className={cn(
-                "px-2.5 py-1 text-xs font-bold cursor-pointer",
+                "px-2 h-6 text-[11px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
                 scale === s.id
-                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
-                  : "bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
+                  ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
+                  : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]",
               )}
             >
               {s.label}
@@ -83,15 +85,15 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
         <button
           type="button"
           onClick={toggleMode}
-          className="px-3 py-1 text-xs font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer"
+          className="h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
         >
           {mode === "light"
             ? locale === "vi"
-              ? "Chế độ Tối"
-              : "Dark Mode"
+              ? "Tối"
+              : "Dark"
             : locale === "vi"
-              ? "Chế độ Sáng"
-              : "Light Mode"}
+              ? "Sáng"
+              : "Light"}
         </button>
       </div>
     </div>

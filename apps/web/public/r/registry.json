@@ -131,7 +131,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Modal confirmation dialog built on @base-ui/react for irreversible administrative approvals and withdrawals.",
+      "description": "Modal confirmation dialog built on @base-ui/react using flex centring (whole-pixel safe) for irreversible administrative approvals.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -201,7 +201,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Accessible institutional user avatar with initials fallback for faculty, officials, and students.",
+      "description": "Accessible institutional user avatar with explicit image dimensions and initials fallback.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -217,7 +217,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "High-contrast institutional status badge for urgent dispatches (HỎA TỐC, KHẨN), dossier statuses, and academic classifications.",
+      "description": "Quiet 10-12% semantic status badge for dossier states, urgent dispatches, and academic classifications.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -251,7 +251,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Authoritative public-sector button with WCAG AA/AAA focus rings, GOV.UK 3D ledge in civic-aaa, and institutional variants.",
+      "description": "Authoritative public-sector button with WCAG AA/AAA focus rings, tactile Knowns press scale, GOV.UK ledge in civic-aaa, and institutional variants.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -285,7 +285,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Structurally adaptive institutional container: crimson top bar in gov-portal, 4px navy left stripe in university, shaded compact slate header in admin-ops, 2px black frame in civic-aaa, and double-ruled A4 sheet in decree-doc.",
+      "description": "Quiet hairline institutional container adapting OKLCH surface temperature, radius, and density across all 5 themes without noisy decorative borders.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -451,7 +451,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Accessible modal dialog built on @base-ui/react for official detail views, decree previews, and confirmation forms.",
+      "description": "Accessible modal dialog built on @base-ui/react using flex centring (whole-pixel safe) for official detail views and decree previews.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -507,7 +507,7 @@
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error Summary (GOV.UK)",
-      "description": "GOV.UK WCAG 2.2 AAA form error summary box that auto-focuses on validation errors and links directly to each invalid field.",
+      "description": "GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -623,7 +623,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Accessible form text input with clear borders, Vietnamese IME compatibility, and invalid state indicator.",
+      "description": "Accessible form text input matching 32px control height with hairline borders, Vietnamese IME compatibility, and invalid ring indicator.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -910,7 +910,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Accessible binary toggle built on @base-ui/react for high-contrast mode, SMS notifications, and e-dossier preferences.",
+      "description": "Accessible binary toggle built on @base-ui/react with glide transform thumb physics and semantic tokens.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -928,7 +928,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Clean authoritative HTML table primitives with tabular numerals, shaded institutional headers, and horizontal overflow protection.",
+      "description": "Clean authoritative HTML table primitives with 40px default rows (32px compact in admin-ops), tabular numerals, and quiet neutral headers.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -944,7 +944,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Accessible tabbed navigation built on @base-ui/react for portal sections, semester records, and dispatch queues.",
+      "description": "Accessible tabbed navigation built on @base-ui/react with crisp underline indicator and quiet neutral styling.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1254,7 +1254,7 @@
       "name": "digital-signature-badge",
       "type": "registry:block",
       "title": "Digital Signature Badge (CA)",
-      "description": "Official red-bordered CA digital signature verification stamp showing authority (Ban Cơ yếu / VNPT-CA), signer, timestamp, and validity status.",
+      "description": "Official CA digital signature verification stamp showing authority (Ban Cơ yếu / VNPT-CA), signer, timestamp, and validity status using semantic tokens.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider",
@@ -1440,7 +1440,7 @@
       "name": "gov-identifier",
       "type": "registry:block",
       "title": "Government & University Identifier Footer",
-      "description": "USWDS/VN-inspired parent agency identifier footer displaying managing authority, mandatory accessibility/privacy links, and citizen hotline.",
+      "description": "Quiet USWDS/VN-inspired parent agency identifier footer displaying managing authority, mandatory accessibility/privacy links, and citizen hotline.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider",
@@ -1476,7 +1476,7 @@
       "name": "gov-theme-bar",
       "type": "registry:block",
       "title": "Gov Institutional Theme Bar",
-      "description": "Interactive control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale (A-/A/A+).",
+      "description": "Refined segmented control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"
@@ -1547,7 +1547,7 @@
       "name": "official-banner",
       "type": "registry:block",
       "title": "Official Government & University Banner",
-      "description": "USWDS/SGDS-inspired official agency masthead banner with .gov.vn/.edu.vn HTTPS verification panel, A-/A/A+ citizen font scale controls, and VI/EN toggle.",
+      "description": "Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable .gov.vn/.edu.vn HTTPS disclosure panel.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider",
@@ -1718,7 +1718,7 @@
       "name": "stat-bar",
       "type": "registry:block",
       "title": "Institutional Stat Bar",
-      "description": "Compact horizontal executive KPI strip for top-of-page transparency reporting.",
+      "description": "Quiet executive KPI strip with 12px muted labels, 22px semibold tabular numbers, and hairline dividers.",
       "dependencies": [],
       "registryDependencies": [
         "gov-provider"

@@ -46,7 +46,7 @@ export function Select({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "gov-input-surface flex h-10 w-full items-center justify-between gap-2 px-3 text-sm cursor-pointer",
+          "gov-input-surface flex h-8 w-full items-center justify-between gap-2 px-3 text-[13px] cursor-pointer",
           className,
         )}
       >
@@ -60,7 +60,7 @@ export function Select({
               <BaseSelect.Item
                 key={opt.value}
                 value={opt.value}
-                className="flex items-center justify-between px-3 py-2 text-sm rounded-[var(--gov-radius-sm)] cursor-pointer outline-none text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-bold data-[selected]:text-[var(--gov-primary)]"
+                className="flex items-center justify-between px-3 py-1.5 text-[13px] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--gov-primary)]"
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>✓</BaseSelect.ItemIndicator>

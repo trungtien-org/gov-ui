@@ -69,7 +69,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
             onValueChange={setSlaDays}
           />
           <div className="space-y-2">
-            <div className="text-xs font-bold text-[var(--gov-text)]">
+            <div className="text-xs font-semibold text-[var(--gov-text)]">
               Các bước luân chuyển ({steps.length} bước)
             </div>
             <ol className="space-y-1.5">
@@ -84,7 +84,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
                   <button
                     type="button"
                     onClick={() => setSteps((prev) => prev.filter((_, i) => i !== idx))}
-                    className="text-[var(--gov-danger)] font-bold cursor-pointer"
+                    className="text-[var(--gov-danger)] font-semibold cursor-pointer"
                   >
                     ✕
                   </button>
@@ -126,8 +126,8 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="font-mono text-xs text-[var(--gov-primary)] font-bold">{code}</div>
-            <div className="text-base font-bold text-[var(--gov-text)]">{name}</div>
+            <div className="font-mono text-xs text-[var(--gov-primary)] font-semibold">{code}</div>
+            <div className="text-base font-semibold text-[var(--gov-text)]">{name}</div>
             <div className="text-xs text-[var(--gov-muted)]">Lệ phí: {fee}</div>
             <div className="grid sm:grid-cols-2 gap-2 pt-1">
               {steps.map((s, idx) => (
@@ -135,7 +135,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
                   key={idx}
                   className="p-2.5 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 text-xs"
                 >
-                  <span className="font-mono font-bold text-[var(--gov-primary)] mr-1.5">
+                  <span className="font-mono font-semibold text-[var(--gov-primary)] mr-1.5">
                     0{idx + 1}
                   </span>
                   {s}

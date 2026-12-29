@@ -83,19 +83,19 @@ export function StudentTranscriptTable({
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3">
             <div className="text-xs text-[var(--gov-muted)]">Tín chỉ tích lũy</div>
-            <div className="text-xl font-mono font-bold text-[var(--gov-text)] gov-tabular">
+            <div className="text-xl font-mono font-semibold text-[var(--gov-text)] gov-tabular">
               {totalCredits} TC
             </div>
           </div>
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3">
             <div className="text-xs text-[var(--gov-muted)]">Điểm TB hệ 10</div>
-            <div className="text-xl font-mono font-bold text-[var(--gov-text)] gov-tabular">
+            <div className="text-xl font-mono font-semibold text-[var(--gov-text)] gov-tabular">
               {weighted10.toFixed(2)}
             </div>
           </div>
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-primary)]/40 bg-[var(--gov-primary-soft)] p-3">
             <div className="text-xs text-[var(--gov-primary)] font-semibold">GPA hệ 4.0</div>
-            <div className="text-xl font-mono font-bold text-[var(--gov-primary)] gov-tabular">
+            <div className="text-xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
               {weighted4.toFixed(2)}
             </div>
           </div>
@@ -157,7 +157,7 @@ export function StudentTranscriptTable({
                       {conv.letter}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right font-mono font-bold">
+                  <TableCell className="text-right font-mono font-semibold">
                     {conv.gpa4.toFixed(1)}
                   </TableCell>
                 </TableRow>

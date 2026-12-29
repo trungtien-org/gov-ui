@@ -1,3 +1,4 @@
+import * as React from "react";
 import {
   Badge,
   Button,
@@ -5,11 +6,11 @@ import {
   GovEmblemIcon,
   GovIdentifier,
   GovProvider,
-  GovThemeBar,
   OfficialSealIcon,
   StatBar,
   UniversityIcon,
   useGov,
+  type GovTheme,
 } from "gov-ui";
 import { COPY, type Locale, type SectionId } from "../i18n";
 
@@ -18,341 +19,481 @@ export interface OverviewSectionProps {
   onNavigate: (tab: SectionId) => void;
 }
 
-export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
-  const { theme, setTheme, mode } = useGov();
-  const t = COPY[locale];
+type PreviewTab = "dvc" | "uni" | "decree";
+
+const HERO_DOSSIERS = [
+  {
+    code: "H29.26-004821",
+    titleVi: "Cấp bản sao bằng đại học từ sổ gốc",
+    titleEn: "Certified university diploma copy",
+    sla: "2 giờ còn lại",
+    status: "success" as const,
+    statusVi: "Hoàn thành",
+    statusEn: "Completed",
+  },
+  {
+    code: "H29.26-004839",
+    titleVi: "Xác nhận sinh viên vay vốn ưu đãi",
+    titleEn: "Student loan enrollment certificate",
+    sla: "Trong ngày",
+    status: "info" as const,
+    statusVi: "Đang xử lý",
+    statusEn: "In review",
+  },
+  {
+    code: "H29.26-004905",
+    titleVi: "Chứng thực bản sao điện tử VNeID",
+    titleEn: "VNeID e-certified document copy",
+    sla: "Ưu tiên 4h",
+    status: "danger" as const,
+    statusVi: "Hỏa tốc",
+    statusEn: "Urgent",
+  },
+];
+
+const HERO_COURSES = [
+  { code: "INT3306", nameVi: "Phát triển ứng dụng Web", nameEn: "Web Application Dev", room: "304-GĐ2", slot: "T2 · 07:30", credits: 3 },
+  { code: "INT3401", nameVi: "Trí tuệ nhân tạo ứng dụng", nameEn: "Applied Artificial Intelligence", room: "208-GĐ3", slot: "T4 · 09:30", credits: 3 },
+  { code: "LAW2010", nameVi: "Pháp luật đại cương & Văn thư", nameEn: "Administrative Law & Records", room: "105-E3", slot: "T6 · 13:30", credits: 2 },
+];
+
+function HeroLivePreview({ locale }: { locale: Locale }) {
+  const [previewTab, setPreviewTab] = React.useState<PreviewTab>("dvc");
+
+  const tabs: Array<{ id: PreviewTab; labelVi: string; labelEn: string }> = [
+    { id: "dvc", labelVi: "Dịch vụ công", labelEn: "Public Service" },
+    { id: "uni", labelVi: "Đào tạo ĐH", labelEn: "University" },
+    { id: "decree", labelVi: "Văn bản NĐ30", labelEn: "Decree 30" },
+  ];
 
   return (
-    <div className="space-y-8">
-      {/* Authoritative Institutional Hero */}
-      <section className="gov-card overflow-hidden">
-        <div className="gov-card-header-surface px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-[var(--gov-primary)]">{t.heroBadge}</span>
-          <Badge variant="success" size="sm" className="whitespace-normal leading-snug">
-            {t.liveCoverage}
-          </Badge>
+    <div className="gov-card overflow-hidden">
+      {/* Quiet workspace preview bar */}
+      <div className="px-3.5 h-10 border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 flex items-center justify-between gap-2">
+        <div role="tablist" aria-label={locale === "vi" ? "Xem trước giao diện" : "Live preview tabs"} className="flex items-center gap-1">
+          {tabs.map((item) => {
+            const active = previewTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setPreviewTab(item.id)}
+                className={`h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                  active
+                    ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
+                    : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
+                }`}
+              >
+                {locale === "vi" ? item.labelVi : item.labelEn}
+              </button>
+            );
+          })}
         </div>
-        <div className="p-6 sm:p-8 space-y-5">
-          <div className="max-w-4xl space-y-3">
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--gov-text)] leading-tight">
+        <span className="text-[11px] font-mono text-[var(--gov-muted)] gov-tabular hidden sm:inline">
+          {previewTab === "dvc" ? "SLA 99,4%" : previewTab === "uni" ? "HK1 2026–2027" : "NĐ30/2020"}
+        </span>
+      </div>
+
+      {/* Preview Body */}
+      <div className="p-4 min-h-[244px] flex flex-col justify-between gap-3 bg-[var(--gov-surface)]">
+        {previewTab === "dvc" && (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[13px] font-semibold text-[var(--gov-text)]">
+                  {locale === "vi" ? "Hàng đợi tiếp nhận Một cửa" : "One-Stop Dossier Queue"}
+                </div>
+                <div className="text-[11px] text-[var(--gov-muted)]">
+                  {locale === "vi" ? "Đồng bộ Cổng Dịch vụ công Quốc gia · Thời gian thực" : "Synced with National Public Service Portal · Real-time"}
+                </div>
+              </div>
+              <Badge size="sm" variant="primary">
+                {locale === "vi" ? "3 hồ sơ" : "3 dossiers"}
+              </Badge>
+            </div>
+
+            <div className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-control)] overflow-hidden">
+              {HERO_DOSSIERS.map((row) => (
+                <div
+                  key={row.code}
+                  className="px-3 py-2.5 flex items-center justify-between gap-3 text-[12px] hover:bg-[var(--gov-surface-alt)]/45 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                >
+                  <div className="min-w-0">
+                    <div className="font-medium text-[var(--gov-text)] truncate">
+                      {locale === "vi" ? row.titleVi : row.titleEn}
+                    </div>
+                    <div className="text-[11px] font-mono text-[var(--gov-muted)] gov-tabular mt-0.5">
+                      {row.code} · {row.sla}
+                    </div>
+                  </div>
+                  <Badge size="sm" variant={row.status} className="shrink-0">
+                    {locale === "vi" ? row.statusVi : row.statusEn}
+                  </Badge>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {previewTab === "uni" && (
+          <>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[13px] font-semibold text-[var(--gov-text)]">
+                  Lê Hoàng Minh Anh · 22028145
+                </div>
+                <div className="text-[11px] text-[var(--gov-muted)]">
+                  {locale === "vi" ? "Khoa Công nghệ Thông tin · K67" : "Faculty of Information Technology · K67"}
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-[15px] font-semibold font-mono text-[var(--gov-text)] gov-tabular leading-none">
+                  3.63
+                </div>
+                <div className="text-[11px] text-[var(--gov-muted)] mt-0.5">GPA / 4.00</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] text-[var(--gov-muted)] gov-tabular">
+                <span>{locale === "vi" ? "Tiến độ tích lũy tín chỉ" : "Credit completion"}</span>
+                <span className="font-mono font-medium text-[var(--gov-text)]">109 / 130 TC (84%)</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-[var(--gov-surface-alt)] overflow-hidden">
+                <div className="h-full w-[84%] rounded-full bg-[var(--gov-primary)]" />
+              </div>
+            </div>
+
+            <div className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-control)] overflow-hidden">
+              {HERO_COURSES.map((c) => (
+                <div key={c.code} className="px-3 py-2 flex items-center justify-between gap-2 text-[12px]">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[11px] text-[var(--gov-muted)] mr-2">{c.code}</span>
+                    <span className="font-medium text-[var(--gov-text)]">
+                      {locale === "vi" ? c.nameVi : c.nameEn}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--gov-muted)] shrink-0 gov-tabular">
+                    {c.slot} · {c.room}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {previewTab === "decree" && (
+          <div className="flex-1 flex flex-col justify-between gap-3">
+            <div className="rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/35 p-3.5 space-y-2.5">
+              <div className="grid grid-cols-2 gap-3 text-center pb-2.5 border-b border-[var(--gov-border)]">
+                <div>
+                  <div className="text-[10px] uppercase tracking-wide text-[var(--gov-muted)]">
+                    ĐẠI HỌC QUỐC GIA HÀ NỘI
+                  </div>
+                  <div className="text-[11px] font-mono text-[var(--gov-text)] mt-0.5 gov-tabular">
+                    Số: 428/QĐ-ĐHQGHN
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] font-semibold uppercase text-[var(--gov-text)]">
+                    CỘNG HÒA XHCN VIỆT NAM
+                  </div>
+                  <div className="text-[10px] text-[var(--gov-muted)] mt-0.5">
+                    Độc lập - Tự do - Hạnh phúc
+                  </div>
+                </div>
+              </div>
+              <div className="text-center space-y-1">
+                <div className="text-[12px] font-semibold uppercase tracking-wide text-[var(--gov-text)]">
+                  QUYẾT ĐỊNH
+                </div>
+                <p className="text-[12px] text-[var(--gov-muted)] leading-snug">
+                  Về việc ban hành Quy chuẩn Giao diện Dịch vụ công và Cổng thông tin Đào tạo số
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--gov-radius-control)] bg-[var(--gov-danger-soft)] text-[var(--gov-danger-fg)] text-[11px]">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <OfficialSealIcon size={14} className="text-[var(--gov-danger)] shrink-0" />
+                <span>Ký số CA hợp lệ · Ban Cơ yếu Chính phủ</span>
+              </span>
+              <span className="font-mono gov-tabular shrink-0">29/12/2026</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+interface ThemeCardSpec {
+  id: GovTheme;
+  code: string;
+  tag: string;
+  titleVi: string;
+  titleEn: string;
+  descVi: string;
+  descEn: string;
+}
+
+const THEME_CARDS: ThemeCardSpec[] = [
+  {
+    id: "gov-portal",
+    code: "01",
+    tag: "DVC4",
+    titleVi: "Cổng Dịch vụ công",
+    titleEn: "Government Portal",
+    descVi: "Giấy trắng ấm OKLCH, viền mảnh trung tính, một màu nhấn đỏ son trang trọng.",
+    descEn: "Warm white OKLCH paper, neutral hairlines, single authoritative crimson accent.",
+  },
+  {
+    id: "university",
+    code: "02",
+    tag: ".EDU.VN",
+    titleVi: "Cổng Đại học",
+    titleEn: "University Portal",
+    descVi: "Nền lam lạnh tinh khiết, bo góc 12px thoáng đãng, điểm nhấn xanh học thuật.",
+    descEn: "Crisp cool alabaster canvas, airy 12px corners, refined academic cobalt accent.",
+  },
+  {
+    id: "admin-ops",
+    code: "03",
+    tag: "QLVB",
+    titleVi: "Quản trị Nội bộ",
+    titleEn: "Admin Operations",
+    descVi: "Mật độ cao (dòng bảng 32px, nút 28px), nền slate phẳng, 0 bóng đổ thừa.",
+    descEn: "High-density workbench (32px rows, 28px controls), cool flat slate, zero shadows.",
+  },
+  {
+    id: "civic-aaa",
+    code: "04",
+    tag: "AAA",
+    titleVi: "Tiếp cận Tối đa",
+    titleEn: "Civic WCAG AAA",
+    descVi: "Đơn sắc 19.6:1, góc 0–2px, viền đen 2px, nút xanh GOV.UK & focus vàng.",
+    descEn: "Monochrome 19.6:1 contrast, 0–2px corners, 2px ink edge, GOV.UK green & yellow focus.",
+  },
+  {
+    id: "decree-doc",
+    code: "05",
+    tag: "NĐ30 A4",
+    titleVi: "Văn bản Pháp quy",
+    titleEn: "Decree 30 A4",
+    descVi: "Nền đá vôi ấm kiểu archival, tiêu đề Source Serif 4, kẻ mảnh & dấu đỏ CA tiết chế.",
+    descEn: "Warm limestone archival desk, Source Serif 4 headings, fine rules & subtle CA seal.",
+  },
+];
+
+export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
+  const { theme, setTheme, mode } = useGov();
+  const [copiedInstall, setCopiedInstall] = React.useState(false);
+  const t = COPY[locale];
+
+  const copyInstall = async () => {
+    try {
+      await navigator.clipboard.writeText("npm install gov-ui");
+    } catch {
+      // ignore in headless browsers
+    }
+    setCopiedInstall(true);
+    window.setTimeout(() => setCopiedInstall(false), 1600);
+  };
+
+  return (
+    <div className="space-y-12">
+      {/* Quiet, High-Craft Product Hero (No heavy outer box) */}
+      <section className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-1">
+        <div className="lg:col-span-6 space-y-5">
+          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-[var(--gov-muted)]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-[var(--gov-primary)] shrink-0"
+            />
+            <span>{t.heroEyebrow}</span>
+          </div>
+
+          <div className="space-y-3">
+            <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight leading-[1.16] text-[var(--gov-text)]">
               {t.heroTitle}
             </h1>
-            <p className="text-sm sm:text-base text-[var(--gov-muted)] leading-relaxed max-w-3xl">
+            <p className="text-[14px] text-[var(--gov-muted)] leading-relaxed max-w-[52ch]">
               {t.heroDesc}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
-            <Button variant="primary" onClick={() => onNavigate("components")}>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button variant="primary" size="lg" onClick={() => onNavigate("components")}>
               {t.ctaExploreComponents}
             </Button>
-            <Button variant="secondary" onClick={() => onNavigate("blocks")}>
-              {t.ctaExploreBlocks}
-            </Button>
-            <Button variant="outline" onClick={() => onNavigate("studios")}>
+            <Button variant="outline" size="lg" onClick={() => onNavigate("studios")}>
               {t.ctaOpenStudio}
             </Button>
           </div>
 
-          <GovThemeBar locale={locale} />
+          <div className="inline-flex items-center gap-2 h-8 pl-3 pr-1 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[12px]">
+            <code className="font-mono text-[var(--gov-text)] select-all">npm install gov-ui</code>
+            <button
+              type="button"
+              onClick={copyInstall}
+              className="h-6 px-2 text-[11px] font-medium rounded-[var(--gov-radius-sm)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+            >
+              {copiedInstall ? t.copied : t.copyCli}
+            </button>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6">
+          <HeroLivePreview locale={locale} />
         </div>
       </section>
 
-      {/* THE 5 INSTITUTIONAL THEME COMPARISON CARDS ("5 cái thẻ") */}
-      <section id="five-themes-cards" className="space-y-3.5 scroll-mt-6">
-        <div>
-          <h2 className="text-lg sm:text-xl font-bold text-[var(--gov-text)]">
-            {t.fiveThemesHeading}
-          </h2>
-          <p className="text-xs sm:text-sm text-[var(--gov-muted)] mt-1">{t.fiveThemesSub}</p>
+      {/* THE 5 INSTITUTIONAL THEME COMPARISON CARDS — Quiet OKLCH Materiality */}
+      <section id="five-themes-cards" className="space-y-4 scroll-mt-16">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-[19px] sm:text-[21px] font-semibold tracking-tight text-[var(--gov-text)]">
+              {t.fiveThemesHeading}
+            </h2>
+            <p className="text-[13px] text-[var(--gov-muted)] max-w-[68ch]">
+              {t.fiveThemesSub}
+            </p>
+          </div>
+          <span className="text-[12px] font-mono text-[var(--gov-muted)]">
+            data-gov-theme=&quot;{theme}&quot;
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 items-stretch">
-          {/* 01 GOV-PORTAL */}
-          <GovProvider target="self" theme="gov-portal" mode={mode} className="rounded-[6px] p-1.5 flex">
-            <div
-              onClick={() => setTheme("gov-portal")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTheme("gov-portal");
-                }
-              }}
-              className={`w-full flex flex-col justify-between bg-[var(--gov-surface)] rounded-[6px] border border-[var(--gov-border)] border-t-[4px] border-t-[#B91C1C] shadow-[0_2px_8px_rgba(17,24,39,0.08)] overflow-hidden cursor-pointer ${
-                theme === "gov-portal" ? "ring-2 ring-[#B91C1C]" : ""
-              }`}
-            >
-              <div>
-                <div className="px-3.5 py-2.5 bg-[var(--gov-header-bg)] border-b-2 border-[#CA8A04] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <GovEmblemIcon size={16} className="text-[#B91C1C]" />
-                    <span className="font-mono text-[11px] font-bold text-[#B91C1C]">
-                      01 GOV-PORTAL
-                    </span>
-                  </div>
-                  <Badge size="sm" variant="accent">
-                    DVC4
-                  </Badge>
-                </div>
-                <div className="p-3.5 space-y-2.5">
-                  <div className="text-sm font-bold text-[var(--gov-text)]">
-                    {locale === "vi" ? "Cổng Dịch vụ công" : "Government Portal"}
-                  </div>
-                  <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                    {locale === "vi"
-                      ? "Dải tiêu đề đỏ thẫm #B91C1C + đường chỉ vàng đồng #CA8A04, trang trọng chuẩn Bộ/UBND."
-                      : "National crimson #B91C1C top bar + bronze #CA8A04 hairline for ministries & portals."}
-                  </p>
-                  <div className="rounded-[4px] bg-[var(--gov-surface-alt)] border border-[var(--gov-border)] px-2.5 py-2 text-[11px] space-y-1">
-                    <div className="flex justify-between gap-2">
-                      <span className="text-[var(--gov-muted)]">{locale === "vi" ? "Mã hồ sơ" : "Dossier"}</span>
-                      <span className="font-mono font-bold text-[#B91C1C] gov-tabular whitespace-nowrap">
-                        H29.26-004821
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3.5 items-stretch">
+          {THEME_CARDS.map((card) => {
+            const active = theme === card.id;
+            return (
+              <GovProvider
+                key={card.id}
+                target="self"
+                theme={card.id}
+                mode={mode}
+                className="rounded-[var(--gov-radius)] p-2 flex"
+              >
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={active}
+                  onClick={() => setTheme(card.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setTheme(card.id);
+                    }
+                  }}
+                  className={`gov-card w-full flex flex-col justify-between overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                    active ? "ring-2 ring-[var(--gov-primary)] ring-offset-1 ring-offset-[var(--gov-bg)]" : ""
+                  }`}
+                >
+                  <div>
+                    {/* Quiet specimen header */}
+                    <div
+                      className={`px-3.5 py-2.5 border-b border-[var(--gov-border)] flex items-center justify-between gap-2 ${
+                        card.id === "gov-portal" ? "gov-official-strip" : ""
+                      } ${card.id === "decree-doc" ? "gov-decree-rule" : ""}`}
+                    >
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--gov-muted)]">
+                        {card.id === "gov-portal" && (
+                          <GovEmblemIcon size={13} className="text-[var(--gov-primary)] shrink-0" />
+                        )}
+                        {card.id === "university" && (
+                          <UniversityIcon size={13} className="text-[var(--gov-primary)] shrink-0" />
+                        )}
+                        <span>{card.code}</span>
+                      </span>
+                      <span className="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)] text-[var(--gov-muted)]">
+                        {card.tag}
                       </span>
                     </div>
-                    <div className="flex justify-between gap-2">
-                      <span className="text-[var(--gov-muted)]">{locale === "vi" ? "Đúng hạn" : "On-time"}</span>
-                      <span className="font-mono font-bold text-[var(--gov-success)]">99,4%</span>
+
+                    {/* Specimen body */}
+                    <div className="p-3.5 space-y-2.5">
+                      <h3 className="text-[14px] font-semibold tracking-tight text-[var(--gov-text)] leading-snug">
+                        {locale === "vi" ? card.titleVi : card.titleEn}
+                      </h3>
+                      <p className="text-[12px] text-[var(--gov-muted)] leading-relaxed">
+                        {locale === "vi" ? card.descVi : card.descEn}
+                      </p>
+
+                      {/* Authentic miniature specimen unique to each theme */}
+                      {card.id === "gov-portal" && (
+                        <div className="rounded-[var(--gov-radius-control)] bg-[var(--gov-surface-alt)] px-2.5 py-2 text-[11px] space-y-1 gov-tabular">
+                          <div className="flex justify-between gap-2">
+                            <span className="text-[var(--gov-muted)]">Hồ sơ</span>
+                            <span className="font-mono font-medium text-[var(--gov-text)]">H29-0048</span>
+                          </div>
+                          <div className="flex justify-between gap-2">
+                            <span className="text-[var(--gov-muted)]">Đúng hạn</span>
+                            <span className="font-mono font-medium text-[var(--gov-success-fg)]">99,4%</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {card.id === "university" && (
+                        <div className="rounded-[var(--gov-radius-control)] bg-[var(--gov-surface-alt)] px-2.5 py-2 space-y-1.5 text-[11px] gov-tabular">
+                          <div className="flex justify-between gap-2">
+                            <span className="text-[var(--gov-muted)]">109/130 TC</span>
+                            <span className="font-mono font-medium text-[var(--gov-primary)]">GPA 3.63</span>
+                          </div>
+                          <div className="h-1.5 rounded-full bg-[var(--gov-border)] overflow-hidden">
+                            <div className="h-full w-[84%] bg-[var(--gov-primary)]" />
+                          </div>
+                        </div>
+                      )}
+
+                      {card.id === "admin-ops" && (
+                        <div className="border border-[var(--gov-border)] rounded-[var(--gov-radius-sm)] text-[11px] divide-y divide-[var(--gov-border)] gov-tabular">
+                          <div className="px-2 py-1 flex justify-between">
+                            <span className="font-mono text-[var(--gov-muted)]">VB-041</span>
+                            <span className="font-medium text-[var(--gov-danger-fg)]">Hỏa tốc</span>
+                          </div>
+                          <div className="px-2 py-1 flex justify-between">
+                            <span className="font-mono text-[var(--gov-muted)]">VB-042</span>
+                            <span className="font-medium text-[var(--gov-success-fg)]">Đã ký CA</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {card.id === "civic-aaa" && (
+                        <div className="border border-[var(--gov-border)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--gov-text)] bg-[var(--gov-surface-alt)]">
+                          19.6:1 · Focus #FFDD00
+                        </div>
+                      )}
+
+                      {card.id === "decree-doc" && (
+                        <div className="border border-[var(--gov-danger)]/50 bg-[var(--gov-danger-soft)] px-2.5 py-1.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium text-[var(--gov-danger-fg)] flex items-center gap-1.5">
+                          <OfficialSealIcon size={12} className="text-[var(--gov-danger)] shrink-0" />
+                          <span className="truncate">CA · 428/QĐ-ĐHQG</span>
+                        </div>
+                      )}
                     </div>
                   </div>
-                </div>
-              </div>
-              <div className="p-3.5 pt-0">
-                <span className="block w-full text-center py-1.5 px-2.5 text-xs font-bold rounded-[4px] bg-[#B91C1C] text-white">
-                  {theme === "gov-portal" ? `✓ ${t.applyTheme}` : t.selectTheme}
-                </span>
-              </div>
-            </div>
-          </GovProvider>
 
-          {/* 02 UNIVERSITY */}
-          <GovProvider target="self" theme="university" mode={mode} className="rounded-[8px] p-1.5 flex">
-            <div
-              onClick={() => setTheme("university")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTheme("university");
-                }
-              }}
-              className={`w-full flex flex-col justify-between bg-[var(--gov-surface)] rounded-[8px] border border-[var(--gov-border)] border-l-[4px] border-l-[#0F3D7A] shadow-[0_2px_10px_rgba(15,61,122,0.08)] overflow-hidden cursor-pointer ${
-                theme === "university" ? "ring-2 ring-[#2563EB]" : ""
-              }`}
-            >
-              <div>
-                <div className="px-3.5 py-2.5 bg-[var(--gov-header-bg)] border-b border-[var(--gov-border)] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <UniversityIcon size={16} className="text-[#0F3D7A]" />
-                    <span className="font-mono text-[11px] font-bold text-[#0F3D7A]">
-                      02 UNIVERSITY
+                  <div className="px-3.5 pb-3.5 pt-1">
+                    <span
+                      className={`flex items-center justify-center h-7 w-full text-[12px] font-medium rounded-[var(--gov-radius-control)] ${
+                        active
+                          ? "gov-btn-primary"
+                          : "border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/60 text-[var(--gov-text)]"
+                      }`}
+                    >
+                      {active ? `✓ ${t.applyTheme}` : t.selectTheme}
                     </span>
                   </div>
-                  <Badge size="sm" variant="info">
-                    .EDU.VN
-                  </Badge>
                 </div>
-                <div className="p-3.5 space-y-2.5">
-                  <div className="text-sm font-bold text-[var(--gov-text)]">
-                    {locale === "vi" ? "Cổng Đại học" : "University Academic"}
-                  </div>
-                  <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                    {locale === "vi"
-                      ? "Dải nhấn dọc xanh navy #0F3D7A cạnh trái 4px + lam tri thức #2563EB, bo 8px thoáng đãng."
-                      : "4px vertical academic navy stripe #0F3D7A + knowledge blue #2563EB, 8px radius."}
-                  </p>
-                  <div className="rounded-[6px] bg-[var(--gov-surface-alt)] p-2.5 space-y-1.5 text-[11px]">
-                    <div className="flex items-center justify-between gap-2 font-semibold">
-                      <span className="truncate">{locale === "vi" ? "Tín chỉ (109/130)" : "Credits (109/130)"}</span>
-                      <span className="font-mono text-[#0F3D7A] gov-tabular whitespace-nowrap">GPA 3.63</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-[var(--gov-border)] overflow-hidden">
-                      <div className="h-full w-[84%] bg-[#2563EB]" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3.5 pt-0">
-                <span className="block w-full text-center py-1.5 px-2.5 text-xs font-bold rounded-[6px] bg-[#0F3D7A] text-white">
-                  {theme === "university" ? `✓ ${t.applyTheme}` : t.selectTheme}
-                </span>
-              </div>
-            </div>
-          </GovProvider>
-
-          {/* 03 ADMIN-OPS */}
-          <GovProvider target="self" theme="admin-ops" mode={mode} className="rounded-[4px] p-1.5 flex">
-            <div
-              onClick={() => setTheme("admin-ops")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTheme("admin-ops");
-                }
-              }}
-              className={`w-full flex flex-col justify-between bg-[var(--gov-surface)] rounded-[4px] border border-[var(--gov-border-strong)] overflow-hidden cursor-pointer ${
-                theme === "admin-ops" ? "ring-2 ring-[#0284C7]" : ""
-              }`}
-            >
-              <div>
-                <div className="px-3 py-2 bg-[var(--gov-header-bg)] border-b border-[var(--gov-border)] flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold uppercase text-[var(--gov-text)]">
-                    03 ADMIN-OPS
-                  </span>
-                  <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 bg-[var(--gov-surface)] border border-[var(--gov-border)] rounded-[2px]">
-                    QLVB
-                  </span>
-                </div>
-                <div className="p-3 space-y-2">
-                  <div className="text-sm font-bold text-[var(--gov-text)]">
-                    {locale === "vi" ? "Quản trị Nội bộ" : "Admin Operations"}
-                  </div>
-                  <p className="text-xs text-[var(--gov-muted)] leading-snug">
-                    {locale === "vi"
-                      ? "Mật độ cao 8h/ngày, viền 1px sắc nét, bo 4px, 0 bóng thừa, header bảng xám slate."
-                      : "Compact 8-hour workbench, crisp 1px slate borders, 4px corners, zero shadows."}
-                  </p>
-                  <div className="border border-[var(--gov-border)] rounded-[2px] text-[10.5px] divide-y divide-[var(--gov-border)]">
-                    <div className="px-2 py-1 bg-[var(--gov-header-bg)] font-bold flex justify-between">
-                      <span>{locale === "vi" ? "SỐ VB" : "DOC ID"}</span>
-                      <span>{locale === "vi" ? "TRẠNG THÁI" : "STATUS"}</span>
-                    </div>
-                    <div className="px-2 py-1 flex justify-between">
-                      <span className="font-mono">VB-041</span>
-                      <span className="text-[#B91C1C] font-bold">{locale === "vi" ? "HỎA TỐC" : "URGENT"}</span>
-                    </div>
-                    <div className="px-2 py-1 flex justify-between">
-                      <span className="font-mono">VB-042</span>
-                      <span className="text-[#15803D] font-bold">{locale === "vi" ? "ĐÃ KÝ CA" : "CA SIGNED"}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 pt-0">
-                <span className="block w-full text-center py-1.5 px-2.5 text-xs font-bold rounded-[2px] bg-[#1E3A5F] text-white">
-                  {theme === "admin-ops" ? `✓ ${t.applyTheme}` : t.selectTheme}
-                </span>
-              </div>
-            </div>
-          </GovProvider>
-
-          {/* 04 CIVIC-AAA (GOV.UK WCAG AAA) */}
-          <GovProvider target="self" theme="civic-aaa" mode={mode} className="p-1.5 flex">
-            <div
-              onClick={() => setTheme("civic-aaa")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTheme("civic-aaa");
-                }
-              }}
-              className={`w-full flex flex-col justify-between bg-[var(--gov-surface)] rounded-none border-2 border-[var(--gov-border)] overflow-hidden cursor-pointer ${
-                theme === "civic-aaa" ? "ring-2 ring-[#FFDD00]" : ""
-              }`}
-            >
-              <div>
-                <div className="px-3.5 py-2 bg-[#0B0C0C] text-white flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-bold">04 CIVIC-AAA</span>
-                  <span className="bg-[#FFDD00] text-[#0B0C0C] px-1.5 py-0.5 text-[10px] font-extrabold">
-                    WCAG AAA
-                  </span>
-                </div>
-                <div className="p-3.5 space-y-2.5">
-                  <div className="text-sm font-extrabold text-[var(--gov-text)]">
-                    {locale === "vi" ? "Tiếp cận Tối đa" : "Civic WCAG AAA"}
-                  </div>
-                  <p className="text-xs text-[var(--gov-text)] leading-relaxed">
-                    {locale === "vi"
-                      ? "Đen-trắng 19.6:1, góc 0px, viền đen 2px, focus vàng #FFDD00 & nút xanh lá GOV.UK."
-                      : "Pure 19.6:1 contrast, 0px corners, 2px black border, #FFDD00 focus & GOV.UK green."}
-                  </p>
-                  <div
-                    className="px-2.5 py-1.5 text-[11px] font-bold text-[#0B0C0C]"
-                    style={{
-                      backgroundColor: "#FFDD00",
-                      borderBottom: "3px solid #0B0C0C",
-                    }}
-                  >
-                    {locale === "vi" ? "Focus #FFDD00 + viền đen 3px" : "Focus #FFDD00 + 3px black"}
-                  </div>
-                </div>
-              </div>
-              <div className="p-3.5 pt-0">
-                <span
-                  className="block w-full text-center py-1.5 px-2.5 text-xs font-extrabold rounded-none bg-[#00703C] text-white"
-                  style={{ boxShadow: "0 3px 0 #002D18" }}
-                >
-                  {theme === "civic-aaa" ? `✓ ${t.applyTheme}` : t.selectTheme}
-                </span>
-              </div>
-            </div>
-          </GovProvider>
-
-          {/* 05 DECREE-DOC (Nghị định 30 A4 Serif) */}
-          <GovProvider target="self" theme="decree-doc" mode={mode} className="rounded-[2px] p-2 flex bg-[#ECEAE4]">
-            <div
-              onClick={() => setTheme("decree-doc")}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setTheme("decree-doc");
-                }
-              }}
-              className={`w-full flex flex-col justify-between bg-white text-[#1E293B] rounded-[1px] border border-[#94A3B8] border-t-[4px] border-t-[#1E293B] shadow-[0_2px_8px_rgba(30,41,59,0.14)] overflow-hidden cursor-pointer ${
-                theme === "decree-doc" ? "ring-2 ring-[#B91C1C]" : ""
-              }`}
-              style={{ fontFamily: "var(--gov-font-serif)" }}
-            >
-              <div>
-                <div className="px-3 py-2 border-b-[3px] border-double border-[#334155] text-center bg-[#FAF9F6]">
-                  <div className="text-[9.5px] font-bold uppercase tracking-tight text-[#0F172A]">
-                    CỘNG HÒA XHCN VIỆT NAM
-                  </div>
-                  <div className="text-[10px] font-bold text-[#1E293B]">
-                    Độc lập - Tự do - Hạnh phúc
-                  </div>
-                </div>
-                <div className="p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[10px] font-bold text-[#475569]">
-                      05 DECREE-DOC
-                    </span>
-                    <span className="font-mono text-[10px] font-bold text-[#B91C1C]">NĐ30 A4</span>
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">
-                    {locale === "vi" ? "Văn bản Pháp quy" : "Decree 30 A4 Sheet"}
-                  </div>
-                  <p className="text-xs text-[#334155] leading-snug">
-                    {locale === "vi"
-                      ? "Tờ giấy trắng A4 trên bàn #ECEAE4, font Serif, kẻ đôi 3px và khung dấu đỏ CA."
-                      : "White A4 sheet on #ECEAE4 desk, Source Serif 4, double rule & red CA seal."}
-                  </p>
-                  <div className="border-2 border-[#B91C1C] bg-[#FEF2F2] px-2 py-1 text-[10px] font-sans font-bold text-[#991B1B] flex items-center gap-1.5">
-                    <OfficialSealIcon size={13} className="text-[#B91C1C] shrink-0" />
-                    <span className="truncate">Ký số CA · 428/QĐ-ĐHQG</span>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 pt-0 font-sans">
-                <span className="block w-full text-center py-1.5 px-2.5 text-xs font-bold rounded-[1px] bg-[#1E293B] text-white">
-                  {theme === "decree-doc" ? `✓ ${t.applyTheme}` : t.selectTheme}
-                </span>
-              </div>
-            </div>
-          </GovProvider>
+              </GovProvider>
+            );
+          })}
         </div>
       </section>
 
-      {/* Institutional Metrics Strip */}
+      {/* Quiet Institutional Metrics Strip */}
       <StatBar
         items={
           locale === "vi"
@@ -370,10 +511,10 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
       <section className="grid md:grid-cols-2 gap-5">
         <div className="gov-card p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-[var(--gov-text)]">
-              {locale === "vi" ? "Cài đặt qua gói npm (Standalone)" : "Standalone npm Package"}
+            <h3 className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
+              {locale === "vi" ? "Cài đặt qua gói npm hoặc CLI" : "Standalone npm & CLI"}
             </h3>
-            <Badge variant="primary" size="sm">npm</Badge>
+            <Badge variant="default" size="sm">npm</Badge>
           </div>
           <CodeBlock
             title="bash"
@@ -383,7 +524,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
         </div>
         <div className="gov-card p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-[var(--gov-text)]">
+            <h3 className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
               {locale === "vi" ? "Tích hợp AI Coding Agent (MCP & Skills)" : "AI-Native MCP & 8 Skills"}
             </h3>
             <Badge variant="success" size="sm">MCP · 8 tools</Badge>

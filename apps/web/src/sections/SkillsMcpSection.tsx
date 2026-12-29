@@ -2,7 +2,7 @@ import { Badge, CodeBlock } from "gov-ui";
 import type { Locale } from "../i18n";
 
 const SKILLS = [
-  { name: "gov-ui", title: "Kiến trúc lõi & 5 Biến thể Thể chế", desc: "Cài đặt GovProvider, token --gov-* và chọn đúng biến thể công lập." },
+  { name: "gov-ui", title: "Kiến trúc lõi & 5 Biến thể Thể chế", desc: "Cài đặt GovProvider, token OKLCH --gov-* và chọn đúng biến thể công lập." },
   { name: "gov-wcag-aaa", title: "Kiểm toán WCAG 2.2 AA/AAA", desc: "Kèm script check-contrast.mjs, vòng focus #FFDD00 và ErrorSummary." },
   { name: "gov-decree-30", title: "Thể thức Nghị định 30/2020 & Ký số CA", desc: "Kèm script check-decree30.mjs và chuẩn in A4." },
   { name: "gov-university-portal", title: "Cổng Sinh viên & Đào tạo Tín chỉ", desc: "Thời khóa biểu, bảng điểm GPA hệ 4/10, học phí và cố vấn AI." },
@@ -15,20 +15,20 @@ const SKILLS = [
 export function SkillsMcpSection({ locale }: { locale: Locale }) {
   return (
     <section className="space-y-6">
-      <div className="gov-card p-5 space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-bold text-[var(--gov-text)]">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="space-y-1">
+          <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--gov-text)]">
             {locale === "vi"
-              ? "Hệ sinh thái AI-Native: 8 Kỹ năng (gov-*), stdio MCP & shadcn Registry"
-              : "AI-Native Ecosystem: 8 Modular Skills (gov-*), stdio MCP & shadcn Registry"}
-          </h2>
-          <Badge variant="success">8 MCP Tools · 106 Registry JSON</Badge>
+              ? "Hệ sinh thái AI-Native: 8 Skills, stdio MCP & shadcn Registry"
+              : "AI-Native Ecosystem: 8 Skills, stdio MCP & shadcn Registry"}
+          </h1>
+          <p className="text-[13px] text-[var(--gov-muted)] max-w-[68ch]">
+            {locale === "vi"
+              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu component, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua giao thức MCP."
+              : "Enable AI coding agents to search components, verify WCAG AAA contrast, and scaffold Decree 30 documents via built-in stdio MCP."}
+          </p>
         </div>
-        <p className="text-sm text-[var(--gov-muted)]">
-          {locale === "vi"
-            ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu component, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua giao thức MCP."
-            : "Enable AI coding agents to search components, verify WCAG AAA contrast, and scaffold Decree 30 documents via built-in stdio MCP."}
-        </p>
+        <Badge variant="success" size="sm">8 MCP Tools · 106 Registry JSON</Badge>
       </div>
 
       <div className="grid md:grid-cols-2 gap-5">
@@ -47,11 +47,11 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {SKILLS.map((s) => (
           <div key={s.name} className="gov-card p-4 space-y-2">
-            <Badge variant="primary" size="sm" className="font-mono">
+            <span className="inline-block font-mono text-[11px] font-medium px-2 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)]">
               {s.name}
-            </Badge>
-            <div className="text-sm font-bold text-[var(--gov-text)]">{s.title}</div>
-            <p className="text-xs text-[var(--gov-muted)] leading-relaxed">{s.desc}</p>
+            </span>
+            <div className="text-[13px] font-semibold text-[var(--gov-text)]">{s.title}</div>
+            <p className="text-[12px] text-[var(--gov-muted)] leading-relaxed">{s.desc}</p>
           </div>
         ))}
       </div>

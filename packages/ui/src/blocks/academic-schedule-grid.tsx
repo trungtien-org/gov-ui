@@ -120,7 +120,7 @@ export function AcademicScheduleGrid({
                 className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 p-3 flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between border-b border-[var(--gov-border)] pb-1.5">
-                  <span className="text-xs font-bold uppercase text-[var(--gov-primary)]">
+                  <span className="text-xs font-semibold uppercase text-[var(--gov-primary)]">
                     Thứ {day.slice(1)}
                   </span>
                   <span className="text-[11px] font-mono text-[var(--gov-muted)]">
@@ -138,7 +138,7 @@ export function AcademicScheduleGrid({
                       className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-2.5 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono text-[11px] font-bold text-[var(--gov-primary)]">
+                        <span className="font-mono text-[11px] font-semibold text-[var(--gov-primary)]">
                           {item.courseCode}
                         </span>
                         <Badge
@@ -158,7 +158,7 @@ export function AcademicScheduleGrid({
                               : "Lý thuyết"}
                         </Badge>
                       </div>
-                      <div className="text-xs font-bold text-[var(--gov-text)] leading-snug">
+                      <div className="text-xs font-semibold text-[var(--gov-text)] leading-snug">
                         {item.courseName}
                       </div>
                       <div className="text-[11px] text-[var(--gov-muted)] gov-tabular">

@@ -1,88 +1,105 @@
 /* ==========================================================================
    Theme 05: decree-doc — Văn bản Pháp quy & Biểu mẫu A4 (Nghị định 30/2020)
-   Signature: Warm administrative desk #ECEAE4 elevating pure white A4 paper
-   #FFFFFF, authoritative Source Serif 4 typography, 3px double administrative
-   top rule, deep ink #1E293B & official red seal #B91C1C, print-ready A4.
+   Knowns Craft Signature (Chamfer-inspired): Warm limestone desk
+   (oklch 0.965 0.008 85) framing crisp archival paper, Source Serif 4 editorial
+   headings, 1px archival ink hairlines (double rule reserved for legal headers),
+   4px corners, deep charcoal ink + restrained crimson CA seal accent.
    ========================================================================== */
 
 [data-gov-theme="decree-doc"],
 [data-gov-theme="decree-doc"][data-gov-mode="light"] {
-  --gov-font-body: var(--gov-font-serif);
+  color-scheme: light;
+  --gov-font-body: var(--gov-font-sans);
   --gov-font-heading: var(--gov-font-serif);
 
-  --gov-bg: #ECEAE4;
-  --gov-surface: #FFFFFF;
-  --gov-surface-alt: #F7F5F0;
-  --gov-header-bg: #FAF9F6;
-  --gov-text: #1E293B;
-  --gov-muted: #475569;
-  --gov-border: #94A3B8;
-  --gov-border-strong: #334155;
+  --gov-bg: oklch(0.965 0.008 85);
+  --gov-surface: oklch(0.996 0.003 85);
+  --gov-surface-alt: oklch(0.945 0.008 85);
+  --gov-header-bg: oklch(0.976 0.006 85);
+  --gov-text: oklch(0.21 0.012 255);
+  --gov-muted: oklch(0.45 0.012 80);
+  --gov-border: oklch(0.855 0.010 85);
+  --gov-border-strong: oklch(0.60 0.012 80);
 
-  --gov-primary: #1E293B;
-  --gov-primary-hover: #0F172A;
-  --gov-primary-fg: #FFFFFF;
-  --gov-primary-soft: #F1F5F9;
-  --gov-secondary: #334155;
-  --gov-accent: #B91C1C;
-  --gov-accent-soft: #FEE2E2;
-  --gov-accent-fg: #991B1B;
-  --gov-link: #1E3A8A;
+  --gov-primary: oklch(0.25 0.018 255);
+  --gov-primary-hover: oklch(0.18 0.018 255);
+  --gov-primary-fg: oklch(0.99 0.003 85);
+  --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 9%, transparent);
+  --gov-secondary: oklch(0.36 0.02 255);
+  --gov-accent: oklch(0.47 0.17 25);
+  --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 10%, transparent);
+  --gov-accent-fg: oklch(0.40 0.15 25);
+  --gov-strip-accent: var(--gov-border);
+  --gov-link: oklch(0.38 0.12 255);
 
-  --gov-radius: 2px;
-  --gov-radius-sm: 1px;
-  --gov-radius-lg: 2px;
+  --gov-radius: 4px;
+  --gov-radius-control: 4px;
+  --gov-radius-sm: 2px;
+  --gov-radius-lg: 6px;
   --gov-border-width: 1px;
-  --gov-shadow: 0 2px 8px rgba(30, 41, 59, 0.1), 0 0 0 1px rgba(30, 41, 59, 0.06);
+  --gov-shadow: 0 1px 3px oklch(0.22 0.01 80 / 0.06);
   --gov-btn-ledge: none;
+  --gov-row-h: 40px;
 
-  /* Signature Structural Rule: Administrative 3px double top rule */
-  --gov-card-border-top: 4px double #1E293B;
-  --gov-card-border-left: 1px solid #94A3B8;
-  --gov-card-pad: 1.5rem;
+  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-left: 1px solid var(--gov-border);
+  --gov-card-pad: 20px;
 
-  --gov-focus-outline: 2px solid #B91C1C;
-  --gov-focus-ring: 0 0 0 3px rgba(185, 28, 28, 0.25);
+  --gov-dur-fast: 150ms;
+  --gov-dur: 220ms;
+  --gov-dur-slow: 320ms;
+
+  --gov-focus-outline: 2px solid var(--gov-accent);
+  --gov-focus-ring: 0 0 0 3px color-mix(in oklch, var(--gov-accent) 20%, transparent);
 }
 
 [data-gov-theme="decree-doc"][data-gov-mode="dark"] {
-  --gov-bg: #171613;
-  --gov-surface: #21201C;
-  --gov-surface-alt: #2B2A25;
-  --gov-header-bg: #262520;
-  --gov-text: #F5F3EE;
-  --gov-muted: #CFCBC0;
-  --gov-border: #4F4C44;
-  --gov-border-strong: #858074;
+  color-scheme: dark;
+  --gov-bg: oklch(0.165 0.007 80);
+  --gov-surface: oklch(0.20 0.008 80);
+  --gov-surface-alt: oklch(0.245 0.009 80);
+  --gov-header-bg: oklch(0.22 0.008 80);
+  --gov-text: oklch(0.955 0.008 85);
+  --gov-muted: oklch(0.72 0.010 85);
+  --gov-border: oklch(0.33 0.010 80);
+  --gov-border-strong: oklch(0.48 0.012 80);
 
-  --gov-primary: #E2DDD2;
-  --gov-primary-hover: #FFFFFF;
-  --gov-primary-fg: #171613;
-  --gov-primary-soft: #2E2C26;
-  --gov-secondary: #CBD5E1;
-  --gov-accent: #EF4444;
-  --gov-accent-soft: #3D1616;
-  --gov-accent-fg: #FECACA;
-  --gov-link: #93C5FD;
+  --gov-primary: oklch(0.90 0.010 85);
+  --gov-primary-hover: oklch(0.96 0.008 85);
+  --gov-primary-fg: oklch(0.16 0.008 80);
+  --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 13%, transparent);
+  --gov-secondary: oklch(0.78 0.012 85);
+  --gov-accent: oklch(0.65 0.17 25);
+  --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 16%, transparent);
+  --gov-accent-fg: oklch(0.84 0.12 25);
+  --gov-link: oklch(0.76 0.11 250);
 
-  --gov-success: #4ADE80;
-  --gov-success-soft: #102B19;
-  --gov-success-fg: #BBF7D0;
-  --gov-warning: #FBBF24;
-  --gov-warning-soft: #332408;
-  --gov-warning-fg: #FDE68A;
-  --gov-danger: #F87171;
-  --gov-danger-soft: #3D1616;
-  --gov-danger-fg: #FECACA;
-  --gov-info: #60A5FA;
-  --gov-info-soft: #11243E;
-  --gov-info-fg: #BFDBFE;
+  --gov-success: oklch(0.68 0.15 152);
+  --gov-success-soft: color-mix(in oklch, var(--gov-success) 15%, transparent);
+  --gov-success-fg: oklch(0.82 0.12 152);
+  --gov-warning: oklch(0.76 0.14 76);
+  --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 15%, transparent);
+  --gov-warning-fg: oklch(0.87 0.10 80);
+  --gov-danger: oklch(0.66 0.17 24);
+  --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 15%, transparent);
+  --gov-danger-fg: oklch(0.84 0.12 24);
+  --gov-info: oklch(0.72 0.13 238);
+  --gov-info-soft: color-mix(in oklch, var(--gov-info) 15%, transparent);
+  --gov-info-fg: oklch(0.85 0.10 238);
 
-  --gov-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-  --gov-card-border-top: 4px double #CFCBC0;
-  --gov-card-border-left: 1px solid #4F4C44;
+  --gov-shadow: 0 1px 3px oklch(0 0 0 / 0.3);
+  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-left: 1px solid var(--gov-border);
 }
 
-[data-gov-theme="decree-doc"] .gov-card-header-surface {
+/* Editorial serif headings in decree-doc while keeping compact UI labels crisp */
+[data-gov-theme="decree-doc"] h1,
+[data-gov-theme="decree-doc"] h2,
+[data-gov-theme="decree-doc"] h3 {
+  font-family: var(--gov-font-heading);
+}
+
+/* Double archival hairline reserved strictly for formal decree headers */
+[data-gov-theme="decree-doc"] .gov-decree-rule {
   border-bottom: 3px double var(--gov-border-strong);
 }

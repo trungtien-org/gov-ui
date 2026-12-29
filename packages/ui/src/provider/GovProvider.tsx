@@ -117,14 +117,30 @@ export function GovProvider({
     setHighContrast(!highContrast);
   }, [highContrast, setHighContrast]);
 
+  const isFirstMount = React.useRef(true);
+
   React.useEffect(() => {
     if (target !== "root" || typeof document === "undefined") return;
     const root = document.documentElement;
+    if (!isFirstMount.current) {
+      root.setAttribute("data-theme-switching", "");
+    }
     root.setAttribute("data-gov-theme", theme);
     root.setAttribute("data-gov-mode", mode);
     root.setAttribute("data-gov-scale", scale);
     root.setAttribute("data-gov-contrast", highContrast ? "high" : "normal");
     root.setAttribute("data-gov-reduced-motion", String(reducedMotion));
+    root.classList.toggle("dark", mode === "dark");
+    root.style.colorScheme = mode;
+
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => {
+      root.removeAttribute("data-theme-switching");
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, [target, theme, mode, scale, highContrast, reducedMotion]);
 
   const value = React.useMemo<GovContextValue>(
@@ -166,7 +182,7 @@ export function GovProvider({
           data-gov-scale={scale}
           data-gov-contrast={highContrast ? "high" : "normal"}
           data-gov-reduced-motion={String(reducedMotion)}
-          className={cn("gov-scoped-stage", className)}
+          className={cn("gov-scoped-stage", mode === "dark" && "dark", className)}
         >
           {children}
         </div>

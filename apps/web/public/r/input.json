@@ -3,7 +3,7 @@
   "name": "input",
   "type": "registry:ui",
   "title": "Input",
-  "description": "Accessible form text input with clear borders, Vietnamese IME compatibility, and invalid state indicator.",
+  "description": "Accessible form text input matching 32px control height with hairline borders, Vietnamese IME compatibility, and invalid ring indicator.",
   "dependencies": [],
   "registryDependencies": [
     "gov-provider"
@@ -12,7 +12,7 @@
     {
       "path": "gov-ui/components/input.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"input\" type=\"ui\" title=\"Input\" description=\"Accessible form text input with clear borders, Vietnamese IME compatibility, and invalid state indicator.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  invalid?: boolean;\n}\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(\n  ({ className, invalid, type = \"text\", ...props }, ref) => (\n    <input\n      ref={ref}\n      type={type}\n      aria-invalid={invalid || undefined}\n      className={cn(\n        \"gov-input-surface flex h-10 w-full px-3 py-2 text-sm placeholder:text-[var(--gov-muted)]/70 disabled:opacity-50 disabled:cursor-not-allowed\",\n        invalid && \"border-[var(--gov-danger)] border-2\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nInput.displayName = \"Input\";\n"
+      "content": "/**\n * @registry name=\"input\" type=\"ui\" title=\"Input\" description=\"Accessible form text input matching 32px control height with hairline borders, Vietnamese IME compatibility, and invalid ring indicator.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  invalid?: boolean;\n}\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(\n  ({ className, invalid, type = \"text\", ...props }, ref) => (\n    <input\n      ref={ref}\n      type={type}\n      aria-invalid={invalid || undefined}\n      className={cn(\n        \"gov-input-surface flex h-8 w-full px-3 py-1 text-[13px] placeholder:text-[var(--gov-muted)] disabled:opacity-50 disabled:cursor-not-allowed\",\n        invalid && \"border-[var(--gov-danger)] ring-1 ring-[var(--gov-danger)]\",\n        className,\n      )}\n      {...props}\n    />\n  ),\n);\nInput.displayName = \"Input\";\n"
     }
   ]
 }

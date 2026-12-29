@@ -1,104 +1,114 @@
 /* ==========================================================================
    Theme 04: civic-aaa — Tiếp cận Tối đa (Chuẩn GOV.UK WCAG 2.2 AAA)
-   Signature: Pure black #0B0C0C ink on #FFFFFF, 0px sharp corners, 2px black
-   borders, #FFDD00 yellow focus ring + 3px black underline, #00703C primary
-   button with 3D bottom ledge (0 2px 0 #002d18), larger legible base text.
+   Knowns Craft Signature: Monochrome precision (#FFFFFF & #0B0C0C, 19.6:1),
+   sharp 0px/2px corners, clean 1.5px neutral black borders (never loud colors),
+   authentic GOV.UK green (#00703C) primary action, #FFDD00 + 3px black focus
+   ring appearing crisply on keyboard focus, roomy legible type.
    ========================================================================== */
 
 [data-gov-theme="civic-aaa"],
 [data-gov-theme="civic-aaa"][data-gov-mode="light"] {
+  color-scheme: light;
   --gov-font-body: var(--gov-font-sans);
   --gov-font-heading: var(--gov-font-sans);
-  --gov-font-size-base: 18px;
+  --gov-font-size-base: 16px;
 
   --gov-bg: #FFFFFF;
   --gov-surface: #FFFFFF;
   --gov-surface-alt: #F3F2F1;
   --gov-header-bg: #F3F2F1;
   --gov-text: #0B0C0C;
-  --gov-muted: #2B3033;
+  --gov-muted: #383E42;
   --gov-border: #0B0C0C;
   --gov-border-strong: #0B0C0C;
 
   --gov-primary: #00703C;
   --gov-primary-hover: #005A30;
   --gov-primary-fg: #FFFFFF;
-  --gov-primary-soft: #E6F4EC;
+  --gov-primary-soft: color-mix(in srgb, #00703C 11%, #FFFFFF);
   --gov-secondary: #1D70B8;
   --gov-accent: #FFDD00;
-  --gov-accent-soft: #FFDD00;
+  --gov-accent-soft: #FFF8CC;
   --gov-accent-fg: #0B0C0C;
+  --gov-strip-accent: #0B0C0C;
   --gov-link: #1D70B8;
 
   --gov-success: #00703C;
-  --gov-success-soft: #E6F4EC;
-  --gov-success-fg: #003A1E;
-  --gov-warning: #B54708;
+  --gov-success-soft: color-mix(in srgb, #00703C 11%, #FFFFFF);
+  --gov-success-fg: #004223;
+  --gov-warning: #8A4600;
   --gov-warning-soft: #FFF4CC;
   --gov-warning-fg: #0B0C0C;
-  --gov-danger: #D4351C;
-  --gov-danger-soft: #FDECE9;
-  --gov-danger-fg: #6B1408;
+  --gov-danger: #B10E1E;
+  --gov-danger-soft: color-mix(in srgb, #B10E1E 10%, #FFFFFF);
+  --gov-danger-fg: #6E0812;
   --gov-info: #1D70B8;
-  --gov-info-soft: #E8F2FA;
+  --gov-info-soft: color-mix(in srgb, #1D70B8 11%, #FFFFFF);
   --gov-info-fg: #0B0C0C;
 
-  --gov-radius: 0px;
+  --gov-radius: 2px;
+  --gov-radius-control: 0px;
   --gov-radius-sm: 0px;
-  --gov-radius-lg: 0px;
+  --gov-radius-lg: 2px;
   --gov-border-width: 2px;
   --gov-shadow: none;
-  --gov-btn-ledge: 0 3px 0 #002D18;
+  --gov-btn-ledge: 0 2px 0 #002D18;
+  --gov-row-h: 44px;
 
-  /* Signature Structural Rule: 2px pure black sharp-corner frame */
   --gov-card-border-top: 2px solid #0B0C0C;
   --gov-card-border-left: 2px solid #0B0C0C;
-  --gov-card-pad: 1.35rem;
+  --gov-card-pad: 20px;
+
+  --gov-dur-fast: 70ms;
+  --gov-dur: 110ms;
+  --gov-dur-slow: 180ms;
 
   --gov-focus-bg: #FFDD00;
   --gov-focus-outline: 3px solid transparent;
-  --gov-focus-ring: 0 -2px #FFDD00, 0 4px #0B0C0C;
+  --gov-focus-ring: 0 -2px #FFDD00, 0 3px #0B0C0C;
 }
 
 [data-gov-theme="civic-aaa"][data-gov-mode="dark"] {
+  color-scheme: dark;
   --gov-bg: #0B0C0C;
   --gov-surface: #141617;
   --gov-surface-alt: #1E2123;
-  --gov-header-bg: #1E2123;
+  --gov-header-bg: #1A1D1F;
   --gov-text: #FFFFFF;
-  --gov-muted: #E5E7EB;
-  --gov-border: #FFFFFF;
-  --gov-border-strong: #FFDD00;
+  --gov-muted: #D4D7DA;
+  --gov-border: #D4D7DA;
+  --gov-border-strong: #FFFFFF;
 
   --gov-primary: #008A4B;
   --gov-primary-hover: #00A859;
   --gov-primary-fg: #FFFFFF;
-  --gov-primary-soft: #06351E;
+  --gov-primary-soft: color-mix(in srgb, #00A859 18%, #141617);
   --gov-secondary: #7CC4FF;
   --gov-accent: #FFDD00;
-  --gov-accent-soft: #FFDD00;
-  --gov-accent-fg: #0B0C0C;
+  --gov-accent-soft: #3D3300;
+  --gov-accent-fg: #FFDD00;
+  --gov-strip-accent: #FFFFFF;
   --gov-link: #7CC4FF;
 
   --gov-success: #00C46B;
-  --gov-success-soft: #06351E;
-  --gov-success-fg: #FFFFFF;
+  --gov-success-soft: color-mix(in srgb, #00C46B 18%, #141617);
+  --gov-success-fg: #C6F6D5;
   --gov-warning: #FFDD00;
   --gov-warning-soft: #3D3300;
-  --gov-warning-fg: #FFFFFF;
+  --gov-warning-fg: #FFDD00;
   --gov-danger: #FF6B57;
   --gov-danger-soft: #4A1109;
-  --gov-danger-fg: #FFFFFF;
+  --gov-danger-fg: #FFD6D0;
   --gov-info: #7CC4FF;
   --gov-info-soft: #0B2D4A;
-  --gov-info-fg: #FFFFFF;
+  --gov-info-fg: #D6ECFF;
 
-  --gov-btn-ledge: 0 3px 0 #003D20;
-  --gov-card-border-top: 2px solid #FFFFFF;
-  --gov-card-border-left: 2px solid #FFFFFF;
+  --gov-btn-ledge: 0 2px 0 #003D20;
+  --gov-card-border-top: 2px solid #D4D7DA;
+  --gov-card-border-left: 2px solid #D4D7DA;
 }
 
-/* Iconic GOV.UK Yellow Focus State (#FFDD00 + 3px black underline) */
+/* Iconic GOV.UK Yellow Focus State (#FFDD00 + 3px black underline) on keyboard focus */
 [data-gov-theme="civic-aaa"] button:focus-visible,
 [data-gov-theme="civic-aaa"] a:focus-visible,
 [data-gov-theme="civic-aaa"] input:focus-visible,
@@ -109,15 +119,11 @@
   color: #0B0C0C !important;
   outline: 3px solid transparent !important;
   outline-offset: 0 !important;
-  box-shadow: 0 -2px #FFDD00, 0 4px #0B0C0C !important;
+  box-shadow: 0 -2px #FFDD00, 0 3px #0B0C0C !important;
   text-decoration: none !important;
 }
 
 [data-gov-theme="civic-aaa"] .gov-btn-primary {
   border-color: #002D18;
-  font-weight: 700;
-}
-
-[data-gov-theme="civic-aaa"] .gov-card-header-surface {
-  border-bottom: 2px solid var(--gov-border);
+  font-weight: 600;
 }

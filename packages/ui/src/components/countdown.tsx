@@ -46,7 +46,7 @@ export function Countdown({
       <span className="text-xs font-semibold uppercase tracking-wider text-[var(--gov-muted)]">
         {label}
       </span>
-      <div className="flex items-center gap-1.5 font-mono text-xl font-bold text-[var(--gov-primary)]">
+      <div className="flex items-center gap-1.5 font-mono text-xl font-semibold text-[var(--gov-primary)]">
         <span>{pad(hrs)}</span>
         <span className="opacity-50">:</span>
         <span>{pad(mins)}</span>

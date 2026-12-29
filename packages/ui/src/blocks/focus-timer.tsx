@@ -35,7 +35,7 @@ export function FocusTimer({
         <CardTitle>{label}</CardTitle>
       </CardHeader>
       <CardContent className="text-center space-y-3">
-        <div className="text-4xl font-mono font-bold text-[var(--gov-primary)] gov-tabular">
+        <div className="text-4xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
           {mins}:{secs}
         </div>
         <div className="flex justify-center gap-2">

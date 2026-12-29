@@ -43,10 +43,10 @@ export function Leaderboard({
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="h-6 w-6 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">
+                <span className="h-6 w-6 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] font-mono text-xs font-semibold inline-flex items-center justify-center shrink-0">
                   {entry.rank}
                 </span>
-                <span className="text-sm font-bold text-[var(--gov-text)] truncate">
+                <span className="text-sm font-semibold text-[var(--gov-text)] truncate">
                   {entry.name}
                 </span>
               </div>
@@ -54,7 +54,7 @@ export function Leaderboard({
                 <Badge size="sm" variant="info">
                   {entry.tag}
                 </Badge>
-                <span className="font-mono text-sm font-bold text-[var(--gov-primary)] gov-tabular">
+                <span className="font-mono text-sm font-semibold text-[var(--gov-primary)] gov-tabular">
                   {entry.score.toFixed(1)}
                 </span>
               </div>

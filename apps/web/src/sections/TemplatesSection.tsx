@@ -8,29 +8,29 @@ export function TemplatesSection({ locale }: { locale: Locale }) {
   const templates = SHOWCASE_BLOCK_ITEMS.filter((i) => i.kind === "template");
 
   return (
-    <section className="space-y-5">
-      <div className="gov-card p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold text-[var(--gov-text)]">
+    <section className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--gov-text)]">
             {locale === "vi"
-              ? "3 Mẫu Ứng dụng Hoàn chỉnh (Full-App Templates)"
+              ? "3 Mẫu Ứng dụng Hoàn chỉnh"
               : "3 Full-App Interactive Templates"}
-          </h2>
-          <p className="text-sm text-[var(--gov-muted)] mt-1">
+          </h1>
+          <p className="text-[13px] text-[var(--gov-muted)] max-w-[65ch]">
             {locale === "vi"
               ? "Cổng Dịch vụ công Trực tuyến, Cổng Thông tin Sinh viên Đại học và Hệ thống Quản lý Văn bản QLVB."
               : "Online Public Service Portal, University Student Portal, and Internal Document Management (QLVB)."}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           <Button variant="outline" size="sm" onClick={() => setTheme("gov-portal")}>
-            Chế độ gov-portal
+            gov-portal
           </Button>
           <Button variant="outline" size="sm" onClick={() => setTheme("university")}>
-            Chế độ university
+            university
           </Button>
           <Button variant="outline" size="sm" onClick={() => setTheme("admin-ops")}>
-            Chế độ admin-ops
+            admin-ops
           </Button>
         </div>
       </div>
