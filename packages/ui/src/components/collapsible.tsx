@@ -29,7 +29,7 @@ export function Collapsible({
         </span>
         {triggerLabel}
       </BaseCollapsible.Trigger>
-      <BaseCollapsible.Panel className="mt-2.5 border-l-4 border-[var(--gov-border-strong)] pl-4 py-1 text-sm text-[var(--gov-muted)] leading-relaxed">
+      <BaseCollapsible.Panel className="mt-2.5 border-l-2 border-[var(--gov-border)] pl-3.5 py-1 text-[13px] text-[var(--gov-muted)] leading-relaxed">
         {children}
       </BaseCollapsible.Panel>
     </BaseCollapsible.Root>

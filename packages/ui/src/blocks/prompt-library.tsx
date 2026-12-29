@@ -49,7 +49,7 @@ export function PromptLibrary({ className }: PromptLibraryProps) {
               <Badge size="sm" variant="info">
                 {tpl.category}
               </Badge>
-              <div className="text-sm font-bold text-[var(--gov-text)] leading-snug">
+              <div className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
                 {tpl.title}
               </div>
               <p className="text-xs text-[var(--gov-muted)] leading-relaxed">{tpl.snippet}</p>

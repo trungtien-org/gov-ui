@@ -33,7 +33,7 @@ export function UniversityPortalTemplate({ className }: UniversityPortalTemplate
           <div className="flex items-center gap-3">
             <Avatar name="Lê Hoàng Minh Anh" size="lg" />
             <div>
-              <div className="text-base font-bold text-[var(--gov-text)]">Lê Hoàng Minh Anh</div>
+              <div className="text-base font-semibold text-[var(--gov-text)]">Lê Hoàng Minh Anh</div>
               <div className="text-xs text-[var(--gov-muted)] gov-tabular">
                 Mã SV: <strong className="font-mono">23020418</strong> · Khoa Công nghệ Thông tin · K68-CACLC
               </div>

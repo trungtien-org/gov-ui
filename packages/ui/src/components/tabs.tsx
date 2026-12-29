@@ -1,5 +1,5 @@
 /**
- * @registry name="tabs" type="ui" title="Tabs" description="Accessible tabbed navigation built on @base-ui/react for portal sections, semester records, and dispatch queues." dependencies="@base-ui/react"
+ * @registry name="tabs" type="ui" title="Tabs" description="Accessible tabbed navigation built on @base-ui/react with crisp underline indicator and quiet neutral styling." dependencies="@base-ui/react"
  */
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
@@ -35,12 +35,12 @@ export function Tabs({
       onValueChange={(val) => onValueChange?.(String(val))}
       className={cn("w-full", className)}
     >
-      <BaseTabs.List className="flex flex-wrap border-b-2 border-[var(--gov-border)] gap-1">
+      <BaseTabs.List className="flex flex-wrap border-b border-[var(--gov-border)] gap-1">
         {items.map((item) => (
           <BaseTabs.Tab
             key={item.value}
             value={item.value}
-            className="px-4 py-2.5 text-sm font-semibold text-[var(--gov-muted)] cursor-pointer border-b-2 -mb-[2px] border-transparent hover:text-[var(--gov-text)] data-[selected]:border-[var(--gov-primary)] data-[selected]:text-[var(--gov-primary)] data-[selected]:bg-[var(--gov-surface)]"
+            className="px-3 py-2 text-[13px] font-medium text-[var(--gov-muted)] cursor-pointer border-b-2 -mb-px border-transparent transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] hover:text-[var(--gov-text)] data-[selected]:border-[var(--gov-primary)] data-[selected]:text-[var(--gov-text)]"
           >
             {item.label}
           </BaseTabs.Tab>

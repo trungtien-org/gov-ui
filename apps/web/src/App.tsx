@@ -1,11 +1,13 @@
 import * as React from "react";
 import {
   GOV_THEMES,
+  GOV_THEME_META,
   GovEmblemIcon,
   GovProvider,
   OfficialBanner,
   useGov,
   type GovMode,
+  type GovScale,
   type GovTheme,
 } from "gov-ui";
 import { COPY, type Locale, type SectionId } from "./i18n";
@@ -59,7 +61,7 @@ function DocsShell({
 }) {
   const [tab, setTab] = React.useState<SectionId>(initialTab);
   const [locale, setLocale] = React.useState<Locale>(initialLang);
-  const { mode, toggleMode } = useGov();
+  const { theme, setTheme, mode, toggleMode, scale, setScale } = useGov();
   const t = COPY[locale];
 
   React.useEffect(() => {
@@ -76,42 +78,130 @@ function DocsShell({
     { id: "ai", label: t.nav.ai },
   ];
 
+  const scales: Array<{ id: GovScale; label: string; aria: string }> = [
+    { id: "sm", label: "A-", aria: locale === "vi" ? "Cỡ chữ nhỏ" : "Small text" },
+    { id: "md", label: "A", aria: locale === "vi" ? "Cỡ chữ mặc định" : "Default text" },
+    { id: "lg", label: "A+", aria: locale === "vi" ? "Cỡ chữ lớn" : "Large text" },
+  ];
+
   return (
     <div id="top" className="min-h-screen bg-[var(--gov-bg)] text-[var(--gov-text)] flex flex-col">
       <div className="gov-no-print">
         <OfficialBanner
           locale={locale}
-          onLocaleChange={setLocale}
+          showAccessibilityControls={false}
           agencyLabel={
             locale === "vi"
-              ? "gov-ui · Thư viện Giao diện Chuẩn mực cho Đại học, Dịch vụ công & Cơ quan Nhà nước"
-              : "gov-ui · Authoritative UI System for Universities, Public Services & Government Portals"
+              ? "gov-ui · Hệ thống Giao diện cho Đại học & Cơ quan Nhà nước"
+              : "gov-ui · Authoritative UI System for Universities & Public Portals"
           }
         />
 
-        <header className="sticky top-0 z-30 border-b-2 border-[var(--gov-primary)] bg-[var(--gov-surface)]/95 backdrop-blur-sm">
-          <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => setTab("overview")}
-              className="flex items-center gap-2.5 text-left cursor-pointer"
-            >
-              <span className="h-9 w-9 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] inline-flex items-center justify-center shrink-0">
-                <GovEmblemIcon size={20} />
-              </span>
-              <div>
-                <div className="text-base font-extrabold tracking-tight leading-none">gov-ui</div>
-                <div className="text-[11px] text-[var(--gov-muted)] mt-0.5 hidden sm:block">
-                  {t.brandSub}
-                </div>
-              </div>
-            </button>
+        <header className="sticky top-0 z-30 border-b border-[var(--gov-border)] bg-[var(--gov-surface)]/92 backdrop-blur-md">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 min-h-[52px] flex items-center justify-between gap-3">
+            {/* Brand + Single-Row Primary Nav */}
+            <div className="flex items-center gap-4 min-w-0">
+              <button
+                type="button"
+                onClick={() => setTab("overview")}
+                className="flex items-center gap-2 text-left shrink-0 cursor-pointer"
+              >
+                <span className="h-6 w-6 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] inline-flex items-center justify-center shrink-0">
+                  <GovEmblemIcon size={14} />
+                </span>
+                <span className="text-[14px] font-semibold tracking-tight text-[var(--gov-text)]">
+                  gov-ui
+                </span>
+                <span className="hidden xl:inline-flex text-[11px] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
+                  v2.0
+                </span>
+              </button>
 
-            <div className="flex items-center gap-2">
+              <nav
+                aria-label={locale === "vi" ? "Điều hướng chính" : "Main navigation"}
+                className="hidden lg:flex items-center gap-0.5"
+              >
+                {navItems.map((item) => {
+                  const active = tab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => {
+                        setTab(item.id);
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className={`h-7 px-2.5 text-[13px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                        active
+                          ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
+                          : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]/60"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Compact Right Utility Controls (all aligned at 28px height) */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <label className="sr-only" htmlFor="gov-theme-select">
+                {locale === "vi" ? "Biến thể giao diện" : "Institutional theme"}
+              </label>
+              <select
+                id="gov-theme-select"
+                value={theme}
+                onChange={(e) => setTheme(e.target.value as GovTheme)}
+                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] cursor-pointer max-w-[144px]"
+              >
+                {GOV_THEMES.map((id) => {
+                  const meta = GOV_THEME_META[id];
+                  return (
+                    <option key={id} value={id}>
+                      {locale === "vi" ? meta.labelVi : meta.labelEn}
+                    </option>
+                  );
+                })}
+              </select>
+
+              <div
+                role="group"
+                aria-label={locale === "vi" ? "Cỡ chữ" : "Font scale"}
+                className="hidden sm:inline-flex h-7 items-center rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/70 p-0.5"
+              >
+                {scales.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-label={s.aria}
+                    aria-pressed={scale === s.id}
+                    onClick={() => setScale(s.id)}
+                    className={`px-1.5 h-full text-[11px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                      scale === s.id
+                        ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
+                        : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
                 onClick={toggleMode}
-                className="px-2.5 py-1.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer"
+                aria-label={
+                  mode === "light"
+                    ? locale === "vi"
+                      ? "Chuyển sang chế độ tối"
+                      : "Switch to dark mode"
+                    : locale === "vi"
+                      ? "Chuyển sang chế độ sáng"
+                      : "Switch to light mode"
+                }
+                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
               >
                 {mode === "light"
                   ? locale === "vi"
@@ -121,46 +211,51 @@ function DocsShell({
                     ? "Sáng"
                     : "Light"}
               </button>
-              <a
-                href="https://github.com/trungtien-org/gov-ui"
-                target="_blank"
-                rel="noreferrer"
-                className="px-2.5 py-1.5 text-xs font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)] hover:border-[var(--gov-primary)]"
+
+              <button
+                type="button"
+                onClick={() => setLocale(locale === "vi" ? "en" : "vi")}
+                aria-label={locale === "vi" ? "Switch to English" : "Chuyển sang Tiếng Việt"}
+                className="h-7 px-2 text-[11px] font-mono font-medium uppercase rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
               >
-                GitHub
-              </a>
+                {locale}
+              </button>
             </div>
           </div>
 
+          {/* Mobile/Tablet horizontal nav strip (hidden on desktop >= lg) */}
           <nav
-            aria-label={locale === "vi" ? "Điều hướng chính" : "Main navigation"}
-            className="border-t border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50"
+            aria-label={locale === "vi" ? "Điều hướng di động" : "Mobile navigation"}
+            className="lg:hidden border-t border-[var(--gov-border)] bg-[var(--gov-surface)]"
           >
-            <div className="mx-auto max-w-7xl px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={tab === item.id ? "page" : undefined}
-                  onClick={() => {
-                    setTab(item.id);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }}
-                  className={`px-3 py-1.5 text-xs font-bold whitespace-nowrap rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors ${
-                    tab === item.id
-                      ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
-                      : "text-[var(--gov-text)] hover:bg-[var(--gov-surface)]"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="mx-auto max-w-6xl px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
+              {navItems.map((item) => {
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      setTab(item.id);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`h-7 px-2.5 text-[12px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                      active
+                        ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
+                        : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
           </nav>
         </header>
       </div>
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:py-8 flex-1">
+      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-10 flex-1">
         {tab === "overview" && <OverviewSection locale={locale} onNavigate={setTab} />}
         {tab === "components" && <ComponentsSection locale={locale} />}
         {tab === "blocks" && <BlocksSection locale={locale} />}

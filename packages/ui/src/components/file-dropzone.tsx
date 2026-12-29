@@ -46,7 +46,7 @@ export function FileDropzone({
           e.preventDefault();
           addFileList(e.dataTransfer.files);
         }}
-        className="rounded-[var(--gov-radius-sm)] border-2 border-dashed border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)]/60 p-5 text-center"
+        className="rounded-[var(--gov-radius-control)] border border-dashed border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)]/50 p-5 text-center"
       >
         <input
           ref={inputRef}
@@ -86,7 +86,7 @@ export function FileDropzone({
                     onFilesChange?.(next);
                   }}
                   aria-label={`Xóa ${f.name}`}
-                  className="text-[var(--gov-danger)] font-bold cursor-pointer"
+                  className="text-[var(--gov-danger)] font-semibold cursor-pointer"
                 >
                   ✕
                 </button>

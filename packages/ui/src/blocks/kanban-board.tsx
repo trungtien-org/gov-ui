@@ -62,7 +62,7 @@ export function KanbanBoard({ className }: KanbanBoardProps) {
                 className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3 space-y-2.5"
               >
                 <div className="flex items-center justify-between border-b border-[var(--gov-border)] pb-2">
-                  <span className="text-xs font-bold uppercase text-[var(--gov-text)]">
+                  <span className="text-xs font-semibold uppercase text-[var(--gov-text)]">
                     {col.label}
                   </span>
                   <Badge size="sm" variant="outline">
@@ -76,7 +76,7 @@ export function KanbanBoard({ className }: KanbanBoardProps) {
                       className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-3 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-[var(--gov-primary)]">
+                        <span className="font-mono text-xs font-semibold text-[var(--gov-primary)]">
                           {item.code}
                         </span>
                         {item.urgent && (

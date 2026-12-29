@@ -113,7 +113,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     code: `<GovProvider defaultTheme="university" defaultMode="light" defaultScale="md">\n  <App />\n</GovProvider>`,
     render: () => (
       <GovProvider target="self" theme="university" mode="light" className="p-3 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)]">
-        <div className="text-xs font-bold">Vùng bọc cục bộ target=&quot;self&quot; (university)</div>
+        <div className="text-xs font-semibold">Vùng bọc cục bộ target=&quot;self&quot; (university)</div>
         <div className="text-xs text-[var(--gov-muted)] mt-1">Độc lập với biến thể của trang chính.</div>
       </GovProvider>
     ),
@@ -1012,12 +1012,12 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
         </TableHeader>
         <TableBody>
           <TableRow>
-            <TableCell className="font-mono font-bold">H29-01</TableCell>
+            <TableCell className="font-mono font-semibold">H29-01</TableCell>
             <TableCell>Cấp bản sao bằng tốt nghiệp</TableCell>
             <TableCell className="text-right font-mono">02 ngày</TableCell>
           </TableRow>
           <TableRow>
-            <TableCell className="font-mono font-bold">H29-02</TableCell>
+            <TableCell className="font-mono font-semibold">H29-02</TableCell>
             <TableCell>Xác nhận sinh viên vay vốn</TableCell>
             <TableCell className="text-right font-mono">04 giờ</TableCell>
           </TableRow>

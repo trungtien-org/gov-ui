@@ -1,5 +1,5 @@
 /**
- * @registry name="switch" type="ui" title="Switch" description="Accessible binary toggle built on @base-ui/react for high-contrast mode, SMS notifications, and e-dossier preferences." dependencies="@base-ui/react"
+ * @registry name="switch" type="ui" title="Switch" description="Accessible binary toggle built on @base-ui/react with glide transform thumb physics and semantic tokens." dependencies="@base-ui/react"
  */
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { cn } from "../lib/cn";
@@ -36,14 +36,14 @@ export function Switch({
         defaultChecked={defaultChecked}
         disabled={disabled}
         onCheckedChange={(val) => onCheckedChange?.(Boolean(val))}
-        className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] p-0.5 transition-colors data-[checked]:bg-[var(--gov-primary)] data-[checked]:border-[var(--gov-primary)]"
+        className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] p-0.5 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] data-[checked]:bg-[var(--gov-primary)] data-[checked]:border-[var(--gov-primary)]"
       >
-        <BaseSwitch.Thumb className="block h-4 w-4 rounded-full bg-white shadow transition-transform translate-x-0 data-[checked]:translate-x-5" />
+        <BaseSwitch.Thumb className="block h-3.5 w-3.5 rounded-full bg-[var(--gov-surface)] shadow-xs transition-transform duration-[var(--gov-dur-glide)] ease-[var(--gov-ease-glide)] translate-x-0 data-[checked]:translate-x-4" />
       </BaseSwitch.Root>
       {(label || description) && (
         <span className="flex flex-col">
-          {label && <span className="text-sm font-semibold text-[var(--gov-text)]">{label}</span>}
-          {description && <span className="text-xs text-[var(--gov-muted)]">{description}</span>}
+          {label && <span className="text-[13px] font-medium text-[var(--gov-text)]">{label}</span>}
+          {description && <span className="text-[12px] text-[var(--gov-muted)]">{description}</span>}
         </span>
       )}
     </label>

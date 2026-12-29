@@ -34,7 +34,7 @@ export function Carousel({ slides, className }: CarouselProps) {
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
-          <div className="text-sm font-bold text-[var(--gov-text)]">{current.title}</div>
+          <div className="text-sm font-semibold text-[var(--gov-text)]">{current.title}</div>
           {current.subtitle && (
             <div className="text-xs text-[var(--gov-muted)] mt-0.5">{current.subtitle}</div>
           )}
@@ -62,7 +62,7 @@ export function Carousel({ slides, className }: CarouselProps) {
             aria-label={`Chuyển đến ${s.title}`}
             onClick={() => setIndex(idx)}
             className={cn(
-              "h-2 rounded-full transition-all cursor-pointer",
+              "h-2 rounded-full transition-[width,background-color] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] cursor-pointer",
               idx === index
                 ? "w-6 bg-[var(--gov-primary)]"
                 : "w-2 bg-[var(--gov-border-strong)]",

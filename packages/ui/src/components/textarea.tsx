@@ -16,7 +16,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       aria-invalid={invalid || undefined}
       className={cn(
         "gov-input-surface flex w-full px-3 py-2 text-sm placeholder:text-[var(--gov-muted)]/70 disabled:opacity-50 resize-y",
-        invalid && "border-[var(--gov-danger)] border-2",
+        invalid && "border-[var(--gov-danger)] ring-1 ring-[var(--gov-danger)]",
         className,
       )}
       {...props}

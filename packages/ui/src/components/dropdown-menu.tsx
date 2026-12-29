@@ -29,8 +29,8 @@ export function DropdownMenu({ trigger, items }: DropdownMenuProps) {
                 key={item.id}
                 onClick={item.onSelect}
                 className={cn(
-                  "flex w-full items-center px-3 py-2 text-sm rounded-[var(--gov-radius-sm)] cursor-pointer outline-none data-[highlighted]:bg-[var(--gov-surface-alt)]",
-                  item.danger ? "text-[var(--gov-danger)] font-semibold" : "text-[var(--gov-text)]",
+                  "flex w-full items-center px-3 py-1.5 text-[13px] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] data-[highlighted]:bg-[var(--gov-surface-alt)]",
+                  item.danger ? "text-[var(--gov-danger)] font-medium" : "text-[var(--gov-text)]",
                 )}
               >
                 {item.label}

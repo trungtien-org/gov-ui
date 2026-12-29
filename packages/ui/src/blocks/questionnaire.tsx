@@ -23,7 +23,7 @@ export function Questionnaire({ className }: QuestionnaireProps) {
       <CardContent className="space-y-4">
         {submitted ? (
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-success)] bg-[var(--gov-success-soft)] p-4 text-sm text-[var(--gov-success-fg)] space-y-2">
-            <div className="font-bold">Đã ghi nhận phiếu khảo sát công khai!</div>
+            <div className="font-semibold">Đã ghi nhận phiếu khảo sát công khai!</div>
             <p className="text-xs">Lựa chọn ưu tiên của bạn: <strong>{channel.toUpperCase()}</strong>.</p>
             <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
               Thực hiện lại

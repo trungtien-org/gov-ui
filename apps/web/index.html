@@ -14,6 +14,23 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var themes = ["gov-portal", "university", "admin-ops", "civic-aaa", "decree-doc"];
+          var t = sp.get("theme");
+          var m = sp.get("mode") === "dark" ? "dark" : "light";
+          var l = sp.get("lang") === "en" ? "en" : "vi";
+          var root = document.documentElement;
+          root.setAttribute("data-gov-theme", t && themes.indexOf(t) !== -1 ? t : "gov-portal");
+          root.setAttribute("data-gov-mode", m);
+          root.setAttribute("lang", l);
+          root.classList.toggle("dark", m === "dark");
+          root.style.colorScheme = m;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

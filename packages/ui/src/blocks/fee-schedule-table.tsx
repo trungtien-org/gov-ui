@@ -82,7 +82,7 @@ export function FeeScheduleTable({ items = DEFAULT_FEES, className }: FeeSchedul
                 </TableCell>
                 <TableCell className="font-medium">{item.name}</TableCell>
                 <TableCell className="text-xs text-[var(--gov-muted)]">{item.unit}</TableCell>
-                <TableCell className="text-right font-mono font-bold">
+                <TableCell className="text-right font-mono font-semibold">
                   {fmtVnd(item.amountVnd)}
                 </TableCell>
                 <TableCell className="text-xs text-[var(--gov-muted)]">{item.legalBasis}</TableCell>
@@ -104,7 +104,7 @@ export function FeeScheduleTable({ items = DEFAULT_FEES, className }: FeeSchedul
           </div>
           <div className="sm:text-right shrink-0">
             <div className="text-xs text-[var(--gov-muted)]">Dự kiến phải đóng</div>
-            <div className="text-lg font-mono font-bold text-[var(--gov-primary)] gov-tabular">
+            <div className="text-lg font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
               {fmtVnd(estimated)}
             </div>
           </div>

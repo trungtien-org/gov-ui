@@ -63,3 +63,27 @@ Trước khi viết dòng mã đầu tiên, `gov-ui` tổng hợp và chuẩn h�
    - Gói npm độc lập `gov-ui` + `gov-ui/icons` + `gov-ui/styles.css`.
    - Registry JSON tương thích shadcn (`/r/*.json`, `/r/registry.json`) + `llms.txt` + CLI `@gov-ui/cli` + stdio MCP Server (8 tools) + 8 kỹ năng AI (`gov-*`).
    - **100% Live Interactive Showcase** kiểm chứng tự động bằng `scripts/verify-showcase-coverage.mjs`.
+
+
+---
+
+## 3. Wave 2 (v2.0): Tái thiết kế Toàn diện bằng Knowns UI Craft Skills (`knu-*`)
+
+Sau phản hồi trực tiếp của người dùng đối với bản v1.0, toàn bộ hệ thống `gov-ui` v2.0 đã được đại tu theo bộ kỹ năng mỹ thuật & kỹ nghệ chuẩn **Knowns UI** (`https://knowns-ui.com/skills`) nhằm xóa sạch mọi cảm giác "AI-generated" và đưa sản phẩm lên đẳng cấp thiết kế của đội ngũ product designer cấp cao:
+
+### 3.1. Các nguyên tắc mỹ thuật chống "AI Slop" đã áp dụng triệt để
+1. **Bề mặt tĩnh lặng 4 tầng OKLCH (`knu-surface-theming`):** Toàn bộ 5 biến thể sử dụng 4 tầng bề mặt chuẩn (`--gov-bg`, `--gov-surface`, `--gov-surface-alt`, `--gov-border`) kèm `color-scheme: light/dark`, script khởi động zero-FOUC trong `<head>` và cờ `data-theme-switching` chặn transition storm khi đổi theme. **Loại bỏ hoàn toàn** các viền đỏ/xanh dày bọc quanh Hero và Card.
+2. **Thang Typography sản phẩm sắc sảo (`visual.md`):** Chuẩn hóa cỡ chữ `11–16px` trong sản phẩm, Hero `28–34px tracking-tight leading-[1.16]`, chỉ sử dụng **2 độ đậm `font-medium` (500) và `font-semibold` (600)** — xóa sạch `font-bold` / `font-extrabold` gắt gỏng trên UI sản phẩm.
+3. **Thang kích thước & Căn lề đo đạc (`knu-alignment`):** Chiều cao control chuẩn `28px (sm) / 32px (md) / 36px (lg)` (`Input`, `Select`, `Combobox`, `DatePicker` và `Button` khớp chính xác từng pixel), bo góc đồng tâm `--gov-radius` / `--gov-radius-control` / `--gov-radius-sm`, căn giữa modal bằng flex (không dùng `translate(-50%, -50%)` gây mờ nửa pixel), lưới 4px nghiêm ngặt.
+4. **Một màu nhấn duy nhất & Trạng thái tint 10–12% (`knu-data-presentation` & `knu-style-language`):** Màu trạng thái dùng `color-mix(in oklch, ... 11%, transparent)` dịu mắt ở cả Sáng/Tối. 5 biến thể thể chế phân biệt rõ ràng bằng nhiệt độ bề mặt OKLCH, độ sắc viền, bo góc, mật độ hiển thị (`32px` row / `28px` control ở `admin-ops`) và 1 accent tinh chế.
+5. **Chuyển động có kỷ luật (`knu-motion-choreography`, `knu-motion-tokens`, `knu-tactile-controls`):** Tốc độ chuẩn `120 / 180 / 280 / 410ms` với `--gov-ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`) và `--gov-ease-glide`, phản hồi xúc giác `active:scale-[0.97]` trên nút, gating `@media (hover: hover) and (pointer: fine)` và `@media (prefers-reduced-motion: reduce)`.
+6. **Vỏ ứng dụng `apps/web` kiểu sản phẩm thật:** Header 1 tầng duy nhất `52px` + thanh nhận diện cơ quan `28px`, Hero mở với bản xem trước ứng dụng tương tác thật 3 tab (Dịch vụ công / Đào tạo ĐH / Văn bản NĐ30), hàng 5 thẻ biến thể tĩnh lặng đồng đều và trang tài liệu chuẩn Linear / Knowns UI.
+
+### 3.2. Kết quả kiểm định tự động bằng bộ Static Checkers của Knowns UI (`--strict`)
+- `check-surface-theming.mjs packages/ui/src apps/web/src --strict`: **0 issues** (113 files)
+- `check-alignment.mjs packages/ui/src apps/web/src --strict`: **0 issues** (113 files)
+- `check-accessibility.mjs packages/ui/src apps/web/src --strict`: **0 issues** (113 files)
+- `check-data-presentation.mjs packages/ui/src apps/web/src --strict`: **0 issues**
+- `check-responsive.mjs packages/ui/src apps/web/src --strict`: **0 issues** (113 files)
+- `check-loading-states.mjs packages/ui/src apps/web/src --strict`: **0 issues**
+- `check-motion-choreography.mjs packages/ui/src apps/web/src --strict`: **0 issues** (113 files)

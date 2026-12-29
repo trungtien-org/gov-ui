@@ -99,7 +99,7 @@ export function DepartmentDirectory({
               className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 p-3.5 space-y-1.5"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="text-sm font-bold text-[var(--gov-text)] leading-snug">
+                <div className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
                   {dept.name}
                 </div>
                 <Badge size="sm" variant="outline">

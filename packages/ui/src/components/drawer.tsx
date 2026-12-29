@@ -36,7 +36,7 @@ export function Drawer({
         >
           <div className="gov-card-header-surface px-5 py-3.5 flex items-center justify-between gap-3">
             <div>
-              <BaseDialog.Title className="text-base font-bold text-[var(--gov-text)]">
+              <BaseDialog.Title className="text-base font-semibold text-[var(--gov-text)]">
                 {title}
               </BaseDialog.Title>
               {description && (

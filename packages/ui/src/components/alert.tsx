@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 const alertVariants = cva(
-  "relative w-full p-4 border border-l-4 rounded-[var(--gov-radius-sm)] text-sm",
+  "relative w-full px-4 py-3 border rounded-[var(--gov-radius-control)] text-[13px]",
   {
     variants: {
       variant: {
@@ -38,7 +38,7 @@ export function Alert({ className, variant, title, children, ...props }: AlertPr
       className={cn(alertVariants({ variant }), className)}
       {...props}
     >
-      {title && <div className="font-bold mb-1">{title}</div>}
+      {title && <div className="font-semibold mb-1">{title}</div>}
       <div className="leading-relaxed">{children}</div>
     </div>
   );

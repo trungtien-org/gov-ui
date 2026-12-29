@@ -81,7 +81,7 @@ export function DossierTimeline({
                 )}
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-sm font-bold text-[var(--gov-text)]">{ev.stage}</div>
+                <div className="text-sm font-semibold text-[var(--gov-text)]">{ev.stage}</div>
                 <Badge
                   size="sm"
                   variant={

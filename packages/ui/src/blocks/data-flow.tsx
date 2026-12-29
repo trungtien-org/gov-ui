@@ -55,13 +55,13 @@ export function DataFlow({ stages = DEFAULT_STAGES, className }: DataFlowProps) 
                 </Badge>
                 <span className="text-[11px] font-mono text-[var(--gov-muted)]">{st.sla}</span>
               </div>
-              <div className="text-sm font-bold text-[var(--gov-text)]">{st.step}</div>
+              <div className="text-sm font-semibold text-[var(--gov-text)]">{st.step}</div>
               <div className="text-xs text-[var(--gov-muted)] mt-0.5">{st.role}</div>
             </button>
           ))}
         </div>
         <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3.5 text-sm">
-          <div className="font-bold text-[var(--gov-primary)]">
+          <div className="font-semibold text-[var(--gov-primary)]">
             {active.step} — {active.role} ({active.sla})
           </div>
           <p className="text-xs text-[var(--gov-muted)] mt-1 leading-relaxed">{active.detail}</p>

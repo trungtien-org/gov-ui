@@ -36,11 +36,11 @@ export function WeatherAdvisoryCard({
       </CardHeader>
       <CardContent className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="text-sm font-bold text-[var(--gov-text)]">{region}</div>
+          <div className="text-sm font-semibold text-[var(--gov-text)]">{region}</div>
           <p className="text-xs text-[var(--gov-muted)] leading-relaxed max-w-xl">{advisory}</p>
         </div>
         <div className="text-right shrink-0 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] px-4 py-2">
-          <div className="text-2xl font-mono font-bold text-[var(--gov-primary)] gov-tabular">
+          <div className="text-2xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
             {temperature}
           </div>
           <div className="text-[11px] text-[var(--gov-muted)]">Cập nhật 09:00</div>

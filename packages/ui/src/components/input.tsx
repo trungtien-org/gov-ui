@@ -1,5 +1,5 @@
 /**
- * @registry name="input" type="ui" title="Input" description="Accessible form text input with clear borders, Vietnamese IME compatibility, and invalid state indicator." dependencies=""
+ * @registry name="input" type="ui" title="Input" description="Accessible form text input matching 32px control height with hairline borders, Vietnamese IME compatibility, and invalid ring indicator." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -15,8 +15,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       type={type}
       aria-invalid={invalid || undefined}
       className={cn(
-        "gov-input-surface flex h-10 w-full px-3 py-2 text-sm placeholder:text-[var(--gov-muted)]/70 disabled:opacity-50 disabled:cursor-not-allowed",
-        invalid && "border-[var(--gov-danger)] border-2",
+        "gov-input-surface flex h-8 w-full px-3 py-1 text-[13px] placeholder:text-[var(--gov-muted)] disabled:opacity-50 disabled:cursor-not-allowed",
+        invalid && "border-[var(--gov-danger)] ring-1 ring-[var(--gov-danger)]",
         className,
       )}
       {...props}

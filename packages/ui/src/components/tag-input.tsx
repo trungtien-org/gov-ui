@@ -48,7 +48,7 @@ export function TagInput({
               setTags(next);
               onChange?.(next);
             }}
-            className="text-[var(--gov-muted)] hover:text-[var(--gov-danger)] cursor-pointer font-bold"
+            className="text-[var(--gov-muted)] hover:text-[var(--gov-danger)] cursor-pointer font-semibold"
           >
             ×
           </button>
@@ -56,6 +56,7 @@ export function TagInput({
       ))}
       <input
         type="text"
+        aria-label={placeholder}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => {
@@ -65,7 +66,7 @@ export function TagInput({
           }
         }}
         placeholder={placeholder}
-        className="flex-1 min-w-[140px] bg-transparent px-1.5 py-0.5 text-sm text-[var(--gov-text)] focus:outline-none"
+        className="flex-1 min-w-[140px] bg-transparent px-1.5 py-0.5 text-[13px] text-[var(--gov-text)] rounded-[var(--gov-radius-sm)] focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)]"
       />
     </div>
   );

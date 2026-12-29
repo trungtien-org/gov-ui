@@ -1,5 +1,5 @@
 /**
- * @registry name="official-banner" type="block" title="Official Government & University Banner" description="USWDS/SGDS-inspired official agency masthead banner with .gov.vn/.edu.vn HTTPS verification panel, A-/A/A+ citizen font scale controls, and VI/EN toggle." dependencies=""
+ * @registry name="official-banner" type="block" title="Official Government & University Banner" description="Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable .gov.vn/.edu.vn HTTPS disclosure panel." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -41,19 +41,19 @@ export function OfficialBanner({
   return (
     <div
       className={cn(
-        "w-full border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)] text-xs",
+        "gov-official-strip w-full border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/70 text-[var(--gov-muted)] text-[11px]",
         className,
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 min-h-7 py-1 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <GovEmblemIcon size={15} className="text-[var(--gov-primary)] shrink-0" />
-          <span className="font-medium">{agencyLabel ?? defaultAgency}</span>
+          <GovEmblemIcon size={13} className="text-[var(--gov-primary)] shrink-0" />
+          <span className="font-medium text-[var(--gov-text)]/85">{agencyLabel ?? defaultAgency}</span>
           <button
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded((e) => !e)}
-            className="font-semibold text-[var(--gov-link)] underline underline-offset-2 cursor-pointer"
+            className="font-medium text-[var(--gov-link)] hover:underline underline-offset-2 cursor-pointer"
           >
             {locale === "vi"
               ? expanded
@@ -65,63 +65,65 @@ export function OfficialBanner({
           </button>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          {showAccessibilityControls && (
-            <div
-              role="group"
-              aria-label={locale === "vi" ? "Điều chỉnh cỡ chữ" : "Font size"}
-              className="inline-flex items-center rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden"
-            >
-              {scales.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  aria-label={s.aria}
-                  aria-pressed={scale === s.id}
-                  onClick={() => setScale(s.id)}
-                  className={cn(
-                    "px-2 py-0.5 font-bold cursor-pointer transition-colors",
-                    scale === s.id
-                      ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
-                      : "text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
-                  )}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          )}
+        {(showAccessibilityControls || onLocaleChange) && (
+          <div className="flex items-center gap-2">
+            {showAccessibilityControls && (
+              <div
+                role="group"
+                aria-label={locale === "vi" ? "Điều chỉnh cỡ chữ" : "Font size"}
+                className="inline-flex items-center rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden"
+              >
+                {scales.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-label={s.aria}
+                    aria-pressed={scale === s.id}
+                    onClick={() => setScale(s.id)}
+                    className={cn(
+                      "px-1.5 py-0.5 text-[11px] font-medium cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+                      scale === s.id
+                        ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
+                        : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
+                    )}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {onLocaleChange && (
-            <div className="inline-flex items-center rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden">
-              {(["vi", "en"] as const).map((lang) => (
-                <button
-                  key={lang}
-                  type="button"
-                  aria-pressed={locale === lang}
-                  onClick={() => onLocaleChange(lang)}
-                  className={cn(
-                    "px-2 py-0.5 font-bold uppercase cursor-pointer",
-                    locale === lang
-                      ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
-                      : "text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
-                  )}
-                >
-                  {lang}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+            {onLocaleChange && (
+              <div className="inline-flex items-center rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden">
+                {(["vi", "en"] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    aria-pressed={locale === lang}
+                    onClick={() => onLocaleChange(lang)}
+                    className={cn(
+                      "px-1.5 py-0.5 text-[11px] font-medium uppercase cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+                      locale === lang
+                        ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
+                        : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
+                    )}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {expanded && (
         <div className="border-t border-[var(--gov-border)] bg-[var(--gov-surface)]">
-          <div className="mx-auto max-w-7xl px-4 py-3 grid sm:grid-cols-2 gap-4 text-xs">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 grid sm:grid-cols-2 gap-4 text-[12px]">
             <div className="flex items-start gap-2.5">
-              <ShieldCheckIcon size={18} className="text-[var(--gov-primary)] shrink-0 mt-0.5" />
+              <ShieldCheckIcon size={16} className="text-[var(--gov-primary)] shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-[var(--gov-text)]">
+                <div className="font-semibold text-[var(--gov-text)]">
                   {locale === "vi"
                     ? `Tên miền chính thức kết thúc bằng ${domainHint}`
                     : `Official domains end in ${domainHint}`}
@@ -134,9 +136,9 @@ export function OfficialBanner({
               </div>
             </div>
             <div className="flex items-start gap-2.5">
-              <LockSecureIcon size={18} className="text-[var(--gov-success)] shrink-0 mt-0.5" />
+              <LockSecureIcon size={16} className="text-[var(--gov-success)] shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-[var(--gov-text)]">
+                <div className="font-semibold text-[var(--gov-text)]">
                   {locale === "vi"
                     ? "Kết nối mã hóa an toàn HTTPS"
                     : "Encrypted HTTPS connection"}

@@ -41,7 +41,7 @@ export function PalettePicker({ className }: PalettePickerProps) {
                 <span className="h-5 w-5 rounded-[2px] border border-black/15" style={{ background: m.accentHex }} />
                 <span className="h-5 w-5 rounded-[2px] border border-black/15" style={{ background: m.bgHex }} />
               </div>
-              <div className="text-xs font-bold text-[var(--gov-text)]">
+              <div className="text-xs font-semibold text-[var(--gov-text)]">
                 {m.code} {m.labelVi}
               </div>
               <Badge size="sm" variant={m.wcagTarget === "AAA" ? "success" : "info"}>

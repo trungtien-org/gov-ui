@@ -62,7 +62,7 @@ export function AnimatedNumber({
   }).format(display);
 
   return (
-    <span className={cn("gov-tabular font-bold", className)} {...props}>
+    <span className={cn("gov-tabular font-semibold", className)} {...props}>
       {prefix}
       {formatted}
       {suffix}

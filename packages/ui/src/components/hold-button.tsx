@@ -60,7 +60,7 @@ export function HoldButton({
       }}
       onKeyUp={stop}
       className={cn(
-        "relative overflow-hidden inline-flex items-center justify-center h-10 px-4 text-sm font-semibold cursor-pointer select-none border-[length:var(--gov-border-width)] border-[var(--gov-danger)] text-[var(--gov-danger)] bg-[var(--gov-surface)] rounded-[var(--gov-radius-sm)]",
+        "relative overflow-hidden inline-flex items-center justify-center h-8 px-3 text-[13px] font-medium cursor-pointer select-none border-[length:var(--gov-border-width)] border-[var(--gov-danger)] text-[var(--gov-danger)] bg-[var(--gov-surface)] rounded-[var(--gov-radius-control)] active:scale-[0.97] transition-transform duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
         className,
       )}
       {...props}

@@ -30,7 +30,7 @@ export function HoverCard({ trigger, title, children, className }: HoverCardProp
           role="tooltip"
           className="gov-card absolute left-0 top-full z-40 mt-2 w-72 p-3.5 text-left shadow-[var(--gov-shadow-lg)]"
         >
-          <div className="text-xs font-bold text-[var(--gov-text)] mb-1">{title}</div>
+          <div className="text-xs font-semibold text-[var(--gov-text)] mb-1">{title}</div>
           <div className="text-xs text-[var(--gov-muted)] leading-relaxed">{children}</div>
         </div>
       )}

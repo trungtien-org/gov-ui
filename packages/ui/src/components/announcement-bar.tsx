@@ -59,7 +59,7 @@ export function AnnouncementBar({
           <button
             type="button"
             onClick={onAction}
-            className="text-xs font-bold underline underline-offset-4 cursor-pointer hover:opacity-80"
+            className="text-xs font-semibold underline underline-offset-4 cursor-pointer hover:opacity-80"
           >
             {actionLabel}
           </button>
@@ -69,7 +69,7 @@ export function AnnouncementBar({
             type="button"
             aria-label="Đóng thông báo"
             onClick={() => setVisible(false)}
-            className="text-xs font-bold px-1.5 py-0.5 rounded hover:bg-black/10 cursor-pointer"
+            className="text-xs font-semibold px-1.5 py-0.5 rounded hover:bg-black/10 cursor-pointer"
           >
             ✕
           </button>

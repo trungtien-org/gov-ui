@@ -11,9 +11,9 @@ export interface IconButtonProps extends Omit<ButtonProps, "size"> {
 }
 
 const SIZE_MAP = {
-  sm: "h-8 w-8 p-0",
-  md: "h-10 w-10 p-0",
-  lg: "h-11 w-11 p-0",
+  sm: "h-7 w-7 p-0",
+  md: "h-8 w-8 p-0",
+  lg: "h-9 w-9 p-0",
 };
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(

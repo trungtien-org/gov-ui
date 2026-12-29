@@ -22,7 +22,7 @@ export function Popover({ trigger, title, children, className }: PopoverProps) {
             className={cn("gov-card w-72 p-4 shadow-[var(--gov-shadow-lg)]", className)}
           >
             {title && (
-              <BasePopover.Title className="text-sm font-bold text-[var(--gov-text)] mb-1.5">
+              <BasePopover.Title className="text-sm font-semibold text-[var(--gov-text)] mb-1.5">
                 {title}
               </BasePopover.Title>
             )}

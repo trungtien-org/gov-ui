@@ -33,7 +33,7 @@ export function CitizenFeedbackCard({ className }: CitizenFeedbackCardProps) {
       <CardContent>
         {sent ? (
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-success)] bg-[var(--gov-success-soft)] p-4 text-sm text-[var(--gov-success-fg)] space-y-2">
-            <div className="font-bold">
+            <div className="font-semibold">
               Cảm ơn công dân đã gửi đánh giá ({rating}/5 — {LEVELS[rating - 1].label})!
             </div>
             <p className="text-xs">
@@ -66,7 +66,7 @@ export function CitizenFeedbackCard({ className }: CitizenFeedbackCardProps) {
                     className={cn(
                       "px-2 py-2 rounded-[var(--gov-radius-sm)] border text-center cursor-pointer transition-colors",
                       rating === lvl.score
-                        ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)] font-bold"
+                        ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)] font-semibold"
                         : "bg-[var(--gov-surface)] text-[var(--gov-text)] border-[var(--gov-border)] hover:bg-[var(--gov-surface-alt)]",
                     )}
                   >

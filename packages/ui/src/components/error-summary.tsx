@@ -1,5 +1,5 @@
 /**
- * @registry name="error-summary" type="ui" title="Error Summary (GOV.UK)" description="GOV.UK WCAG 2.2 AAA form error summary box that auto-focuses on validation errors and links directly to each invalid field." dependencies=""
+ * @registry name="error-summary" type="ui" title="Error Summary (GOV.UK)" description="GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -12,14 +12,14 @@ export interface ErrorSummaryItem {
 export interface ErrorSummaryProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
   errors: ErrorSummaryItem[];
-  autoFocus?: boolean;
+  focusOnError?: boolean;
   onSelectError?: (fieldId: string) => void;
 }
 
 export function ErrorSummary({
   title = "Có lỗi cần kiểm tra lại trước khi nộp hồ sơ",
   errors,
-  autoFocus = false,
+  focusOnError = false,
   onSelectError,
   className,
   ...props
@@ -27,10 +27,10 @@ export function ErrorSummary({
   const boxRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    if (autoFocus && errors.length > 0) {
+    if (focusOnError && errors.length > 0) {
       boxRef.current?.focus();
     }
-  }, [autoFocus, errors]);
+  }, [focusOnError, errors]);
 
   if (errors.length === 0) return null;
 
@@ -41,18 +41,18 @@ export function ErrorSummary({
       role="alert"
       aria-labelledby="gov-error-summary-title"
       className={cn(
-        "border-4 border-[var(--gov-danger)] bg-[var(--gov-surface)] p-4 sm:p-5 rounded-[var(--gov-radius-sm)]",
+        "border border-[var(--gov-danger)]/50 border-l-[3px] border-l-[var(--gov-danger)] bg-[var(--gov-danger-soft)] p-4 rounded-[var(--gov-radius-control)]",
         className,
       )}
       {...props}
     >
       <h2
         id="gov-error-summary-title"
-        className="text-base font-bold text-[var(--gov-danger)] mb-2.5"
+        className="text-[14px] font-semibold text-[var(--gov-danger-fg)] mb-2"
       >
         {title}
       </h2>
-      <ul className="list-disc pl-5 space-y-1.5 text-sm">
+      <ul className="list-disc pl-5 space-y-1 text-[13px]">
         {errors.map((err) => (
           <li key={err.id}>
             <a
@@ -70,7 +70,7 @@ export function ErrorSummary({
                   }
                 }
               }}
-              className="font-semibold text-[var(--gov-danger)] underline underline-offset-4 hover:opacity-80"
+              className="font-medium text-[var(--gov-danger-fg)] underline underline-offset-4 hover:opacity-80"
             >
               {err.message}
             </a>

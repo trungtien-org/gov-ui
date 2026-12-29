@@ -42,7 +42,7 @@ export function Checkbox({
         onCheckedChange={(val) => onCheckedChange?.(Boolean(val))}
         className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--gov-radius-sm)] border-2 border-[var(--gov-border-strong)] bg-[var(--gov-surface)] data-[checked]:bg-[var(--gov-primary)] data-[checked]:border-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
       >
-        <BaseCheckbox.Indicator className="text-xs font-bold leading-none">
+        <BaseCheckbox.Indicator className="text-xs font-semibold leading-none">
           ✓
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>

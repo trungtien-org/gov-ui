@@ -56,8 +56,11 @@ export function AudioNoticePlayer({
           >
             Tốc độ: {rate}x
           </Button>
-          <div className="flex-1 min-w-[140px] h-2.5 rounded-full bg-[var(--gov-surface-alt)] border border-[var(--gov-border)] overflow-hidden">
-            <div className="h-full bg-[var(--gov-primary)] transition-all" style={{ width: `${progress}%` }} />
+          <div className="flex-1 min-w-[140px] h-2 rounded-full bg-[var(--gov-surface-alt)] border border-[var(--gov-border)] overflow-hidden">
+            <div
+              className="h-full bg-[var(--gov-primary)] transition-[width] duration-[var(--gov-dur-slow)] ease-[var(--gov-ease-out)]"
+              style={{ width: `${progress}%` }}
+            />
           </div>
           <span className="text-xs font-mono text-[var(--gov-muted)] gov-tabular">{progress}%</span>
         </div>

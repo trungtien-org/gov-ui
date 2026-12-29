@@ -43,9 +43,9 @@ export function ExecutionTrace({ steps = DEFAULT_STEPS, className }: ExecutionTr
             className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 px-3.5 py-2.5 text-xs"
           >
             <div className="flex items-center gap-2.5">
-              <span className="font-mono font-bold text-[var(--gov-primary)]">0{i + 1}</span>
+              <span className="font-mono font-semibold text-[var(--gov-primary)]">0{i + 1}</span>
               <div>
-                <div className="font-bold text-[var(--gov-text)]">{step.action}</div>
+                <div className="font-semibold text-[var(--gov-text)]">{step.action}</div>
                 <div className="text-[var(--gov-muted)]">Nguồn: {step.source}</div>
               </div>
             </div>
