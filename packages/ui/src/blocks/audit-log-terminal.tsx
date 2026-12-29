@@ -1,5 +1,5 @@
 /**
- * @registry name="audit-log-terminal" type="block" title="Security & Audit Log Terminal" description="Read-only high-clarity system audit log viewer for CA signature verification, VNeID logins, and Decree 30 dispatch integrity." dependencies=""
+ * @registry name="audit-log-terminal" type="block" title="Security & Audit Log Terminal" description="Read-only high-clarity system audit log viewer for CA signature verification, SSO demo logins, and Decree 30 dispatch integrity." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -7,10 +7,10 @@ import { Badge } from "../components/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/card";
 
 const LOGS = [
-  { ts: "2026-12-29 09:42:15", level: "INFO", actor: "VGCA-SIGN", msg: "Verified CA signature 5401-CA-2026-8891A on 428/QĐ-ĐHQGHN (SHA256 OK)" },
-  { ts: "2026-12-29 09:40:02", level: "INFO", actor: "VNEID-SSO", msg: "Authenticated citizen session #001098****29 (Level 2 · OTP verified)" },
+  { ts: "2026-12-29 09:42:15", level: "INFO", actor: "DEMO-CA", msg: "Verified sample CA signature DEMO-CA-2026-0001 on 428/QĐ-MHU (SHA256 OK)" },
+  { ts: "2026-12-29 09:40:02", level: "INFO", actor: "DEMO-SSO", msg: "Authenticated sample session #000000****01 (SSO Demo · OTP verified)" },
   { ts: "2026-12-29 09:36:48", level: "WARN", actor: "SLA-WATCH", msg: "Dossier H29.26-004905 requires supplement within 24h window" },
-  { ts: "2026-12-29 09:31:10", level: "INFO", actor: "AXIS-SYNC", msg: "Dispatched XML package to National Document Interoperability Axis" },
+  { ts: "2026-12-29 09:31:10", level: "INFO", actor: "AXIS-SYNC", msg: "Dispatched XML sample package to Document Interoperability Axis (Demo)" },
 ];
 
 export interface AuditLogTerminalProps {

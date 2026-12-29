@@ -60,7 +60,7 @@ export function FullChat({ className }: FullChatProps) {
         id: `o-${Date.now() + 1}`,
         sender: "officer",
         author: "Bộ phận Một cửa Điện tử",
-        text: `Đã tiếp nhận câu hỏi “${clean}”. Bạn có thể dùng mục Tra cứu Hồ sơ hoặc gọi Tổng đài 1800 1096 để được hỗ trợ ngay.`,
+        text: `Đã tiếp nhận câu hỏi “${clean}”. Bạn có thể dùng mục Tra cứu Hồ sơ hoặc gọi Tổng đài 1800 0000 (Số mẫu) để được hỗ trợ ngay.`,
         time: now,
       },
     ]);

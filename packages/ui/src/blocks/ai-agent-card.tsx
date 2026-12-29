@@ -20,11 +20,11 @@ export function AiAgentCard({
   name = "Trợ lý Thủ tục & Cố vấn Học tập AI",
   role = "Tra cứu quy chế đào tạo tín chỉ & thủ tục hành chính mức độ 4",
   status = "Đang trực 24/7",
-  citations = ["Nghị định 30/2020/NĐ-CP", "Thông tư 08/2021/TT-BGDĐT", "Cổng DVCQG"],
+  citations = ["Nghị định 30/2020/NĐ-CP", "Quy chế đào tạo mẫu", "Cổng DVC Minh họa"],
   className,
 }: AiAgentCardProps) {
   const [answer, setAnswer] = React.useState(
-    "Công dân có thể nộp trực tuyến hồ sơ cấp bản sao văn bằng bằng tài khoản VNeID mức 2. Thời hạn giải quyết theo quy định là 02 ngày làm việc.",
+    "Công dân có thể nộp trực tuyến hồ sơ cấp bản sao văn bằng bằng tài khoản Định danh điện tử (SSO Mẫu). Thời hạn giải quyết theo quy định mẫu là 02 ngày làm việc.",
   );
 
   const presets = [

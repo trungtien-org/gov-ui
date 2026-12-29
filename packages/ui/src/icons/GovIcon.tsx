@@ -755,7 +755,7 @@ export const GOV_ICON_META: Record<
   GavelIcon: { category: "governance", labelVi: "Pháp quy / Xét xử", labelEn: "Legal Gavel" },
   ShieldCheckIcon: { category: "governance", labelVi: "Xác thực an toàn", labelEn: "Verified Shield" },
   ShieldAlertIcon: { category: "governance", labelVi: "Cảnh báo an toàn", labelEn: "Security Alert" },
-  VneidCardIcon: { category: "governance", labelVi: "Thẻ CCCD / VNeID", labelEn: "VNeID Citizen Card" },
+  VneidCardIcon: { category: "governance", labelVi: "Thẻ Định danh (SSO Mẫu)", labelEn: "Citizen Digital ID (Demo)" },
   CitizenUserIcon: { category: "governance", labelVi: "Công dân / Cá nhân", labelEn: "Citizen Profile" },
   DepartmentGroupIcon: { category: "governance", labelVi: "Phòng ban / Đơn vị", labelEn: "Department Group" },
   PublicPortalIcon: { category: "governance", labelVi: "Cổng thông tin", labelEn: "Public Portal" },

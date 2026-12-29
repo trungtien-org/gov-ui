@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Input } from "gov-ui";
+import { Badge, Input } from "@trungtien-org/gov-ui";
 import { COPY, type Locale } from "../i18n";
 import type { ShowcaseEntry } from "../data/types";
 import { ShowcaseCard } from "./ShowcaseCard";
@@ -11,6 +11,7 @@ export interface CatalogExplorerProps {
   headingEn: string;
   subtitleVi: string;
   subtitleEn: string;
+  onNavigatePath?: (path: string) => void;
 }
 
 export function CatalogExplorer({
@@ -20,6 +21,7 @@ export function CatalogExplorer({
   headingEn,
   subtitleVi,
   subtitleEn,
+  onNavigatePath,
 }: CatalogExplorerProps) {
   const [query, setQuery] = React.useState("");
   const [activeGroup, setActiveGroup] = React.useState("ALL");
@@ -115,7 +117,12 @@ export function CatalogExplorer({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           {filtered.map((entry) => (
-            <ShowcaseCard key={entry.slug} entry={entry} locale={locale} />
+            <ShowcaseCard
+              key={entry.slug}
+              entry={entry}
+              locale={locale}
+              onNavigatePath={onNavigatePath}
+            />
           ))}
         </div>
       )}

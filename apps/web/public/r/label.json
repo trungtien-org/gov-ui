@@ -6,13 +6,14 @@
   "description": "Form field label with optional required indicator for government and academic forms.",
   "dependencies": [],
   "registryDependencies": [
-    "gov-provider"
+    "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
   ],
   "files": [
     {
       "path": "gov-ui/components/label.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"label\" type=\"ui\" title=\"Label\" description=\"Form field label with optional required indicator for government and academic forms.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  required?: boolean;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, required, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\"inline-flex items-center gap-1 text-sm font-semibold text-[var(--gov-text)]\", className)}\n      {...props}\n    >\n      {children}\n      {required && (\n        <span aria-hidden=\"true\" className=\"text-[var(--gov-danger)] font-semibold\">\n          *\n        </span>\n      )}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
+      "target": "src/components/ui/gov/label.tsx",
+      "content": "/**\n * @registry name=\"label\" type=\"ui\" title=\"Label\" description=\"Form field label with optional required indicator for government and academic forms.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {\n  required?: boolean;\n}\n\nexport const Label = React.forwardRef<HTMLLabelElement, LabelProps>(\n  ({ className, required, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\"inline-flex items-center gap-1 text-sm font-semibold text-[var(--gov-text)]\", className)}\n      {...props}\n    >\n      {children}\n      {required && (\n        <span aria-hidden=\"true\" className=\"text-[var(--gov-danger)] font-semibold\">\n          *\n        </span>\n      )}\n    </label>\n  ),\n);\nLabel.displayName = \"Label\";\n"
     }
   ]
 }

@@ -22,7 +22,7 @@ export interface DossierRow {
 const DEFAULT_ROWS: DossierRow[] = [
   { code: "VB-2026-041", title: "Kế hoạch tuyển sinh đại học chính quy năm 2027", unit: "Phòng Đào tạo", deadline: "30/12/2026", priority: "Hỏa tốc", status: "Chờ duyệt" },
   { code: "VB-2026-042", title: "Quyết định ban hành Quy chế công tác sinh viên", unit: "Phòng CTSV", deadline: "31/12/2026", priority: "Khẩn", status: "Đã ký số" },
-  { code: "VB-2026-043", title: "Báo cáo tổng kết cải cách hành chính Quý IV", unit: "Văn phòng Bộ", deadline: "02/01/2027", priority: "Thường", status: "Đang thụ lý" },
+  { code: "VB-2026-043", title: "Báo cáo tổng kết cải cách hành chính Quý IV", unit: "Văn phòng Sở Mẫu", deadline: "02/01/2027", priority: "Thường", status: "Đang thụ lý" },
   { code: "VB-2026-044", title: "Tờ trình phê duyệt định mức học phí tín chỉ", unit: "Phòng KHTC", deadline: "03/01/2027", priority: "Khẩn", status: "Chờ duyệt" },
   { code: "VB-2026-045", title: "Công văn hướng dẫn liên thông chữ ký số CA", unit: "Trung tâm CNTT", deadline: "05/01/2027", priority: "Thường", status: "Đã ký số" },
 ];

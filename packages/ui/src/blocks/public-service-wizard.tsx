@@ -45,8 +45,8 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
   const [step, setStep] = React.useState(0);
   const [procedure, setProcedure] = React.useState(PROCEDURES[0].value);
   const [fullName, setFullName] = React.useState("Nguyễn Minh Quang");
-  const [cccd, setCccd] = React.useState("001098014529");
-  const [phone, setPhone] = React.useState("0912345678");
+  const [cccd, setCccd] = React.useState("000000000001");
+  const [phone, setPhone] = React.useState("0900 000 000");
   const [files, setFiles] = React.useState<UploadedFileItem[]>([
     { name: "To-khai-de-nghi-cap-ban-sao.pdf", sizeLabel: "342 KB" },
   ]);
@@ -63,7 +63,7 @@ export function PublicServiceWizard({ className }: PublicServiceWizardProps) {
     if (!/^\d{12}$/.test(cccd.trim())) {
       nextErrors.push({ id: "wizard-cccd", message: "Số CCCD/Định danh phải gồm đúng 12 chữ số" });
     }
-    if (!/^0\d{9}$/.test(phone.trim())) {
+    if (!/^0\d{9}$/.test(phone.replace(/\s+/g, ""))) {
       nextErrors.push({ id: "wizard-phone", message: "Số điện thoại liên hệ phải gồm 10 chữ số bắt đầu bằng 0" });
     }
     setErrors(nextErrors);

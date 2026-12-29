@@ -175,19 +175,19 @@ function executeTool(cwd: string, name: string, args: Record<string, unknown> = 
     }
     case "generate_decree_template": {
       const doc = {
-        parentAgency: String(args.parentAgency ?? "BỘ GIÁO DỤC VÀ ĐÀO TẠO"),
-        issuingAgency: String(args.issuingAgency ?? "ĐẠI HỌC QUỐC GIA HÀ NỘI"),
-        docNumber: String(args.docNumber ?? "Số: 428/QĐ-ĐHQGHN"),
-        placeAndDate: "Hà Nội, ngày 29 tháng 12 năm 2026",
+        parentAgency: String(args.parentAgency ?? "CƠ QUAN CHỦ QUẢN MINH HỌA"),
+        issuingAgency: String(args.issuingAgency ?? "TRƯỜNG ĐẠI HỌC MINH HỌA (MHU)"),
+        docNumber: String(args.docNumber ?? "Số: 428/QĐ-MHU"),
+        placeAndDate: "Địa danh mẫu, ngày 29 tháng 12 năm 2026",
         docType: String(args.docType ?? "QUYẾT ĐỊNH"),
-        subject: String(args.subject ?? "Về việc ban hành Quy chuẩn Cổng thông tin Điện tử"),
+        subject: String(args.subject ?? "Về việc ban hành Quy chuẩn Cổng thông tin Điện tử (Dữ liệu mẫu)"),
         paragraphs: [
-          "Căn cứ Nghị định số 30/2020/NĐ-CP ngày 05 tháng 3 năm 2020 của Chính phủ về công tác văn thư;",
-          "Điều 1. Ban hành kèm theo Quyết định này quy trình số hóa văn bản và chứng thực chữ ký số CA.",
+          "Căn cứ thể thức trình bày văn bản hành chính tham chiếu theo Nghị định 30/2020/NĐ-CP;",
+          "Điều 1. Ban hành kèm theo Quyết định mẫu này quy trình số hóa văn bản và chứng thực chữ ký số mẫu (Demo-CA).",
         ],
         recipients: ["Các đơn vị trực thuộc;", "Lưu: VT."],
         signerRole: "THỦ TRƯỞNG ĐƠN VỊ",
-        signerName: String(args.signerName ?? "GS.TS. Nguyễn Hoàng Long"),
+        signerName: String(args.signerName ?? "GS.TS. Nguyễn Văn Mẫu"),
       };
       return {
         doc,
@@ -223,7 +223,7 @@ export async function runMcpServer(cwd: string): Promise<void> {
           result: {
             protocolVersion: "2024-11-05",
             capabilities: { tools: {} },
-            serverInfo: { name: "gov-ui-mcp", version: "1.0.0" },
+            serverInfo: { name: "gov-ui-mcp", version: "2.1.0" },
           },
         },
         useContentLength,

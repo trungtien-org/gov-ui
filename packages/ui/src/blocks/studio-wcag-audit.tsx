@@ -96,7 +96,7 @@ export function WcagAuditStudio({ className }: WcagAuditStudioProps) {
               Tỷ lệ tương phản: {ratio.toFixed(2)}:1
             </div>
             <div className="text-lg font-semibold">
-              Cổng Dịch vụ công Quốc gia — Tiếng Việt có dấu rõ nét
+              Cổng Dịch vụ công Minh họa — Tiếng Việt có dấu rõ nét
             </div>
             <p className="text-sm">
               “Đảm bảo mọi công dân, người cao tuổi và người khiếm thị đều đọc rõ văn bản hành chính.”

@@ -2,7 +2,13 @@ import { SHOWCASE_BLOCK_ITEMS } from "../data/showcase-blocks";
 import { ShowcaseCard } from "../components/ShowcaseCard";
 import type { Locale } from "../i18n";
 
-export function StudiosSection({ locale }: { locale: Locale }) {
+export function StudiosSection({
+  locale,
+  onNavigatePath,
+}: {
+  locale: Locale;
+  onNavigatePath?: (path: string) => void;
+}) {
   const studios = SHOWCASE_BLOCK_ITEMS.filter((i) => i.kind === "studio");
   return (
     <section className="space-y-6">
@@ -20,7 +26,12 @@ export function StudiosSection({ locale }: { locale: Locale }) {
       </div>
       <div className="space-y-6">
         {studios.map((entry) => (
-          <ShowcaseCard key={entry.slug} entry={entry} locale={locale} />
+          <ShowcaseCard
+            key={entry.slug}
+            entry={entry}
+            locale={locale}
+            onNavigatePath={onNavigatePath}
+          />
         ))}
       </div>
     </section>

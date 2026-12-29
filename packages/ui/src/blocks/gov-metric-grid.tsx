@@ -30,7 +30,7 @@ const DEFAULT_METRICS: GovMetricItem[] = [
     id: "dossiers",
     label: "Hồ sơ trực tuyến toàn trình",
     value: 14820,
-    trend: "Mức độ 4 · VNeID",
+    trend: "Mức độ 4 · SSO Mẫu",
     tone: "primary",
   },
   {

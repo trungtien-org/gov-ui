@@ -44,8 +44,8 @@ jobs:
           VITE_BASE_PATH: /gov-ui/
         run: npm run build --workspace=apps/web
 
-      - name: Add SPA 404 fallback
-        run: cp apps/web/dist/index.html apps/web/dist/404.html
+      - name: Verify SPA 404 fallback exists
+        run: test -f apps/web/dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

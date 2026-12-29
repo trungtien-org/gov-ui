@@ -23,7 +23,7 @@ export function PublicServicePortalTemplate({ className }: PublicServicePortalTe
         className,
       )}
     >
-      <OfficialBanner agencyLabel="Cổng Dịch vụ công Trực tuyến — Bộ phận Một cửa Điện tử Quốc gia" />
+      <OfficialBanner agencyLabel="Cổng Dịch vụ công Minh họa — Bộ phận Một cửa Điện tử (Demo)" />
       <div className="px-4 sm:px-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--gov-border)] pb-4">
           <div>

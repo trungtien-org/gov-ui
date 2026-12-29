@@ -6,13 +6,14 @@
   "description": "Keyboard shortcut indicator badge for admin-ops workflows and WCAG keyboard guidance.",
   "dependencies": [],
   "registryDependencies": [
-    "gov-provider"
+    "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
   ],
   "files": [
     {
       "path": "gov-ui/components/kbd.tsx",
       "type": "registry:ui",
-      "content": "/**\n * @registry name=\"kbd\" type=\"ui\" title=\"Kbd\" description=\"Keyboard shortcut indicator badge for admin-ops workflows and WCAG keyboard guidance.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"../lib/cn\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-mono font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)] shadow-[0_1px_0_var(--gov-border-strong)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "target": "src/components/ui/gov/kbd.tsx",
+      "content": "/**\n * @registry name=\"kbd\" type=\"ui\" title=\"Kbd\" description=\"Keyboard shortcut indicator badge for admin-ops workflows and WCAG keyboard guidance.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport function Kbd({ className, ...props }: React.HTMLAttributes<HTMLElement>) {\n  return (\n    <kbd\n      className={cn(\n        \"inline-flex items-center justify-center px-1.5 py-0.5 text-[11px] font-mono font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)] shadow-[0_1px_0_var(--gov-border-strong)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

@@ -1,5 +1,5 @@
 /**
- * @registry name="otp-input" type="ui" title="OTP Input" description="6-digit SMS/VNeID one-time password input with paste support and auto-advance keyboard navigation." dependencies=""
+ * @registry name="otp-input" type="ui" title="OTP Input" description="6-digit SMS/SSO one-time password input with paste support and auto-advance keyboard navigation." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";

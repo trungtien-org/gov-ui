@@ -13,7 +13,7 @@ export interface UptimeHeatmapProps {
 }
 
 export function UptimeHeatmap({
-  serviceName = "Cổng Dịch vụ công Quốc gia & Trục Liên thông Văn bản",
+  serviceName = "Cổng Dịch vụ công Minh họa & Trục Liên thông Văn bản Mẫu",
   uptimePercent = "99.96%",
   className,
 }: UptimeHeatmapProps) {

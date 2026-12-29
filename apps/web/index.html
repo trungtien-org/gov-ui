@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gov UI — Hệ thống Giao diện Chuẩn mực cho Đại học, Dịch vụ công & Cơ quan Nhà nước</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Gov UI — Hệ thống Giao diện Chuẩn mực cho Đại học, Dịch vụ công & Cơ quan Công lập</title>
     <meta
       name="description"
-      content="Gov UI: Thư viện UI React 19 + Tailwind CSS v4 chuẩn WCAG 2.2 AA/AAA cho Trường Đại học, Cổng Dịch vụ công và Cơ quan Nhà nước với 5 biến thể thể chế, 106+ thành phần tương tác, thể thức Nghị định 30/2020/NĐ-CP và hỗ trợ AI MCP."
+      content="Gov UI (@trungtien-org/gov-ui): Thư viện UI React 19 + Tailwind CSS v4 chuẩn WCAG 2.2 AA/AAA cho Trường Đại học, Cổng Dịch vụ công và Cơ quan Công lập với 5 biến thể thể chế, 106 thành phần tương tác, thể thức Nghị định 30/2020/NĐ-CP và hỗ trợ AI MCP."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +19,13 @@
       (function () {
         try {
           var sp = new URLSearchParams(window.location.search);
+          var redirected = sp.get("__route");
+          if (redirected) {
+            var base = window.location.pathname.replace(/\/+$/, "");
+            var target = (base === "/" ? "" : base) + (redirected.charAt(0) === "/" ? redirected : "/" + redirected);
+            window.history.replaceState(null, "", target);
+            sp = new URLSearchParams(window.location.search);
+          }
           var themes = ["gov-portal", "university", "admin-ops", "civic-aaa", "decree-doc"];
           var t = sp.get("theme");
           var m = sp.get("mode") === "dark" ? "dark" : "light";

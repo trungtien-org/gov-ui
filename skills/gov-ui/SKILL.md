@@ -5,7 +5,7 @@ description: Use when building public-sector portals, government apps, or univer
 
 # Gov UI Core Architecture
 
-1. Wrap the application root in `<GovProvider defaultTheme="gov-portal" defaultMode="light" defaultScale="md">` and import `"gov-ui/styles.css"`.
+1. Wrap the application root in `<GovProvider defaultTheme="gov-portal" defaultMode="light" defaultScale="md">` and import the theme CSS (`@/styles/gov-ui/index.css` when installed via shadcn Registry, or `@trungtien-org/gov-ui/styles.css`).
 2. Choose the exact institutional theme matching the deployment context:
    - `gov-portal`: National ministries, provinces, e-public service portals (crimson top bar `#B91C1C` + bronze `#CA8A04`, 6px radius).
    - `university`: Public universities, faculties, student portals (4px navy left stripe `#0F3D7A` + blue `#2563EB`, 8px radius).

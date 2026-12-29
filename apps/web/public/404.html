@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gov UI — Đang chuyển hướng…</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var base = loc.pathname.indexOf("/gov-ui/") === 0 || loc.pathname === "/gov-ui" ? "/gov-ui" : "";
+        var relPath = base ? loc.pathname.slice(base.length) || "/" : loc.pathname;
+        var encoded = encodeURIComponent(relPath + loc.search + loc.hash);
+        loc.replace(loc.origin + base + "/?__route=" + encoded);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

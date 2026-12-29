@@ -1,6 +1,6 @@
 {
   "name": "gov-ui-skills",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "skills": [
     {
       "name": "gov-ui",
@@ -30,8 +30,8 @@
     },
     {
       "name": "gov-public-service-flow",
-      "title": "One-Stop Public Service Flows & VNeID SSO",
-      "description": "Build 4-step online dossier wizards, Check Answers summaries, SLA trackers, and VNeID Level 2 authentication.",
+      "title": "One-Stop Public Service Flows & Citizen SSO (Demo)",
+      "description": "Build 4-step online dossier wizards, Check Answers summaries, SLA trackers, and citizen digital ID SSO authentication flows.",
       "tags": ["dvc", "vneid", "wizard"]
     },
     {

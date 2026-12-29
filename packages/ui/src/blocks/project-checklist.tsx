@@ -9,7 +9,7 @@ import { Progress } from "../components/progress";
 
 const INITIAL_CHECKS = [
   { id: "c1", label: "Tờ khai đề nghị cấp bản sao văn bằng (mẫu BM-01)", done: true },
-  { id: "c2", label: "Bản sao CCCD gắn chip hoặc xác thực VNeID mức 2", done: true },
+  { id: "c2", label: "Bản sao CCCD gắn chip hoặc Định danh điện tử (SSO Mẫu)", done: true },
   { id: "c3", label: "Biên lai nộp lệ phí trực tuyến (20.000đ/bản)", done: false },
   { id: "c4", label: "Giấy ủy quyền có chứng thực (nếu nộp hộ)", done: false },
 ];

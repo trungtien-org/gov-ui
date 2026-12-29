@@ -36,7 +36,7 @@ const DEFAULT_EVENTS: DossierTimelineEvent[] = [
     stage: "Trình Lãnh đạo phê duyệt & Ký số CA",
     actor: "PGS.TS. Trần Văn Hải — Phó Hiệu trưởng",
     timestamp: "29/12/2026 · 08:30",
-    note: "Đang chờ xác thực chữ ký số Ban Cơ yếu Chính phủ.",
+    note: "Đang chờ xác thực chữ ký số mẫu (Demo-CA).",
     status: "active",
   },
   {

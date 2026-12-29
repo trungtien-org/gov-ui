@@ -1,9 +1,15 @@
-import { Button, useGov } from "gov-ui";
+import { Button, useGov } from "@trungtien-org/gov-ui";
 import { SHOWCASE_BLOCK_ITEMS } from "../data/showcase-blocks";
 import { ShowcaseCard } from "../components/ShowcaseCard";
 import type { Locale } from "../i18n";
 
-export function TemplatesSection({ locale }: { locale: Locale }) {
+export function TemplatesSection({
+  locale,
+  onNavigatePath,
+}: {
+  locale: Locale;
+  onNavigatePath?: (path: string) => void;
+}) {
   const { setTheme } = useGov();
   const templates = SHOWCASE_BLOCK_ITEMS.filter((i) => i.kind === "template");
 
@@ -18,8 +24,8 @@ export function TemplatesSection({ locale }: { locale: Locale }) {
           </h1>
           <p className="text-[13px] text-[var(--gov-muted)] max-w-[65ch]">
             {locale === "vi"
-              ? "Cổng Dịch vụ công Trực tuyến, Cổng Thông tin Sinh viên Đại học và Hệ thống Quản lý Văn bản QLVB."
-              : "Online Public Service Portal, University Student Portal, and Internal Document Management (QLVB)."}
+              ? "Cổng Dịch vụ công Minh họa, Cổng Thông tin Sinh viên Đại học Minh họa và Hệ thống Quản lý Văn bản QLVB."
+              : "Example Public Service Portal, Example University Student Portal, and Internal Document Management (QLVB)."}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -37,7 +43,12 @@ export function TemplatesSection({ locale }: { locale: Locale }) {
 
       <div className="space-y-6">
         {templates.map((entry) => (
-          <ShowcaseCard key={entry.slug} entry={entry} locale={locale} />
+          <ShowcaseCard
+            key={entry.slug}
+            entry={entry}
+            locale={locale}
+            onNavigatePath={onNavigatePath}
+          />
         ))}
       </div>
     </section>

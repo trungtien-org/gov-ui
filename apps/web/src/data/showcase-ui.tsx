@@ -71,7 +71,7 @@ import {
   ToggleGroup,
   Tooltip,
   UniversityIcon,
-} from "gov-ui";
+} from "@trungtien-org/gov-ui";
 import type { ShowcaseEntry } from "./types";
 
 function PaginationDemo() {
@@ -90,7 +90,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionVi: "Token --gov-*, cỡ chữ công dân A-/A/A+, tương phản cao và quy tắc in A4 Nghị định 30.",
     descriptionEn: "Core --gov-* tokens, citizen font scaling (A-/A/A+), high contrast, and Decree 30 A4 print rules.",
     kind: "ui",
-    code: `import "gov-ui/styles.css";\n// <html data-gov-theme="gov-portal" data-gov-mode="light" data-gov-scale="md">`,
+    code: `import "@trungtien-org/gov-ui/styles.css";\n// <html data-gov-theme="gov-portal" data-gov-mode="light" data-gov-scale="md">`,
     render: () => (
       <div className="flex flex-wrap gap-2 text-xs font-mono">
         <Badge variant="primary">gov-portal</Badge>
@@ -124,10 +124,10 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "68 Civic & Academic SVG Icons",
     groupVi: "Nền tảng",
     groupEn: "Foundation",
-    descriptionVi: "Bộ 68 icon SVG nét 1.75px nghiêm túc: Quốc huy, Con dấu, Văn bằng, VNeID, Chữ ký số, In A4.",
+    descriptionVi: "Bộ 68 icon SVG nét 1.75px nghiêm túc: Quốc huy, Con dấu, Văn bằng, Định danh SSO, Chữ ký số, In A4.",
     descriptionEn: "68 crisp 1.75px stroke civic, legal Decree 30, and university SVG icons.",
     kind: "ui",
-    code: `import { GovEmblemIcon, OfficialSealIcon, UniversityIcon } from "gov-ui/icons";`,
+    code: `import { GovEmblemIcon, OfficialSealIcon, UniversityIcon } from "@trungtien-org/gov-ui/icons";`,
     render: () => (
       <div className="flex items-center gap-4 text-[var(--gov-primary)]">
         <GovEmblemIcon size={24} />
@@ -154,7 +154,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
         defaultValue={["q1"]}
         items={[
           { value: "q1", title: "Bản điện tử ký số có giá trị như bản giấy không?", content: "Có. Theo Nghị định 30/2020/NĐ-CP, văn bản điện tử có chữ ký số hợp lệ có giá trị pháp lý tương đương bản gốc." },
-          { value: "q2", title: "Cần mức định danh VNeID nào?", content: "Công dân sử dụng tài khoản VNeID định danh điện tử mức 2." },
+          { value: "q2", title: "Cần mức định danh SSO nào (Minh họa)?", content: "Công dân sử dụng tài khoản Định danh điện tử (SSO Mẫu) mức 2." },
         ]}
       />
     ),
@@ -208,7 +208,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     render: () => (
       <AlertDialog
         trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
-        title="Xác nhận thu hồi văn bản 428/QĐ-ĐHQGHN?"
+        title="Xác nhận thu hồi văn bản 428/QĐ-MHU?"
         description="Thao tác này sẽ ghi nhận vào Nhật ký Văn thư và thông báo tới tất cả đơn vị đã nhận văn bản."
         confirmLabel="Xác nhận thu hồi"
       />
@@ -244,7 +244,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     render: () => (
       <AnnouncementBar
         tag="THÔNG BÁO"
-        message="Đã tích hợp định danh VNeID mức 2 cho 100% thủ tục hành chính mức độ 4."
+        message="Đã tích hợp Định danh điện tử (SSO Mẫu) cho 100% thủ tục hành chính mức độ 4 (Minh họa UI)."
         actionLabel="Xem hướng dẫn"
         dismissible={false}
       />
@@ -378,7 +378,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     render: () => (
       <Carousel
         slides={[
-          { id: "s1", title: "Bước 1: Đăng nhập VNeID mức 2", subtitle: "Xác thực định danh quốc gia", content: <p className="text-xs">Dùng mã QR trên ứng dụng VNeID để đăng nhập một lần vào Cổng DVC.</p> },
+          { id: "s1", title: "Bước 1: Đăng nhập SSO Mẫu", subtitle: "Xác thực định danh minh họa", content: <p className="text-xs">Dùng mã QR trên ứng dụng Định danh điện tử (SSO Mẫu) để đăng nhập một lần vào Cổng DVC.</p> },
           { id: "s2", title: "Bước 2: Nhận kết quả ký số CA", subtitle: "Nghị định 30/2020/NĐ-CP", content: <p className="text-xs">Tải bản PDF có chữ ký số hợp lệ lưu vĩnh viễn trong Kho dữ liệu cá nhân.</p> },
         ]}
       />
@@ -411,12 +411,12 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionVi: "Hiển thị lệnh CLI, JSON Nghị định 30 hoặc mã JSX kèm nút sao chép một chạm.",
     descriptionEn: "Monospace code block with one-click copy.",
     kind: "ui",
-    code: `<CodeBlock language="bash" code="npx @gov-ui/cli add official-document-viewer" />`,
+    code: `<CodeBlock language="bash" code="npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json" />`,
     render: () => (
       <CodeBlock
         title="CLI"
         language="bash"
-        code="npx @gov-ui/cli add gov-provider official-document-viewer"
+        code="npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json"
       />
     ),
   },
@@ -432,7 +432,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     code: `<Collapsible triggerLabel="Căn cứ pháp lý áp dụng">Nghị định 30/2020/NĐ-CP...</Collapsible>`,
     render: () => (
       <Collapsible triggerLabel="Xem căn cứ pháp lý áp dụng cho thủ tục này">
-        Nghị định số 30/2020/NĐ-CP của Chính phủ về công tác văn thư và Thông tư 21/2019/TT-BGDĐT về quản lý văn bằng, chứng chỉ.
+        Thể thức văn bản tham chiếu Nghị định 30/2020/NĐ-CP về công tác văn thư và quy chế mẫu về quản lý văn bằng, chứng chỉ.
       </Collapsible>
     ),
   },
@@ -495,7 +495,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
         ]}
       >
         <div className="rounded-[var(--gov-radius-sm)] border border-dashed border-[var(--gov-border-strong)] p-3 text-xs text-[var(--gov-muted)]">
-          Nhấp chuột phải vào vùng này để mở Menu thao tác QLVB (428/QĐ-ĐHQGHN).
+          Nhấp chuột phải vào vùng này để mở Menu thao tác QLVB (428/QĐ-MHU).
         </div>
       </ContextMenu>
     ),
@@ -537,11 +537,11 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     render: () => (
       <Dialog
         trigger={<Button variant="outline" size="sm">Mở chi tiết chứng thư số</Button>}
-        title="Thông tin Chứng thư số Ban Cơ yếu Chính phủ"
-        description="Số hiệu: 5401-CA-2026-8891A · Trạng thái: Hợp lệ"
+        title="Thông tin Chứng thư số Mẫu (Demo-CA)"
+        description="Số hiệu: DEMO-CA-2026-0001 · Trạng thái: Minh họa UI"
       >
         <p className="text-sm text-[var(--gov-muted)] leading-relaxed">
-          Chứng thư số cấp cho Đại học Quốc gia Hà Nội, hiệu lực đến 31/12/2028, đáp ứng tiêu chuẩn ký số chuyên dùng Chính phủ.
+          Chứng thư số mẫu cấp cho Trường Đại học Minh họa (MHU), hiệu lực đến 31/12/2028, dùng để minh họa bố cục hộp thoại xác thực chữ ký số.
         </p>
       </Dialog>
     ),
@@ -562,7 +562,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
         title="Lọc Thủ tục Hành chính"
         description="Chọn lĩnh vực và mức độ cung cấp trực tuyến"
       >
-        <p className="text-sm text-[var(--gov-muted)]">Hiển thị các thủ tục mức độ 4 toàn trình hỗ trợ định danh VNeID.</p>
+        <p className="text-sm text-[var(--gov-muted)]">Hiển thị các thủ tục mức độ 4 toàn trình hỗ trợ Định danh điện tử (SSO Mẫu).</p>
       </Drawer>
     ),
   },
@@ -708,13 +708,13 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "Input Group",
     groupVi: "Biểu mẫu",
     groupEn: "Forms",
-    descriptionVi: "Ô nhập gắn đơn vị VNĐ, tên miền .gov.vn hoặc mã tiền tố hồ sơ.",
+    descriptionVi: "Ô nhập gắn đơn vị VNĐ, tên miền ví dụ (.example.vn) hoặc mã tiền tố hồ sơ.",
     descriptionEn: "Compound input with prefix and suffix addons.",
     kind: "ui",
-    code: `<InputGroup prefixText="https://" suffixText=".gov.vn"><Input defaultValue="dichvucong" /></InputGroup>`,
+    code: `<InputGroup prefixText="https://" suffixText=".example.vn"><Input defaultValue="dvc-mau" /></InputGroup>`,
     render: () => (
-      <InputGroup prefixText="https://" suffixText=".gov.vn">
-        <Input defaultValue="dichvucong" aria-label="Tên miền cổng" />
+      <InputGroup prefixText="https://" suffixText=".example.vn">
+        <Input defaultValue="dvc-mau" aria-label="Tên miền cổng mẫu" />
       </InputGroup>
     ),
   },
@@ -751,12 +751,12 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
   },
   {
     slug: "otp-input",
-    titleVi: "OTP Input (Mã Xác thực VNeID 6 số)",
+    titleVi: "OTP Input (Mã Xác thực SSO Mẫu 6 số)",
     titleEn: "OTP Input",
     groupVi: "Biểu mẫu",
     groupEn: "Forms",
     descriptionVi: "Ô nhập 6 chữ số OTP hỗ trợ dán tự động và nhảy ô bằng bàn phím.",
-    descriptionEn: "6-digit SMS/VNeID OTP input with paste and keyboard navigation.",
+    descriptionEn: "6-digit SMS/SSO OTP input with paste and keyboard navigation.",
     kind: "ui",
     code: `<OtpInput length={6} value="482910" />`,
     render: () => <OtpInput length={6} value="482910" />,
@@ -836,7 +836,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     code: `<Resizable left={<div>Danh sách công văn</div>} right={<div>Nội dung NĐ30</div>} />`,
     render: () => (
       <Resizable
-        left={<div className="text-xs"><strong>Văn bản đến:</strong> 428/QĐ-ĐHQGHN</div>}
+        left={<div className="text-xs"><strong>Văn bản đến:</strong> 428/QĐ-MHU</div>}
         right={<div className="text-xs text-[var(--gov-muted)]">Kéo thanh giữa hoặc dùng phím mũi tên để điều chỉnh tỷ lệ.</div>}
       />
     ),
@@ -868,8 +868,8 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionVi: "Ẩn che số định danh cá nhân CCCD hoặc mã PIN ký số kèm nút hiện/chép an toàn.",
     descriptionEn: "Masked citizen ID or signing token field with reveal and copy.",
     kind: "ui",
-    code: `<SecretField label="Số CCCD gắn chip" value="001098014529" />`,
-    render: () => <SecretField label="Số CCCD gắn chip" value="001098014529" />,
+    code: `<SecretField label="Số định danh cá nhân mẫu" value="000000000001" />`,
+    render: () => <SecretField label="Số định danh cá nhân mẫu" value="000000000001" />,
   },
   {
     slug: "select",
@@ -927,7 +927,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
         title="Hồ sơ đính kèm H29.26-004821"
         description="Đã kiểm tra chữ ký số hợp lệ"
       >
-        <p className="text-sm text-[var(--gov-muted)]">1. Tờ khai đề nghị cấp bản sao (PDF). 2. Căn cước công dân xác thực VNeID.</p>
+        <p className="text-sm text-[var(--gov-muted)]">1. Tờ khai đề nghị cấp bản sao (PDF). 2. Định danh điện tử (SSO Mẫu).</p>
       </Sheet>
     ),
   },
@@ -982,11 +982,11 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionVi: "Công tắc chuẩn @base-ui/react cho tùy chọn nhận SMS và trợ năng.",
     descriptionEn: "Accessible binary toggle switch built on @base-ui/react.",
     kind: "ui",
-    code: `<Switch defaultChecked label="Nhận thông báo kết quả qua VNeID & SMS" />`,
+    code: `<Switch defaultChecked label="Nhận thông báo kết quả qua SSO Mẫu & SMS" />`,
     render: () => (
       <Switch
         defaultChecked
-        label="Nhận kết quả điện tử qua VNeID"
+        label="Nhận kết quả điện tử qua SSO Mẫu"
         description="Tự động lưu bản ký số vào Kho dữ liệu công dân"
       />
     ),
@@ -1038,7 +1038,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     render: () => (
       <Tabs
         items={[
-          { value: "in", label: "Văn bản đến (12)", content: <p className="text-xs text-[var(--gov-muted)]">Hiển thị công văn đến từ Bộ GD&ĐT và các đơn vị trực thuộc.</p> },
+          { value: "in", label: "Văn bản đến (12)", content: <p className="text-xs text-[var(--gov-muted)]">Hiển thị công văn đến từ Cơ quan Chủ quản Minh họa và các đơn vị trực thuộc.</p> },
           { value: "out", label: "Văn bản đi (8)", content: <p className="text-xs text-[var(--gov-muted)]">Các Quyết định, Thông báo đã ký số CA phát hành trong tuần.</p> },
         ]}
       />
@@ -1088,7 +1088,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
       <Toast
         variant="success"
         title="Đã tiếp nhận hồ sơ H29.26-004821"
-        description="Phiếu hẹn điện tử đã gửi về ứng dụng VNeID của công dân."
+        description="Phiếu hẹn điện tử đã gửi về ứng dụng Định danh điện tử (SSO Mẫu)."
       />
     ),
   },
@@ -1123,10 +1123,10 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionVi: "Chú thích ngắn giải nghĩa ký hiệu viết tắt (NĐ30, CA, GPA, CT07) chuẩn @base-ui/react.",
     descriptionEn: "Accessible tooltip built on @base-ui/react.",
     kind: "ui",
-    code: `<Tooltip content="Ban Cơ yếu Chính phủ"><Button variant="outline">VGCA</Button></Tooltip>`,
+    code: `<Tooltip content="Tổ chức Chứng thực Số Mẫu (Demo-CA)"><Button variant="outline">Demo-CA</Button></Tooltip>`,
     render: () => (
-      <Tooltip content="Chứng thực Chữ ký số chuyên dùng Chính phủ (Ban Cơ yếu)">
-        <Button variant="outline" size="sm">Di chuột hoặc Focus: VGCA</Button>
+      <Tooltip content="Tổ chức Chứng thực Số Mẫu (Demo-CA — Minh họa UI)">
+        <Button variant="outline" size="sm">Di chuột hoặc Focus: Demo-CA</Button>
       </Tooltip>
     ),
   },

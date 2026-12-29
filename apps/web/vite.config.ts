@@ -12,8 +12,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      "gov-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
-      "gov-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
+      "@trungtien-org/gov-ui/icons": path.resolve(__dirname, "../../packages/ui/src/icons/index.ts"),
+      "@trungtien-org/gov-ui": path.resolve(__dirname, "../../packages/ui/src/index.ts"),
     },
   },
   server: {

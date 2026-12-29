@@ -15,7 +15,7 @@ export interface WeatherAdvisoryCardProps {
 }
 
 export function WeatherAdvisoryCard({
-  region = "Khu vực Hà Nội & Đồng bằng Bắc Bộ",
+  region = "Khu vực Minh họa · Miền Bắc (Dữ liệu mẫu)",
   level = "Cấp độ rủi ro 1 · Theo dõi",
   temperature = "19°C",
   advisory = "Đêm và sáng trời rét nhẹ, có mưa nhỏ rải rác. Các cơ sở đào tạo chủ động nhắc sinh viên giữ ấm và đảm bảo an toàn giao thông giờ cao điểm.",

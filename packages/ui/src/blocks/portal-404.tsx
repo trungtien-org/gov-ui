@@ -14,7 +14,7 @@ export interface Portal404Props {
 }
 
 export function Portal404({
-  hotline = "1800 1096",
+  hotline = "1800 0000 (Số mẫu)",
   onGoHome,
   className,
 }: Portal404Props) {
@@ -32,7 +32,7 @@ export function Portal404({
         <p className="text-sm text-[var(--gov-muted)] max-w-xl leading-relaxed">
           Nếu bạn nhập địa chỉ trực tiếp, vui lòng kiểm tra lại chính tả. Nếu thủ tục hành chính đã
           được hợp nhất hoặc thay đổi mã, hãy tìm kiếm theo tên bên dưới hoặc liên hệ tổng đài{" "}
-          <strong className="font-mono text-[var(--gov-text)]">{hotline}</strong>.
+          <strong className="font-semibold text-[var(--gov-text)] gov-tabular">{hotline}</strong>.
         </p>
         <div className="flex flex-col sm:flex-row gap-2 max-w-lg">
           <Input

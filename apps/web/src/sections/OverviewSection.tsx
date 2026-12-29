@@ -11,7 +11,7 @@ import {
   UniversityIcon,
   useGov,
   type GovTheme,
-} from "gov-ui";
+} from "@trungtien-org/gov-ui";
 import { COPY, type Locale, type SectionId } from "../i18n";
 
 export interface OverviewSectionProps {
@@ -42,8 +42,8 @@ const HERO_DOSSIERS = [
   },
   {
     code: "H29.26-004905",
-    titleVi: "Chứng thực bản sao điện tử VNeID",
-    titleEn: "VNeID e-certified document copy",
+    titleVi: "Chứng thực bản sao điện tử (SSO Mẫu)",
+    titleEn: "E-certified document copy (SSO Demo)",
     sla: "Ưu tiên 4h",
     status: "danger" as const,
     statusVi: "Hỏa tốc",
@@ -106,7 +106,7 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
                   {locale === "vi" ? "Hàng đợi tiếp nhận Một cửa" : "One-Stop Dossier Queue"}
                 </div>
                 <div className="text-[11px] text-[var(--gov-muted)]">
-                  {locale === "vi" ? "Đồng bộ Cổng Dịch vụ công Quốc gia · Thời gian thực" : "Synced with National Public Service Portal · Real-time"}
+                  {locale === "vi" ? "Cổng Dịch vụ công Minh họa · dvc-mau.example.vn" : "Example Public Service Portal · dvc-mau.example.vn"}
                 </div>
               </div>
               <Badge size="sm" variant="primary">
@@ -190,10 +190,10 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
               <div className="grid grid-cols-2 gap-3 text-center pb-2.5 border-b border-[var(--gov-border)]">
                 <div>
                   <div className="text-[10px] uppercase tracking-wide text-[var(--gov-muted)]">
-                    ĐẠI HỌC QUỐC GIA HÀ NỘI
+                    TRƯỜNG ĐẠI HỌC MINH HỌA (MHU)
                   </div>
                   <div className="text-[11px] font-mono text-[var(--gov-text)] mt-0.5 gov-tabular">
-                    Số: 428/QĐ-ĐHQGHN
+                    Số: 428/QĐ-MHU
                   </div>
                 </div>
                 <div>
@@ -217,7 +217,7 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
             <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-[var(--gov-radius-control)] bg-[var(--gov-danger-soft)] text-[var(--gov-danger-fg)] text-[11px]">
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <OfficialSealIcon size={14} className="text-[var(--gov-danger)] shrink-0" />
-                <span>Ký số CA hợp lệ · Ban Cơ yếu Chính phủ</span>
+                <span>Ký số CA mẫu · Demo-CA (Minh họa UI)</span>
               </span>
               <span className="font-mono gov-tabular shrink-0">29/12/2026</span>
             </div>
@@ -251,7 +251,7 @@ const THEME_CARDS: ThemeCardSpec[] = [
   {
     id: "university",
     code: "02",
-    tag: ".EDU.VN",
+    tag: "MHU",
     titleVi: "Cổng Đại học",
     titleEn: "University Portal",
     descVi: "Nền lam lạnh tinh khiết, bo góc 12px thoáng đãng, điểm nhấn xanh học thuật.",
@@ -291,9 +291,12 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
   const [copiedInstall, setCopiedInstall] = React.useState(false);
   const t = COPY[locale];
 
+  const installCmd =
+    "npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json";
+
   const copyInstall = async () => {
     try {
-      await navigator.clipboard.writeText("npm install gov-ui");
+      await navigator.clipboard.writeText(installCmd);
     } catch {
       // ignore in headless browsers
     }
@@ -305,7 +308,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
     <div className="space-y-12">
       {/* Quiet, High-Craft Product Hero (No heavy outer box) */}
       <section className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-1">
-        <div className="lg:col-span-6 space-y-5">
+        <div className="lg:col-span-6 space-y-5 min-w-0">
           <div className="inline-flex items-center gap-2 text-[12px] font-medium text-[var(--gov-muted)]">
             <span
               aria-hidden="true"
@@ -332,19 +335,21 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
             </Button>
           </div>
 
-          <div className="inline-flex items-center gap-2 h-8 pl-3 pr-1 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[12px]">
-            <code className="font-mono text-[var(--gov-text)] select-all">npm install gov-ui</code>
+          <div className="flex sm:inline-flex items-center gap-2 w-full sm:w-auto max-w-full min-w-0 h-8 pl-3 pr-1 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[12px]">
+            <code className="font-mono text-[var(--gov-text)] truncate min-w-0 flex-1 select-all">
+              {installCmd}
+            </code>
             <button
               type="button"
               onClick={copyInstall}
-              className="h-6 px-2 text-[11px] font-medium rounded-[var(--gov-radius-sm)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+              className="h-6 px-2 text-[11px] font-medium shrink-0 rounded-[var(--gov-radius-sm)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
             >
               {copiedInstall ? t.copied : t.copyCli}
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 min-w-0">
           <HeroLivePreview locale={locale} />
         </div>
       </section>
@@ -469,7 +474,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                       {card.id === "decree-doc" && (
                         <div className="border border-[var(--gov-danger)]/50 bg-[var(--gov-danger-soft)] px-2.5 py-1.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium text-[var(--gov-danger-fg)] flex items-center gap-1.5">
                           <OfficialSealIcon size={12} className="text-[var(--gov-danger)] shrink-0" />
-                          <span className="truncate">CA · 428/QĐ-ĐHQG</span>
+                          <span className="truncate">CA · 428/QĐ-MHU</span>
                         </div>
                       )}
                     </div>
@@ -512,14 +517,14 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
         <div className="gov-card p-5 space-y-3 min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
-              {locale === "vi" ? "Cài đặt qua gói npm hoặc CLI" : "Standalone npm & CLI"}
+              {locale === "vi" ? "Cài trực tiếp qua shadcn Registry (Chạy ngay)" : "Install via shadcn Registry (Works now)"}
             </h3>
-            <Badge variant="default" size="sm">npm</Badge>
+            <Badge variant="primary" size="sm">shadcn</Badge>
           </div>
           <CodeBlock
             title="bash"
             language="bash"
-            code={`npm install gov-ui\n# hoặc cài từng khối qua CLI / shadcn Registry:\nnpx @gov-ui/cli init\nnpx @gov-ui/cli add gov-provider official-banner official-document-viewer`}
+            code={`npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-banner.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json`}
           />
         </div>
         <div className="gov-card p-5 space-y-3 min-w-0">
@@ -532,7 +537,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
           <CodeBlock
             title="bash"
             language="bash"
-            code={`npx @gov-ui/cli skill add all\nnpx @gov-ui/cli mcp\n# Registry JSON: https://trungtien-org.github.io/gov-ui/r/registry.json\n# LLMs Guide:    https://trungtien-org.github.io/gov-ui/llms.txt`}
+            code={`# CLI & stdio MCP (@trungtien-org/gov-ui-cli):\ngov-ui skill add all\ngov-ui mcp\n# Registry JSON: https://trungtien-org.github.io/gov-ui/r/registry.json\n# LLMs Guide:    https://trungtien-org.github.io/gov-ui/llms.txt`}
           />
         </div>
       </section>
@@ -541,12 +546,23 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
         agencyName={
           locale === "vi"
             ? undefined
-            : "Public Service & Digital University Portal Design System"
+            : "Example Public Service & University Portal (gov-ui)"
         }
         parentAuthority={
           locale === "vi"
             ? undefined
-            : "Reference Standard: GOV.UK · USWDS · SGDS · DSFR · Decree 30/2020/ND-CP"
+            : "Managing Authority: Example Parent Agency · Reference: GOV.UK · USWDS · Decree 30/2020/ND-CP"
+        }
+        domain={
+          locale === "vi"
+            ? undefined
+            : "dvc-mau.example.vn · daotao-mau.example.vn"
+        }
+        hotline={locale === "vi" ? undefined : "1800 0000 (Sample)"}
+        disclaimer={
+          locale === "vi"
+            ? undefined
+            : "Open-source UI & sample data demonstration (gov-ui) — does not represent any real government agency or university."
         }
       />
     </div>

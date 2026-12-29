@@ -47,7 +47,7 @@ export function DocumentManagementTemplate({ className }: DocumentManagementTemp
             content: (
               <div className="grid xl:grid-cols-[1fr_340px] gap-4 items-start">
                 <OfficialDocumentViewer />
-                <DossierTimeline title="Luồng trình ký 428/QĐ-ĐHQGHN" />
+                <DossierTimeline title="Luồng trình ký 428/QĐ-MHU" />
               </div>
             ),
           },

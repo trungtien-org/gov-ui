@@ -54,7 +54,7 @@ export function DecreeComposerStudio({ className }: DecreeComposerStudioProps) {
                 id="decree-num"
                 value={doc.docNumber}
                 onChange={(e) => update("docNumber", e.target.value)}
-                className="font-mono text-xs"
+                className="text-xs gov-tabular"
               />
             </FormField>
             <FormField label="Loại văn bản">

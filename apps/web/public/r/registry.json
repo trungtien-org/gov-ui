@@ -14,37 +14,37 @@
         {
           "path": "gov-ui/styles/tokens.css",
           "type": "registry:file",
-          "target": "src/styles/tokens.css"
+          "target": "src/styles/gov-ui/tokens.css"
         },
         {
           "path": "gov-ui/styles/themes/gov-portal.css",
           "type": "registry:file",
-          "target": "src/styles/themes/gov-portal.css"
+          "target": "src/styles/gov-ui/themes/gov-portal.css"
         },
         {
           "path": "gov-ui/styles/themes/university.css",
           "type": "registry:file",
-          "target": "src/styles/themes/university.css"
+          "target": "src/styles/gov-ui/themes/university.css"
         },
         {
           "path": "gov-ui/styles/themes/admin-ops.css",
           "type": "registry:file",
-          "target": "src/styles/themes/admin-ops.css"
+          "target": "src/styles/gov-ui/themes/admin-ops.css"
         },
         {
           "path": "gov-ui/styles/themes/civic-aaa.css",
           "type": "registry:file",
-          "target": "src/styles/themes/civic-aaa.css"
+          "target": "src/styles/gov-ui/themes/civic-aaa.css"
         },
         {
           "path": "gov-ui/styles/themes/decree-doc.css",
           "type": "registry:file",
-          "target": "src/styles/themes/decree-doc.css"
+          "target": "src/styles/gov-ui/themes/decree-doc.css"
         },
         {
           "path": "gov-ui/styles/index.css",
           "type": "registry:file",
-          "target": "src/styles/index.css"
+          "target": "src/styles/gov-ui/index.css"
         }
       ]
     },
@@ -58,20 +58,23 @@
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "gov-styles"
+        "https://trungtien-org.github.io/gov-ui/r/gov-styles.json"
       ],
       "files": [
         {
           "path": "gov-ui/lib/types.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/gov/types.ts"
         },
         {
           "path": "gov-ui/lib/cn.ts",
-          "type": "registry:lib"
+          "type": "registry:lib",
+          "target": "src/lib/gov/cn.ts"
         },
         {
           "path": "gov-ui/provider/GovProvider.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/gov-provider.tsx"
         }
       ]
     },
@@ -85,11 +88,13 @@
       "files": [
         {
           "path": "gov-ui/icons/GovIcon.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/icons/gov-icon.tsx"
         },
         {
           "path": "gov-ui/icons/index.ts",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/icons/index.ts"
         }
       ]
     },
@@ -102,12 +107,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/accordion.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/accordion.tsx"
         }
       ]
     },
@@ -118,12 +124,13 @@
       "description": "Stateful async action button with pending, success, and error feedback for form submissions and digital signing.",
       "dependencies": [],
       "registryDependencies": [
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/action-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/action-button.tsx"
         }
       ]
     },
@@ -136,13 +143,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/alert-dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/alert-dialog.tsx"
         }
       ]
     },
@@ -155,12 +163,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/alert.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/alert.tsx"
         }
       ]
     },
@@ -171,12 +180,13 @@
       "description": "Tabular numeric KPI counter respecting reduced-motion preferences for transparency dashboards and academic stats.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/animated-number.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/animated-number.tsx"
         }
       ]
     },
@@ -187,13 +197,14 @@
       "description": "Dismissible institutional top alert bar for urgent public advisories, admission deadlines, or scheduled maintenance.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/announcement-bar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/announcement-bar.tsx"
         }
       ]
     },
@@ -204,12 +215,13 @@
       "description": "Accessible institutional user avatar with explicit image dimensions and initials fallback.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/avatar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/avatar.tsx"
         }
       ]
     },
@@ -222,12 +234,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/badge.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/badge.tsx"
         }
       ]
     },
@@ -238,12 +251,13 @@
       "description": "Accessible hierarchical breadcrumb trail (GOV.UK / DSFR Fil d'Ariane style) for deep public service and faculty portals.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/breadcrumb.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/breadcrumb.tsx"
         }
       ]
     },
@@ -256,12 +270,13 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/button.tsx"
         }
       ]
     },
@@ -272,12 +287,13 @@
       "description": "Vietnamese-ready monthly date selector for appointment booking, exam dates, and decree effective dates.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/calendar.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/calendar.tsx"
         }
       ]
     },
@@ -288,12 +304,13 @@
       "description": "Quiet hairline institutional container adapting OKLCH surface temperature, radius, and density across all 5 themes without noisy decorative borders.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/card.tsx"
         }
       ]
     },
@@ -304,13 +321,14 @@
       "description": "Accessible keyboard-navigable slide deck for university campus bulletins and public service guides.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/carousel.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/carousel.tsx"
         }
       ]
     },
@@ -323,12 +341,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/checkbox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/checkbox.tsx"
         }
       ]
     },
@@ -339,12 +358,13 @@
       "description": "Monospace code and CLI command block with one-click copy button and accessible label.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/code-block.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/code-block.tsx"
         }
       ]
     },
@@ -357,12 +377,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/collapsible.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/collapsible.tsx"
         }
       ]
     },
@@ -373,12 +394,13 @@
       "description": "Searchable institutional autocomplete selector for provinces, wards, academic majors, and procedure codes.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/combobox.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/combobox.tsx"
         }
       ]
     },
@@ -389,12 +411,13 @@
       "description": "Keyboard-first quick search palette (Ctrl+K) for finding public services, decrees, and academic records.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/command-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/command-menu.tsx"
         }
       ]
     },
@@ -405,12 +428,13 @@
       "description": "Right-click / keyboard action menu for administrative document lists and dossier tables.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/context-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/context-menu.tsx"
         }
       ]
     },
@@ -421,12 +445,13 @@
       "description": "Tabular SLA and admission deadline countdown timer for dossier processing and exam windows.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/countdown.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/countdown.tsx"
         }
       ]
     },
@@ -437,13 +462,14 @@
       "description": "Accessible Vietnamese date picker combining formatted dd/mm/yyyy display with interactive calendar popup.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "calendar"
+        "https://trungtien-org.github.io/gov-ui/r/calendar.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/date-picker.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/date-picker.tsx"
         }
       ]
     },
@@ -456,13 +482,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/dialog.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/dialog.tsx"
         }
       ]
     },
@@ -475,13 +502,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/drawer.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/drawer.tsx"
         }
       ]
     },
@@ -494,12 +522,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/dropdown-menu.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/dropdown-menu.tsx"
         }
       ]
     },
@@ -510,12 +539,13 @@
       "description": "GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/error-summary.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/error-summary.tsx"
         }
       ]
     },
@@ -526,12 +556,13 @@
       "description": "Accessible dossier attachment upload zone supporting PDF/DOCX/XML signed document verification.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/file-dropzone.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/file-dropzone.tsx"
         }
       ]
     },
@@ -542,13 +573,14 @@
       "description": "GOV.UK-inspired form field wrapper with label, hint text, inline error message, and left error bar.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "label"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/label.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/form-field.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/form-field.tsx"
         }
       ]
     },
@@ -559,12 +591,13 @@
       "description": "Press-and-hold confirmation button for high-impact government actions such as revoking a certificate or issuing a decree.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/hold-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/hold-button.tsx"
         }
       ]
     },
@@ -575,12 +608,13 @@
       "description": "Accessible glossary and department contact preview card triggered by hover or keyboard focus.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/hover-card.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/hover-card.tsx"
         }
       ]
     },
@@ -593,13 +627,14 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/icon-button.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/icon-button.tsx"
         }
       ]
     },
@@ -607,15 +642,16 @@
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
-      "description": "Compound input container with prefix/suffix addons such as currency (VNĐ), official domain (.gov.vn), or lookup buttons.",
+      "description": "Compound input container with prefix/suffix addons such as currency (VNĐ), example domain (.example.vn), or lookup buttons.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/input-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/input-group.tsx"
         }
       ]
     },
@@ -626,12 +662,13 @@
       "description": "Accessible form text input matching 32px control height with hairline borders, Vietnamese IME compatibility, and invalid ring indicator.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/input.tsx"
         }
       ]
     },
@@ -642,12 +679,13 @@
       "description": "Keyboard shortcut indicator badge for admin-ops workflows and WCAG keyboard guidance.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/kbd.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/kbd.tsx"
         }
       ]
     },
@@ -658,12 +696,13 @@
       "description": "Form field label with optional required indicator for government and academic forms.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/label.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/label.tsx"
         }
       ]
     },
@@ -671,15 +710,16 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP Input",
-      "description": "6-digit SMS/VNeID one-time password input with paste support and auto-advance keyboard navigation.",
+      "description": "6-digit SMS/SSO one-time password input with paste support and auto-advance keyboard navigation.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/otp-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/otp-input.tsx"
         }
       ]
     },
@@ -690,12 +730,13 @@
       "description": "Accessible numeric pagination control for public document repositories, notices, and administrative tables.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/pagination.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/pagination.tsx"
         }
       ]
     },
@@ -708,12 +749,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/popover.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/popover.tsx"
         }
       ]
     },
@@ -726,12 +768,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/progress.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/progress.tsx"
         }
       ]
     },
@@ -744,12 +787,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/radio-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/radio-group.tsx"
         }
       ]
     },
@@ -760,12 +804,13 @@
       "description": "Adjustable split-pane container for side-by-side Decree 30 document viewing and QLVB routing metadata.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/resizable.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/resizable.tsx"
         }
       ]
     },
@@ -778,12 +823,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/scroll-area.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/scroll-area.tsx"
         }
       ]
     },
@@ -794,12 +840,13 @@
       "description": "Masked citizen ID (CCCD), CA signing PIN, or API key field with accessible show/hide and copy buttons.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/secret-field.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/secret-field.tsx"
         }
       ]
     },
@@ -812,12 +859,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/select.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/select.tsx"
         }
       ]
     },
@@ -828,12 +876,13 @@
       "description": "Horizontal or vertical structural divider supporting administrative double-rule variant.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/separator.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/separator.tsx"
         }
       ]
     },
@@ -846,13 +895,14 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider",
-        "button"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/sheet.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/sheet.tsx"
         }
       ]
     },
@@ -863,12 +913,13 @@
       "description": "Accessible loading placeholder respecting reduced-motion settings.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/skeleton.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/skeleton.tsx"
         }
       ]
     },
@@ -881,12 +932,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/slider.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/slider.tsx"
         }
       ]
     },
@@ -897,12 +949,13 @@
       "description": "Accessible loading indicator with polite screen-reader announcement.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/spinner.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/spinner.tsx"
         }
       ]
     },
@@ -915,12 +968,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/switch.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/switch.tsx"
         }
       ]
     },
@@ -931,12 +985,13 @@
       "description": "Clean authoritative HTML table primitives with 40px default rows (32px compact in admin-ops), tabular numerals, and quiet neutral headers.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/table.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/table.tsx"
         }
       ]
     },
@@ -949,12 +1004,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/tabs.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/tabs.tsx"
         }
       ]
     },
@@ -965,13 +1021,14 @@
       "description": "Accessible keyword/recipient tag input for Decree 30 distribution lists (Nơi nhận) and research keywords.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/tag-input.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/tag-input.tsx"
         }
       ]
     },
@@ -982,12 +1039,13 @@
       "description": "Multi-line accessible text area for citizen petitions, official dispatches, and academic remarks.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/textarea.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/textarea.tsx"
         }
       ]
     },
@@ -998,12 +1056,13 @@
       "description": "Accessible live-region notification toast for dossier submission receipts and digital signature confirmation.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/toast.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/toast.tsx"
         }
       ]
     },
@@ -1014,12 +1073,13 @@
       "description": "Accessible segmented toggle group for font scale (A-/A/A+), semester selection, and dispatch priority filters.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/toggle-group.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/toggle-group.tsx"
         }
       ]
     },
@@ -1032,12 +1092,13 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/components/tooltip.tsx",
-          "type": "registry:ui"
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/tooltip.tsx"
         }
       ]
     },
@@ -1048,15 +1109,16 @@
       "description": "University weekly timetable and exam schedule organized by period, room, course code, and lecturer with Teaching/Exam view switcher.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "toggle-group"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/toggle-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/academic-schedule-grid.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/academic-schedule-grid.tsx"
         }
       ]
     },
@@ -1067,16 +1129,17 @@
       "description": "Transparent institutional AI assistant card for procedure guidance and student academic advising with citations and disclaimer.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/ai-agent-card.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/ai-agent-card.tsx"
         }
       ]
     },
@@ -1087,13 +1150,14 @@
       "description": "Authoritative government and university application frame with sidebar navigation, masthead, and main workspace region.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/app-shell.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/app-shell.tsx"
         }
       ]
     },
@@ -1104,16 +1168,17 @@
       "description": "Assistive audio bulletin reader supporting visually impaired citizens with play/pause, speed control, and synchronized transcript.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/audio-notice-player.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/audio-notice-player.tsx"
         }
       ]
     },
@@ -1121,17 +1186,18 @@
       "name": "audit-log-terminal",
       "type": "registry:block",
       "title": "Security & Audit Log Terminal",
-      "description": "Read-only high-clarity system audit log viewer for CA signature verification, VNeID logins, and Decree 30 dispatch integrity.",
+      "description": "Read-only high-clarity system audit log viewer for CA signature verification, SSO demo logins, and Decree 30 dispatch integrity.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/audit-log-terminal.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/audit-log-terminal.tsx"
         }
       ]
     },
@@ -1142,13 +1208,14 @@
       "description": "GOV.UK Check Answers review pattern displaying declared citizen/student data with inline Change actions before final official submission.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/check-answers.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/check-answers.tsx"
         }
       ]
     },
@@ -1159,16 +1226,17 @@
       "description": "Public petition submission and 5-level citizen satisfaction evaluation form with receipt confirmation.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card",
-        "form-field",
-        "textarea"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/form-field.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/textarea.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/citizen-feedback-card.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/citizen-feedback-card.tsx"
         }
       ]
     },
@@ -1179,15 +1247,16 @@
       "description": "Quick settings panel controlling font scale (A-/A/A+), Light/Dark mode, high contrast, reduced motion, and A4 print preview.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "card",
-        "switch",
-        "toggle-group"
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/switch.json",
+        "https://trungtien-org.github.io/gov-ui/r/toggle-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/control-center.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/control-center.tsx"
         }
       ]
     },
@@ -1198,14 +1267,15 @@
       "description": "Interactive ISO 9001 and One-Stop Public Service workflow diagram illustrating SLA steps, actors, and routing transitions.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/data-flow.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/data-flow.tsx"
         }
       ]
     },
@@ -1216,18 +1286,19 @@
       "description": "Enterprise-grade institutional data table with search filter, column sorting, multi-row selection, pagination, and CSV export.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "input",
-        "pagination",
-        "table"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/pagination.json",
+        "https://trungtien-org.github.io/gov-ui/r/table.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/data-table.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/data-table.tsx"
         }
       ]
     },
@@ -1238,15 +1309,16 @@
       "description": "Searchable directory of University Faculties, Research Institutes, Administrative Departments, and One-Stop Offices with room, hotline, and hours.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "input"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/department-directory.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/department-directory.tsx"
         }
       ]
     },
@@ -1254,16 +1326,17 @@
       "name": "digital-signature-badge",
       "type": "registry:block",
       "title": "Digital Signature Badge (CA)",
-      "description": "Official CA digital signature verification stamp showing authority (Ban Cơ yếu / VNPT-CA), signer, timestamp, and validity status using semantic tokens.",
+      "description": "Official CA digital signature verification stamp showing authority (Demo-CA), signer, timestamp, and validity status using semantic tokens.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/digital-signature-badge.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/digital-signature-badge.tsx"
         }
       ]
     },
@@ -1274,17 +1347,18 @@
       "description": "Public one-stop dossier code lookup with instant status progress, SLA due date, and handling department.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "input",
-        "progress"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/progress.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/dossier-status-tracker.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/dossier-status-tracker.tsx"
         }
       ]
     },
@@ -1295,14 +1369,15 @@
       "description": "Official vertical routing history for administrative dispatches and student dossiers (Receive, Process, Sign, Issue).",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/dossier-timeline.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/dossier-timeline.tsx"
         }
       ]
     },
@@ -1313,14 +1388,15 @@
       "description": "Transparent step-by-step execution trace showing legal rule lookup, database verification, and compliance checks for public AI assistants.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/execution-trace.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/execution-trace.tsx"
         }
       ]
     },
@@ -1331,14 +1407,15 @@
       "description": "Multi-format export panel for downloading administrative reports and academic data as PDF A4, CSV, JSON, or JSX.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/export-panel.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/export-panel.tsx"
         }
       ]
     },
@@ -1349,15 +1426,16 @@
       "description": "Transparent administrative fee and university credit tuition table with interactive credit calculator.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "card",
-        "slider",
-        "table"
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/slider.json",
+        "https://trungtien-org.github.io/gov-ui/r/table.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/fee-schedule-table.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/fee-schedule-table.tsx"
         }
       ]
     },
@@ -1368,14 +1446,15 @@
       "description": "Interactive session timer for online university exams, thesis defenses, and one-stop counter SLA intervals.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/focus-timer.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/focus-timer.tsx"
         }
       ]
     },
@@ -1386,15 +1465,16 @@
       "description": "Archival dossier folder grid organized by academic year or administrative term with document count and status.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/folder-deck.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/folder-deck.tsx"
         }
       ]
     },
@@ -1405,16 +1485,17 @@
       "description": "Interactive online support channel connecting citizens/students with one-stop officers or AI advisors.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "input"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/full-chat.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/full-chat.tsx"
         }
       ]
     },
@@ -1425,14 +1506,15 @@
       "description": "Accessible zero-dependency SVG bar and line chart for administrative dossier volume and university admissions statistics.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "card",
-        "toggle-group"
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/toggle-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/gov-chart.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/gov-chart.tsx"
         }
       ]
     },
@@ -1440,16 +1522,17 @@
       "name": "gov-identifier",
       "type": "registry:block",
       "title": "Government & University Identifier Footer",
-      "description": "Quiet USWDS/VN-inspired parent agency identifier footer displaying managing authority, mandatory accessibility/privacy links, and citizen hotline.",
+      "description": "Quiet USWDS/VN-inspired parent agency identifier footer displaying managing authority, mandatory accessibility/privacy links, citizen hotline, and open-source example disclaimer.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/gov-identifier.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/gov-identifier.tsx"
         }
       ]
     },
@@ -1460,15 +1543,16 @@
       "description": "Public transparency KPI dashboard showing on-time dossier resolution rate (99.4%), satisfaction score, digital signatures issued, and average turnaround.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "animated-number",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/animated-number.json",
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/gov-metric-grid.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/gov-metric-grid.tsx"
         }
       ]
     },
@@ -1479,12 +1563,13 @@
       "description": "Refined segmented control bar switching all 5 institutional themes (gov-portal, university, admin-ops, civic-aaa, decree-doc), Light/Dark mode, and citizen font scale.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/gov-theme-bar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/gov-theme-bar.tsx"
         }
       ]
     },
@@ -1495,14 +1580,15 @@
       "description": "Interactive multi-column dossier and dispatch processing board allowing officials to advance items across workflow stages.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/kanban-board.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/kanban-board.tsx"
         }
       ]
     },
@@ -1513,14 +1599,15 @@
       "description": "Public Administration Reform (PAR Index) and Faculty/Institute performance ranking table with proportional score bars.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/leaderboard.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/leaderboard.tsx"
         }
       ]
     },
@@ -1531,15 +1618,16 @@
       "description": "Inbox for signed dispatches, academic deadline alerts, and dossier updates with mark-all-read state.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/notification-center.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/notification-center.tsx"
         }
       ]
     },
@@ -1547,16 +1635,17 @@
       "name": "official-banner",
       "type": "registry:block",
       "title": "Official Government & University Banner",
-      "description": "Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable .gov.vn/.edu.vn HTTPS disclosure panel.",
+      "description": "Quiet 28px USWDS/SGDS-inspired agency verification strip with expandable example domain & HTTPS disclosure panel.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/official-banner.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/official-banner.tsx"
         }
       ]
     },
@@ -1567,14 +1656,15 @@
       "description": "Authentic Vietnamese administrative document viewer compliant with Decree 30/2020/ND-CP: National Title, Motto, Agency Header, Doc Number, Subject, Body, Recipients, CA Digital Signature & Print A4.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "digital-signature-badge"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/digital-signature-badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/official-document-viewer.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/official-document-viewer.tsx"
         }
       ]
     },
@@ -1585,15 +1675,16 @@
       "description": "Public agency and university bulletin board with HỎA TỐC, KHẨN, and MỚI priority badges, document numbers, and category filters.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "toggle-group"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/toggle-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/official-notice-board.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/official-notice-board.tsx"
         }
       ]
     },
@@ -1604,14 +1695,15 @@
       "description": "Visual token swatch inspector comparing the 5 institutional themes and their verified WCAG contrast pairs.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/palette-picker.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/palette-picker.tsx"
         }
       ]
     },
@@ -1622,15 +1714,16 @@
       "description": "GOV.UK-inspired 404 page with plain-language guidance, procedure search box, and public hotline.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card",
-        "input"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/portal-404.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/portal-404.tsx"
         }
       ]
     },
@@ -1641,15 +1734,16 @@
       "description": "Interactive checklist verifying mandatory public-service documents or graduation requirements with completion progress.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "card",
-        "checkbox",
-        "progress"
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/checkbox.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/progress.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/project-checklist.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/project-checklist.tsx"
         }
       ]
     },
@@ -1660,14 +1754,15 @@
       "description": "Reusable template catalog for drafting Decree 30 official dispatches, academic petitions, and citizen guidance queries.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/prompt-library.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/prompt-library.tsx"
         }
       ]
     },
@@ -1678,20 +1773,21 @@
       "description": "4-step online administrative dossier submission flow (Select Procedure, Declaration, Attachments, Confirmation) with GOV.UK ErrorSummary and receipt code generation.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "error-summary",
-        "file-dropzone",
-        "form-field",
-        "input",
-        "radio-group"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/error-summary.json",
+        "https://trungtien-org.github.io/gov-ui/r/file-dropzone.json",
+        "https://trungtien-org.github.io/gov-ui/r/form-field.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/radio-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/public-service-wizard.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/public-service-wizard.tsx"
         }
       ]
     },
@@ -1702,15 +1798,16 @@
       "description": "Structured policy consultation and student course evaluation survey with clear radio choices and submission summary.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card",
-        "radio-group"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/radio-group.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/questionnaire.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/questionnaire.tsx"
         }
       ]
     },
@@ -1721,12 +1818,13 @@
       "description": "Quiet executive KPI strip with 12px muted labels, 22px semibold tabular numbers, and hairline dividers.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider"
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/stat-bar.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/stat-bar.tsx"
         }
       ]
     },
@@ -1737,15 +1835,16 @@
       "description": "Vietnamese university credit transcript calculating 10-point scores, letter grades (A+ to F), 4.0 GPA, total credits, and academic standing in real time.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "table"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/table.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/student-transcript-table.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/student-transcript-table.tsx"
         }
       ]
     },
@@ -1756,19 +1855,20 @@
       "description": "Interactive studio for composing official Vietnamese administrative documents per Decree 30/2020/ND-CP with live A4 preview, CA signature badge, and print-to-PDF export.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "button",
-        "card",
-        "form-field",
-        "input",
-        "select",
-        "textarea",
-        "official-document-viewer"
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/form-field.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json",
+        "https://trungtien-org.github.io/gov-ui/r/select.json",
+        "https://trungtien-org.github.io/gov-ui/r/textarea.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/studio-decree-composer.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/studio-decree-composer.tsx"
         }
       ]
     },
@@ -1779,19 +1879,20 @@
       "description": "Interactive builder for configuring public-service procedure steps, mandatory dossier checklists, SLA deadlines, and exporting live JSON/JSX specs.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "code-block",
-        "form-field",
-        "input",
-        "slider"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/code-block.json",
+        "https://trungtien-org.github.io/gov-ui/r/form-field.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/slider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/studio-service-workflow.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/studio-service-workflow.tsx"
         }
       ]
     },
@@ -1802,15 +1903,16 @@
       "description": "Interactive WCAG 2.2 AA/AAA contrast ratio calculator, citizen font scale tester (A-/A/A+), and GOV.UK #FFDD00 keyboard focus simulator.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/studio-wcag-audit.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/studio-wcag-audit.tsx"
         }
       ]
     },
@@ -1821,19 +1923,20 @@
       "description": "Full-density internal Government & University Document Operations workspace combining Incoming/Outgoing Dispatch Table, Kanban Routing, Decree 30 A4 Viewer, CA Signature, and Audit Trail.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "tabs",
-        "audit-log-terminal",
-        "data-table",
-        "dossier-timeline",
-        "kanban-board",
-        "official-document-viewer"
+        "https://trungtien-org.github.io/gov-ui/r/audit-log-terminal.json",
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/data-table.json",
+        "https://trungtien-org.github.io/gov-ui/r/dossier-timeline.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/kanban-board.json",
+        "https://trungtien-org.github.io/gov-ui/r/official-document-viewer.json",
+        "https://trungtien-org.github.io/gov-ui/r/tabs.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/template-document-management.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/template-document-management.tsx"
         }
       ]
     },
@@ -1844,20 +1947,21 @@
       "description": "Complete interactive e-Government Public Service Portal combining Official Banner, Transparency Metrics, Online 4-Step Wizard, Dossier Tracker, Citizen Feedback, and Agency Identifier.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "tabs",
-        "citizen-feedback-card",
-        "dossier-status-tracker",
-        "gov-identifier",
-        "gov-metric-grid",
-        "official-banner",
-        "official-notice-board",
-        "public-service-wizard"
+        "https://trungtien-org.github.io/gov-ui/r/citizen-feedback-card.json",
+        "https://trungtien-org.github.io/gov-ui/r/dossier-status-tracker.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-identifier.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-metric-grid.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/official-banner.json",
+        "https://trungtien-org.github.io/gov-ui/r/official-notice-board.json",
+        "https://trungtien-org.github.io/gov-ui/r/public-service-wizard.json",
+        "https://trungtien-org.github.io/gov-ui/r/tabs.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/template-public-service-portal.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/template-public-service-portal.tsx"
         }
       ]
     },
@@ -1868,21 +1972,22 @@
       "description": "Complete Vietnamese University Student Portal integrating Academic Timetable, Live 4.0/10.0 GPA Transcript, Credit Tuition Schedule, and AI Academic Advisor.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "avatar",
-        "badge",
-        "tabs",
-        "academic-schedule-grid",
-        "ai-agent-card",
-        "department-directory",
-        "fee-schedule-table",
-        "official-banner",
-        "student-transcript-table"
+        "https://trungtien-org.github.io/gov-ui/r/academic-schedule-grid.json",
+        "https://trungtien-org.github.io/gov-ui/r/ai-agent-card.json",
+        "https://trungtien-org.github.io/gov-ui/r/avatar.json",
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/department-directory.json",
+        "https://trungtien-org.github.io/gov-ui/r/fee-schedule-table.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/official-banner.json",
+        "https://trungtien-org.github.io/gov-ui/r/student-transcript-table.json",
+        "https://trungtien-org.github.io/gov-ui/r/tabs.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/template-university-portal.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/template-university-portal.tsx"
         }
       ]
     },
@@ -1893,38 +1998,40 @@
       "description": "90-day public portal availability and SLA monitoring strip for e-Government and University LMS services.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/uptime-heatmap.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/uptime-heatmap.tsx"
         }
       ]
     },
     {
       "name": "vneid-sso-auth-card",
       "type": "registry:block",
-      "title": "VNeID & University SSO Auth Card",
-      "description": "Official login card supporting VNeID Level 2 citizen authentication, Official Cadre SSO, and University Student SSO with 6-digit OTP verification.",
+      "title": "Citizen & University SSO Auth Card (Demo)",
+      "description": "Sample login card illustrating citizen digital ID SSO (UI demo), Official Cadre SSO, and University Student SSO with 6-digit OTP verification.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "button",
-        "card",
-        "form-field",
-        "input",
-        "otp-input",
-        "tabs",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/button.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/form-field.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
+        "https://trungtien-org.github.io/gov-ui/r/input.json",
+        "https://trungtien-org.github.io/gov-ui/r/otp-input.json",
+        "https://trungtien-org.github.io/gov-ui/r/tabs.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/vneid-sso-auth-card.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/vneid-sso-auth-card.tsx"
         }
       ]
     },
@@ -1935,15 +2042,16 @@
       "description": "Official weather and natural disaster advisory card for municipal civil defense and university campus announcements.",
       "dependencies": [],
       "registryDependencies": [
-        "gov-provider",
-        "badge",
-        "card",
-        "gov-icons"
+        "https://trungtien-org.github.io/gov-ui/r/badge.json",
+        "https://trungtien-org.github.io/gov-ui/r/card.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
       ],
       "files": [
         {
           "path": "gov-ui/blocks/weather-advisory-card.tsx",
-          "type": "registry:block"
+          "type": "registry:block",
+          "target": "src/components/ui/gov/weather-advisory-card.tsx"
         }
       ]
     }
