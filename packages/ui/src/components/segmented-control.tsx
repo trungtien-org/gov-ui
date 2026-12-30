@@ -162,7 +162,7 @@ export function SegmentedControl({
                 className={cn(
                   "text-[0.6875rem] font-mono gov-tabular px-1 rounded-[var(--gov-radius-sm)]",
                   active
-                    ? "bg-[var(--gov-primary-soft)] text-[var(--gov-primary)]"
+                    ? "bg-[var(--gov-primary-soft)] text-[var(--gov-primary-soft-fg)]"
                     : "text-[var(--gov-muted)]",
                 )}
               >

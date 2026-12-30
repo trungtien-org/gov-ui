@@ -79,7 +79,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
                   className="flex items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 px-3 py-1.5 text-xs"
                 >
                   <span>
-                    <strong className="font-mono text-[var(--gov-primary)]">B{idx + 1}.</strong> {s}
+                    <strong className="font-mono text-[var(--gov-primary-soft-fg)]">B{idx + 1}.</strong> {s}
                   </span>
                   <button
                     type="button"
@@ -126,7 +126,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
             </div>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="font-mono text-xs text-[var(--gov-primary)] font-semibold">{code}</div>
+            <div className="font-mono text-xs text-[var(--gov-primary-soft-fg)] font-semibold">{code}</div>
             <div className="text-base font-semibold text-[var(--gov-text)]">{name}</div>
             <div className="text-xs text-[var(--gov-muted)]">Lệ phí: {fee}</div>
             <div className="grid sm:grid-cols-2 gap-2 pt-1">
@@ -135,7 +135,7 @@ export function ServiceWorkflowStudio({ className }: ServiceWorkflowStudioProps)
                   key={idx}
                   className="p-2.5 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 text-xs"
                 >
-                  <span className="font-mono font-semibold text-[var(--gov-primary)] mr-1.5">
+                  <span className="font-mono font-semibold text-[var(--gov-primary-soft-fg)] mr-1.5">
                     0{idx + 1}
                   </span>
                   {s}

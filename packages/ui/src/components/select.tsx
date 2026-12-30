@@ -60,7 +60,7 @@ export function Select({
               <BaseSelect.Item
                 key={opt.value}
                 value={opt.value}
-                className="flex items-center justify-between px-3 py-1.5 text-[0.8125rem] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--gov-primary)]"
+                className="flex items-center justify-between px-3 py-1.5 text-[0.8125rem] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--gov-primary-soft-fg)]"
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>✓</BaseSelect.ItemIndicator>

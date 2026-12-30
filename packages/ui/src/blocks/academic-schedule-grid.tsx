@@ -120,7 +120,7 @@ export function AcademicScheduleGrid({
                 className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 p-3 flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between border-b border-[var(--gov-border)] pb-1.5">
-                  <span className="text-xs font-semibold uppercase text-[var(--gov-primary)]">
+                  <span className="text-xs font-semibold uppercase text-[var(--gov-primary-soft-fg)]">
                     Thứ {day.slice(1)}
                   </span>
                   <span className="text-[0.6875rem] font-mono text-[var(--gov-muted)]">
@@ -138,7 +138,7 @@ export function AcademicScheduleGrid({
                       className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-2.5 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono text-[0.6875rem] font-semibold text-[var(--gov-primary)]">
+                        <span className="font-mono text-[0.6875rem] font-semibold text-[var(--gov-primary-soft-fg)]">
                           {item.courseCode}
                         </span>
                         <Badge

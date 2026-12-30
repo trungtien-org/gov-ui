@@ -26,6 +26,7 @@
   --gov-primary-hover: #005A30;
   --gov-primary-fg: #FFFFFF;
   --gov-primary-soft: color-mix(in srgb, #00703C 11%, #FFFFFF);
+  --gov-primary-soft-fg: #004223;
   --gov-secondary: #1D70B8;
   --gov-accent: #FFDD00;
   --gov-accent-soft: #FFF8CC;
@@ -83,6 +84,7 @@
   --gov-primary-hover: #4CE095;
   --gov-primary-fg: #0B0C0C;
   --gov-primary-soft: color-mix(in srgb, #2FD181 18%, #141617);
+  --gov-primary-soft-fg: #C6F6D5;
   --gov-secondary: #7CC4FF;
   --gov-accent: #FFDD00;
   --gov-accent-soft: #3D3300;

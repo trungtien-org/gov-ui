@@ -241,7 +241,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     code: `<AnimatedNumber value={99.4} decimals={1} suffix="%" />`,
     render: () => (
       <div className="flex items-baseline gap-6">
-        <AnimatedNumber value={99.4} decimals={1} suffix="%" className="text-2xl text-[var(--gov-primary)]" />
+        <AnimatedNumber value={99.4} decimals={1} suffix="%" className="text-2xl text-[var(--gov-primary-soft-fg)]" />
         <AnimatedNumber value={14820} suffix=" hồ sơ" className="text-lg text-[var(--gov-text)]" />
       </div>
     ),
@@ -1493,7 +1493,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "FileAttachment",
     groupVi: "Vi thành phần Công vụ",
     groupEn: "Civic Micro-Components",
-    descriptionVi: "Hàng tệp đính kèm 1 dòng hiển thị định dạng monospace, dung lượng KB/MB straight-column, huy hiệu ký số Demo-CA và nút thao tác chuẩn cảm ứng.",
+    descriptionVi: "Hàng tệp đính kèm 1 dòng hiển thị định dạng monospace, dung lượng KB/MB thẳng cột, huy hiệu ký số Demo-CA và nút thao tác chuẩn cảm ứng.",
     descriptionEn: "Single-row attachment display with fixed format badge, tabular file size, CA signature verification, and touch-safe preview/download/remove actions.",
     kind: "ui",
     code: `<FileAttachment\n  name="428-QD-MHU-Mau.pdf"\n  sizeBytes={430080}\n  fileType="PDF"\n  signedBy="Demo-CA"\n  onDownload={() => {}}\n/>`,

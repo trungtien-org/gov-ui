@@ -84,7 +84,7 @@ export function Combobox({
                   className={cn(
                     "w-full px-3 py-2 text-left text-sm flex items-center justify-between gap-2 hover:bg-[var(--gov-surface-alt)] cursor-pointer",
                     opt.value === selectedValue &&
-                      "bg-[var(--gov-primary-soft)] font-semibold text-[var(--gov-primary)]",
+                      "bg-[var(--gov-primary-soft)] font-semibold text-[var(--gov-primary-soft-fg)]",
                   )}
                 >
                   <span>{opt.label}</span>

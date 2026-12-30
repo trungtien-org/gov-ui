@@ -137,7 +137,7 @@ export function InlineEdit({
           >
             {current || placeholder}
           </span>
-          <span className="shrink-0 text-[0.6875rem] font-medium text-[var(--gov-muted)] group-hover:text-[var(--gov-primary)] transition-colors duration-[var(--gov-dur-fast)]">
+          <span className="shrink-0 text-[0.6875rem] font-medium text-[var(--gov-muted)] group-hover:text-[var(--gov-primary-soft-fg)] transition-colors duration-[var(--gov-dur-fast)]">
             {editLabel}
           </span>
         </button>

@@ -164,7 +164,7 @@ export function DossierStatusTracker({ className }: DossierStatusTrackerProps) {
               </div>
               <div>
                 <dt className="text-[var(--gov-muted)]">Hẹn trả kết quả</dt>
-                <dd className="font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
+                <dd className="font-mono font-semibold text-[var(--gov-primary-soft-fg)] gov-tabular">
                   {result.dueDate}
                 </dd>
               </div>

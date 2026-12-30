@@ -33,6 +33,7 @@
   --gov-primary-hover: oklch(0.41 0.175 26);
   --gov-primary-fg: oklch(0.99 0 0);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 10%, transparent);
+  --gov-primary-soft-fg: oklch(0.39 0.16 26);
   --gov-secondary: oklch(0.38 0.12 258);
   --gov-accent: oklch(0.64 0.13 82);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 13%, transparent);

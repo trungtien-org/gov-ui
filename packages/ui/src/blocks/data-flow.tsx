@@ -61,7 +61,7 @@ export function DataFlow({ stages = DEFAULT_STAGES, className }: DataFlowProps) 
           ))}
         </div>
         <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3.5 text-sm">
-          <div className="font-semibold text-[var(--gov-primary)]">
+          <div className="font-semibold text-[var(--gov-primary-soft-fg)]">
             {active.step} — {active.role} ({active.sla})
           </div>
           <p className="text-xs text-[var(--gov-muted)] mt-1 leading-relaxed">{active.detail}</p>

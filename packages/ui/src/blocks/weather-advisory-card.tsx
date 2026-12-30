@@ -40,7 +40,7 @@ export function WeatherAdvisoryCard({
           <p className="text-xs text-[var(--gov-muted)] leading-relaxed max-w-xl">{advisory}</p>
         </div>
         <div className="text-right shrink-0 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] px-4 py-2">
-          <div className="text-2xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
+          <div className="text-2xl font-mono font-semibold text-[var(--gov-primary-soft-fg)] gov-tabular">
             {temperature}
           </div>
           <div className="text-[0.6875rem] text-[var(--gov-muted)]">Cập nhật 09:00</div>

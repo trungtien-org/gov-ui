@@ -25,6 +25,7 @@
   --gov-primary-hover: oklch(0.18 0.018 255);
   --gov-primary-fg: oklch(0.99 0.003 85);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 9%, transparent);
+  --gov-primary-soft-fg: oklch(0.22 0.018 255);
   --gov-secondary: oklch(0.36 0.02 255);
   --gov-accent: oklch(0.47 0.17 25);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 10%, transparent);
@@ -68,6 +69,7 @@
   --gov-primary-hover: oklch(0.96 0.008 85);
   --gov-primary-fg: oklch(0.16 0.008 80);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 13%, transparent);
+  --gov-primary-soft-fg: oklch(0.93 0.010 85);
   --gov-secondary: oklch(0.78 0.012 85);
   --gov-accent: oklch(0.65 0.17 25);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 16%, transparent);

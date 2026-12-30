@@ -79,7 +79,7 @@ export function CommandMenu({
                       className={cn(
                         "w-full flex items-center justify-between px-2.5 py-2 rounded-[var(--gov-radius-sm)] text-sm text-left cursor-pointer hover:bg-[var(--gov-surface-alt)]",
                         selectedId === item.id &&
-                          "bg-[var(--gov-primary-soft)] text-[var(--gov-primary)] font-semibold",
+                          "bg-[var(--gov-primary-soft)] text-[var(--gov-primary-soft-fg)] font-semibold",
                       )}
                     >
                       <span>{item.label}</span>

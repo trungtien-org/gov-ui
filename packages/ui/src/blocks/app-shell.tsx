@@ -41,7 +41,7 @@ export function AppShell({
       )}
     >
       <aside className="border-b md:border-b-0 md:border-r border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/70 p-3 space-y-2">
-        <div className="px-2.5 py-2 border-b border-[var(--gov-border)] text-xs font-semibold uppercase tracking-wide text-[var(--gov-primary)]">
+        <div className="px-2.5 py-2 border-b border-[var(--gov-border)] text-xs font-semibold uppercase tracking-wide text-[var(--gov-primary-soft-fg)]">
           {brand}
         </div>
         <nav aria-label="Điều hướng phân hệ" className="space-y-1">

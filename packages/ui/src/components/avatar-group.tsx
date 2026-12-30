@@ -100,7 +100,7 @@ export function AvatarGroup({
               aria-expanded={expanded}
               aria-label={moreLabel(overflow.length)}
               className={cn(
-                "relative inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] font-mono font-semibold text-[var(--gov-text)] ring-2 ring-[var(--gov-surface)] gov-tabular cursor-pointer hover:bg-[var(--gov-primary-soft)] hover:text-[var(--gov-primary)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+                "relative inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] font-mono font-semibold text-[var(--gov-text)] ring-2 ring-[var(--gov-surface)] gov-tabular cursor-pointer hover:bg-[var(--gov-primary-soft)] hover:text-[var(--gov-primary-soft-fg)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
                 overflowSize,
               )}
             >

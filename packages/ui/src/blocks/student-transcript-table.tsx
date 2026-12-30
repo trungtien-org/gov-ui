@@ -94,8 +94,8 @@ export function StudentTranscriptTable({
             </div>
           </div>
           <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-primary)]/40 bg-[var(--gov-primary-soft)] p-3">
-            <div className="text-xs text-[var(--gov-primary)] font-semibold">GPA hệ 4.0</div>
-            <div className="text-xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
+            <div className="text-xs text-[var(--gov-primary-soft-fg)] font-semibold">GPA hệ 4.0</div>
+            <div className="text-xl font-mono font-semibold text-[var(--gov-primary-soft-fg)] gov-tabular">
               {weighted4.toFixed(2)}
             </div>
           </div>
@@ -117,7 +117,7 @@ export function StudentTranscriptTable({
               const conv = convertScoreToGpa(course.score10);
               return (
                 <TableRow key={course.code}>
-                  <TableCell className="font-mono font-semibold text-[var(--gov-primary)]">
+                  <TableCell className="font-mono font-semibold text-[var(--gov-primary-soft-fg)]">
                     {course.code}
                   </TableCell>
                   <TableCell className="font-medium">{course.name}</TableCell>

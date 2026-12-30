@@ -27,7 +27,7 @@ export function PublicServicePortalTemplate({ className }: PublicServicePortalTe
       <div className="px-4 sm:px-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--gov-border)] pb-4">
           <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--gov-primary)]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--gov-primary-soft-fg)]">
               Cổng Dịch vụ công · Mức độ 4 Toàn trình
             </div>
             <h2 className="text-xl font-semibold text-[var(--gov-text)] mt-0.5">

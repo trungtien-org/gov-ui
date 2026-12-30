@@ -475,7 +475,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                             <span className="text-[var(--gov-muted)]">
                               {locale === "vi" ? "109/130 TC" : "109/130 cr"}
                             </span>
-                            <span className="font-mono font-medium text-[var(--gov-primary)]">GPA 3.63</span>
+                            <span className="font-mono font-medium text-[var(--gov-primary-soft-fg)]">GPA 3.63</span>
                           </div>
                           <div className="h-1.5 rounded-full bg-[var(--gov-border)] overflow-hidden">
                             <div className="h-full w-[84%] bg-[var(--gov-primary)]" />
