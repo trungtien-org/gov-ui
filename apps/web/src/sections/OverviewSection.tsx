@@ -5,6 +5,7 @@ import {
   CodeBlock,
   DescriptionList,
   EmptyState,
+  ErrorSummary,
   GOV_ICON_NAMES,
   GOV_THEMES,
   GOV_THEME_META,
@@ -13,6 +14,7 @@ import {
   Progress,
   StatusDot,
   useGov,
+  type AppointmentBookingState,
   type GovTheme,
 } from "@trungtien-org/gov-ui";
 import { ALL_SHOWCASE_ITEMS } from "../data/showcase-catalog";
@@ -308,6 +310,9 @@ export function OverviewSection({
   const { theme, setTheme, mode } = useGov();
   const [query, setQuery] = React.useState("");
   const [selectedId, setSelectedId] = React.useState<string>(SAMPLE_PROCEDURES[0].id);
+  const [bookingByProc, setBookingByProc] = React.useState<
+    Record<string, AppointmentBookingState | "cancelled" | null>
+  >({});
   const vi = locale === "vi";
   const t = COPY[locale];
 
@@ -324,6 +329,105 @@ export function OverviewSection({
 
   const activeProc =
     filteredProcedures.find((p) => p.id === selectedId) ?? filteredProcedures[0] ?? SAMPLE_PROCEDURES[0];
+
+  const defaultNote = vi ? "Nhận 01 bản sao mẫu" : "Collect 1 sample copy";
+  const [sampleCode, setSampleCode] = React.useState(activeProc.code);
+  const [sampleNote, setSampleNote] = React.useState(defaultNote);
+  const [intakeSubmitted, setIntakeSubmitted] = React.useState(false);
+  const [intakeVerified, setIntakeVerified] = React.useState(false);
+
+  React.useEffect(() => {
+    setSampleCode(activeProc.code);
+    setSampleNote(vi ? "Nhận 01 bản sao mẫu" : "Collect 1 sample copy");
+    setIntakeSubmitted(false);
+    setIntakeVerified(false);
+  }, [activeProc.id, activeProc.code, vi]);
+
+  const codeValid = /^[A-Z]{2}-\d{3}$/.test(sampleCode.trim().toUpperCase());
+  const noteValid = sampleNote.trim().length >= 4;
+  const intakeErrors = intakeSubmitted
+    ? [
+        ...(!codeValid
+          ? [
+              {
+                id: "sample-case-code",
+                message: vi
+                  ? `Nhập mã hồ sơ mẫu đúng dạng AA-000 (VD: ${activeProc.code})`
+                  : `Enter a sample code matching AA-000 (e.g. ${activeProc.code})`,
+              },
+            ]
+          : []),
+        ...(!noteValid
+          ? [
+              {
+                id: "sample-case-note",
+                message: vi
+                  ? "Nhập ghi chú mẫu tối thiểu 4 ký tự (không nhập thông tin cá nhân thật)"
+                  : "Enter a sample note of at least 4 characters (no real personal info)",
+              },
+            ]
+          : []),
+      ]
+    : [];
+
+  const handleValidateIntake = (event: React.FormEvent) => {
+    event.preventDefault();
+    setIntakeSubmitted(true);
+    setIntakeVerified(codeValid && noteValid);
+  };
+
+  const resetIntake = () => {
+    setSampleCode(activeProc.code);
+    setSampleNote(defaultNote);
+    setIntakeSubmitted(false);
+    setIntakeVerified(false);
+  };
+
+  const bookingState = bookingByProc[activeProc.id] ?? null;
+  const isConfirmedBooking = Boolean(bookingState && bookingState !== "cancelled" && bookingState.confirmed);
+  const isChangingBooking = Boolean(bookingState && bookingState !== "cancelled" && !bookingState.confirmed);
+  const isCancelledBooking = bookingState === "cancelled";
+
+  const liveProgress = isConfirmedBooking ? 100 : intakeVerified ? Math.min(90, activeProc.progress + 10) : activeProc.progress;
+  const liveDotStatus = isConfirmedBooking
+    ? "completed"
+    : isCancelledBooking
+      ? "supplement"
+      : activeProc.dotStatus;
+  const liveStatusLabel = isConfirmedBooking && bookingState && bookingState !== "cancelled"
+    ? vi
+      ? `Đã giữ lịch mẫu ${bookingState.time}`
+      : `Sample slot held: ${bookingState.time}`
+    : isChangingBooking && bookingState && bookingState !== "cancelled"
+      ? vi
+        ? `Đang chọn giờ ${bookingState.time} (chưa xác nhận)`
+        : `Selecting ${bookingState.time} (unconfirmed)`
+      : isCancelledBooking
+        ? vi
+          ? "Đã hủy lịch hẹn mẫu"
+          : "Sample booking cancelled"
+        : intakeVerified
+          ? vi
+            ? `Phiếu mẫu ${sampleCode.trim().toUpperCase()} hợp lệ`
+            : `Sample slip ${sampleCode.trim().toUpperCase()} valid`
+          : vi
+            ? activeProc.statusLabelVi
+            : activeProc.statusLabelEn;
+  const liveStepHint = isConfirmedBooking && bookingState && bookingState !== "cancelled"
+    ? vi
+      ? `Đã cập nhật trạng thái cục bộ: giữ lịch mẫu ${bookingState.time} · ${bookingState.date} tại ${activeProc.counterVi} cho mã ${sampleCode.trim().toUpperCase()}.`
+      : `Local status updated: sample visit reserved at ${bookingState.time} · ${bookingState.date} (${activeProc.counterEn}) for ${sampleCode.trim().toUpperCase()}.`
+    : isCancelledBooking
+      ? vi
+        ? "Lịch hẹn mẫu đã hủy ở trạng thái cục bộ; bạn có thể chọn lại khung giờ mới bên cạnh."
+        : "Sample appointment cancelled locally; pick a new slot beside to reschedule."
+      : intakeVerified
+        ? vi
+          ? `Phiếu đối chiếu mẫu ${sampleCode.trim().toUpperCase()} đã hợp lệ (“${sampleNote.trim()}”). Chọn giờ bên cạnh để giữ lịch mẫu.`
+          : `Sample slip ${sampleCode.trim().toUpperCase()} validated (“${sampleNote.trim()}”). Pick a time slot beside to confirm.`
+        : vi
+          ? activeProc.stepHintVi
+          : activeProc.stepHintEn;
 
   const docLink = (path: string, label: string) => (
     <a
@@ -477,8 +581,8 @@ export function OverviewSection({
                       </p>
                     </div>
                     <StatusDot
-                      status={activeProc.dotStatus}
-                      label={vi ? activeProc.statusLabelVi : activeProc.statusLabelEn}
+                      status={liveDotStatus}
+                      label={liveStatusLabel}
                       className="shrink-0 mt-0.5"
                     />
                   </div>
@@ -528,11 +632,11 @@ export function OverviewSection({
 
                     <div className="border-t border-[var(--gov-border)] pt-3.5 space-y-2">
                       <Progress
-                        value={activeProc.progress}
-                        label={vi ? `Trạng thái hồ sơ mẫu ${activeProc.code}` : `Sample dossier ${activeProc.code}`}
+                        value={liveProgress}
+                        label={vi ? `Trạng thái hồ sơ mẫu ${sampleCode.trim().toUpperCase() || activeProc.code}` : `Sample dossier ${sampleCode.trim().toUpperCase() || activeProc.code}`}
                       />
-                      <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                        {vi ? activeProc.stepHintVi : activeProc.stepHintEn}
+                      <p role="status" aria-live="polite" className="text-xs text-[var(--gov-muted)] leading-relaxed">
+                        {liveStepHint}
                       </p>
                     </div>
                   </div>
@@ -546,9 +650,88 @@ export function OverviewSection({
                       counterLabel={vi ? activeProc.counterVi : activeProc.counterEn}
                       dateLabel={activeProc.dateLabel}
                       slots={activeProc.slots}
+                      onStateChange={(next) =>
+                        setBookingByProc((prev) => ({
+                          ...prev,
+                          [activeProc.id]: next === null ? "cancelled" : next,
+                        }))
+                      }
                     />
                   </div>
                 </div>
+
+                {/* Fictional Sample Intake Validation (Validate -> ErrorSummary focus -> Fix -> Update status) */}
+                <form
+                  id="sample-intake-form"
+                  onSubmit={handleValidateIntake}
+                  noValidate
+                  className="border-t border-[var(--gov-border)] pt-4 space-y-3"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 className="text-sm font-semibold text-[var(--gov-text)]">
+                      {vi
+                        ? "Kiểm tra phiếu đối chiếu mẫu (dữ liệu giả định)"
+                        : "Verify sample intake slip (fictional data only)"}
+                    </h4>
+                    <span className="text-xs text-[var(--gov-muted)]">
+                      {vi ? "Chạy cục bộ, không nhập CCCD/SĐT thật" : "Local demo only, no real personal info"}
+                    </span>
+                  </div>
+
+                  {intakeErrors.length > 0 && (
+                    <ErrorSummary
+                      title={vi ? "Cần sửa thông tin phiếu mẫu" : "Fix sample intake details"}
+                      errors={intakeErrors}
+                    />
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)_auto] gap-3 items-end">
+                    <div className="space-y-1 min-w-0">
+                      <label htmlFor="sample-case-code" className="block text-xs font-medium text-[var(--gov-text)]">
+                        {vi ? "Mã hồ sơ mẫu" : "Sample dossier code"}
+                      </label>
+                      <Input
+                        id="sample-case-code"
+                        value={sampleCode}
+                        aria-invalid={intakeSubmitted && !codeValid}
+                        onChange={(e) => {
+                          setSampleCode(e.target.value);
+                          setIntakeVerified(false);
+                        }}
+                        placeholder={activeProc.code}
+                        className="font-mono gov-tabular min-h-[44px]"
+                      />
+                    </div>
+
+                    <div className="space-y-1 min-w-0">
+                      <label htmlFor="sample-case-note" className="block text-xs font-medium text-[var(--gov-text)]">
+                        {vi ? "Ghi chú quầy mẫu" : "Sample counter note"}
+                      </label>
+                      <Input
+                        id="sample-case-note"
+                        value={sampleNote}
+                        aria-invalid={intakeSubmitted && !noteValid}
+                        onChange={(e) => {
+                          setSampleNote(e.target.value);
+                          setIntakeVerified(false);
+                        }}
+                        placeholder={defaultNote}
+                        className="min-h-[44px]"
+                      />
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button type="submit" variant="outline" className="min-h-[44px]">
+                        {vi ? "Kiểm tra phiếu mẫu" : "Validate slip"}
+                      </Button>
+                      {(intakeSubmitted || sampleCode !== activeProc.code || sampleNote !== defaultNote) && (
+                        <Button type="button" variant="ghost" className="min-h-[44px]" onClick={resetIntake}>
+                          {vi ? "Đặt lại" : "Reset"}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </form>
 
                 {/* Direct documentation links for the live components shown above */}
                 <div className="pt-2 border-t border-[var(--gov-border)] flex flex-wrap items-center gap-x-5 gap-y-1">

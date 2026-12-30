@@ -89,6 +89,321 @@ import {
 } from "@trungtien-org/gov-ui";
 import type { ShowcaseEntry } from "./types";
 
+function AlertDialogDemo() {
+  const [revoked, setRevoked] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-xs">
+      {revoked ? (
+        <>
+          <span role="status" className="font-semibold text-[var(--gov-danger-fg)]">
+            Đã thu hồi văn bản mẫu 428/QĐ-MHU (trạng thái cục bộ).
+          </span>
+          <Button variant="outline" size="sm" onClick={() => setRevoked(false)}>
+            Khôi phục mẫu
+          </Button>
+        </>
+      ) : (
+        <AlertDialog
+          trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
+          title="Xác nhận thu hồi văn bản 428/QĐ-MHU?"
+          description="Thao tác này sẽ ghi nhận vào Nhật ký Văn thư mẫu (chỉ lưu cục bộ)."
+          confirmLabel="Xác nhận thu hồi"
+          onConfirm={() => setRevoked(true)}
+        />
+      )}
+    </div>
+  );
+}
+
+function AnnouncementBarDemo() {
+  const [showGuide, setShowGuide] = React.useState(false);
+  const [resetKey, setResetKey] = React.useState(0);
+  return (
+    <div className="space-y-2">
+      <AnnouncementBar
+        key={resetKey}
+        tag="THÔNG BÁO"
+        message="Đã tích hợp Định danh điện tử (SSO Mẫu) cho 100% thủ tục hành chính mức độ 4 (Minh họa UI)."
+        actionLabel={showGuide ? "Ẩn hướng dẫn" : "Xem hướng dẫn"}
+        onAction={() => setShowGuide((v) => !v)}
+        dismissible
+      />
+      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--gov-muted)] px-1">
+        {showGuide && (
+          <p role="status">
+            Hướng dẫn mẫu: Đăng nhập tài khoản SSO giả định tại mục VneidSsoAuthCard, không nhập thông tin thật.
+          </p>
+        )}
+        <button
+          type="button"
+          className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+          onClick={() => setResetKey((k) => k + 1)}
+        >
+          Hiện lại thông báo
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function BreadcrumbDemo() {
+  const levels = ["Cổng DVC", "Giáo dục & Đào tạo", "Cấp bản sao văn bằng"];
+  const [depth, setDepth] = React.useState(3);
+  return (
+    <div className="space-y-2">
+      <Breadcrumb
+        items={levels.slice(0, depth).map((label, idx) =>
+          idx < depth - 1 ? { label, onClick: () => setDepth(idx + 1) } : { label },
+        )}
+      />
+      <div className="flex items-center gap-3 text-xs text-[var(--gov-muted)]">
+        <span role="status">Đang ở cấp {depth}: {levels[depth - 1]}</span>
+        {depth < levels.length && (
+          <button
+            type="button"
+            className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+            onClick={() => setDepth(levels.length)}
+          >
+            Trở lại cấp chi tiết
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ButtonCatalogDemo() {
+  const [last, setLast] = React.useState<string>("");
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" size="sm" onClick={() => setLast("Đã gửi hồ sơ mẫu (cục bộ)")}>
+          Nộp hồ sơ
+        </Button>
+        <Button variant="secondary" size="sm" onClick={() => setLast("Đã lưu bản nháp mẫu")}>
+          Lưu nháp
+        </Button>
+        <Button variant="outline" size="sm" onClick={() => setLast("Đã mở biểu mẫu hướng dẫn")}>
+          Tải biểu mẫu
+        </Button>
+        <Button variant="danger" size="sm" onClick={() => setLast("Đã hủy thao tác mẫu")}>
+          Hủy bỏ
+        </Button>
+      </div>
+      {last && (
+        <div role="status" className="flex items-center gap-3 text-xs text-[var(--gov-muted)]">
+          <span>{last}</span>
+          <button
+            type="button"
+            className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+            onClick={() => setLast("")}
+          >
+            Đặt lại
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CommandMenuDemo() {
+  const [picked, setPicked] = React.useState<string | null>(null);
+  return (
+    <div className="space-y-2">
+      <CommandMenu
+        items={[
+          { id: "1", group: "Dịch vụ công", label: "Cấp bản sao bằng tốt nghiệp", shortcut: "DVC4", onSelect: () => setPicked("Cấp bản sao bằng tốt nghiệp (DVC4)") },
+          { id: "2", group: "Đào tạo", label: "Xem bảng điểm tích lũy GPA", shortcut: "SV", onSelect: () => setPicked("Xem bảng điểm tích lũy GPA (SV)") },
+          { id: "3", group: "Văn bản", label: "Soạn Quyết định Nghị định 30", shortcut: "NĐ30", onSelect: () => setPicked("Soạn Quyết định Nghị định 30 (NĐ30)") },
+        ]}
+      />
+      {picked && (
+        <p role="status" className="text-xs text-[var(--gov-muted)]">
+          Đã mở lệnh mẫu: <strong className="text-[var(--gov-text)]">{picked}</strong>
+        </p>
+      )}
+    </div>
+  );
+}
+
+function CountdownDemo() {
+  const [running, setRunning] = React.useState(false);
+  const [seed, setSeed] = React.useState(0);
+  return (
+    <div className="space-y-2.5">
+      <Countdown key={seed} seconds={5420} label="Hạn xử lý hồ sơ H29.26-004821" running={running} />
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant={running ? "secondary" : "primary"} onClick={() => setRunning((r) => !r)}>
+          {running ? "Tạm dừng" : "Chạy đếm ngược"}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => { setRunning(false); setSeed((s) => s + 1); }}>
+          Đặt lại
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function DropdownMenuDemo() {
+  const [chosen, setChosen] = React.useState<string | null>(null);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <DropdownMenu
+        trigger={<Button variant="outline" size="sm">Thao tác hồ sơ ▾</Button>}
+        items={[
+          { id: "print", label: "In phiếu hẹn A4", onSelect: () => setChosen("In phiếu hẹn A4") },
+          { id: "download", label: "Tải bản PDF ký số", onSelect: () => setChosen("Tải bản PDF ký số") },
+          { id: "cancel", label: "Rút hồ sơ", danger: true, onSelect: () => setChosen("Rút hồ sơ mẫu") },
+        ]}
+      />
+      {chosen && (
+        <span role="status" className="text-xs text-[var(--gov-muted)]">
+          Đã chọn: <strong className="text-[var(--gov-text)]">{chosen}</strong>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function HoldButtonDemo() {
+  const [confirmed, setConfirmed] = React.useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-xs">
+      {confirmed ? (
+        <>
+          <span role="status" className="font-semibold text-[var(--gov-danger-fg)]">
+            Đã xác nhận hủy hồ sơ mẫu sau khi giữ đủ 1,2 giây.
+          </span>
+          <Button size="sm" variant="outline" onClick={() => setConfirmed(false)}>
+            Đặt lại
+          </Button>
+        </>
+      ) : (
+        <HoldButton onConfirm={() => setConfirmed(true)}>Giữ 1,2 giây để hủy hồ sơ</HoldButton>
+      )}
+    </div>
+  );
+}
+
+function IconButtonDemo() {
+  const [active, setActive] = React.useState<"agency" | "university">("university");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="flex gap-2">
+        <IconButton
+          aria-label="Cơ quan nhà nước"
+          aria-pressed={active === "agency"}
+          variant={active === "agency" ? "primary" : "outline"}
+          onClick={() => setActive("agency")}
+        >
+          <GovBuildingIcon size={18} />
+        </IconButton>
+        <IconButton
+          aria-label="Trường đại học"
+          aria-pressed={active === "university"}
+          variant={active === "university" ? "primary" : "outline"}
+          onClick={() => setActive("university")}
+        >
+          <UniversityIcon size={18} />
+        </IconButton>
+      </div>
+      <span role="status" className="text-xs text-[var(--gov-muted)]">
+        Chế độ chọn: <strong className="text-[var(--gov-text)]">{active === "agency" ? "Cơ quan nhà nước" : "Trường đại học"}</strong>
+      </span>
+    </div>
+  );
+}
+
+function OtpInputDemo() {
+  const [code, setCode] = React.useState("482910");
+  return (
+    <div className="space-y-2.5">
+      <OtpInput length={6} value={code} onChange={setCode} />
+      <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--gov-muted)]">
+        <span role="status" className="gov-tabular">
+          {code.length === 6 ? `Mã OTP mẫu đủ 6 số: ${code}` : `Đã nhập ${code.length}/6 chữ số`}
+        </span>
+        <button
+          type="button"
+          className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+          onClick={() => setCode("")}
+        >
+          Xóa
+        </button>
+        <button
+          type="button"
+          className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+          onClick={() => setCode("482910")}
+        >
+          Đặt lại mẫu
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const [visible, setVisible] = React.useState(true);
+  const [variant, setVariant] = React.useState<"success" | "warning">("success");
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={() => { setVariant("success"); setVisible(true); }}>
+          Hiện thông báo thành công
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => { setVariant("warning"); setVisible(true); }}>
+          Hiện cảnh báo bổ sung
+        </Button>
+      </div>
+      {visible && (
+        <Toast
+          variant={variant}
+          title={variant === "success" ? "Đã tiếp nhận hồ sơ H29.26-004821" : "Cần bổ sung giấy tờ hồ sơ H29.26-004905"}
+          description={
+            variant === "success"
+              ? "Phiếu hẹn điện tử mẫu đã tạo cục bộ."
+              : "Bổ sung bản scan thuyết minh trước 17:00 ngày 05/01/2027 (dữ liệu mẫu)."
+          }
+          onDismiss={() => setVisible(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function EmptyStateDemo() {
+  const [created, setCreated] = React.useState(false);
+  const [showGuide, setShowGuide] = React.useState(false);
+  if (created) {
+    return (
+      <div className="space-y-2 text-xs">
+        <div role="status" className="font-semibold text-[var(--gov-text)]">
+          Đã tạo hồ sơ mẫu HS-2026-000199 (chỉ lưu cục bộ trong phiên).
+        </div>
+        <Button size="sm" variant="outline" onClick={() => setCreated(false)}>
+          Xóa để xem lại trạng thái trống
+        </Button>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-2">
+      <EmptyState
+        compact
+        title="Chưa có hồ sơ nào trong học kỳ này"
+        description="Khi sinh viên MHU-2026-001 gửi đề nghị xác nhận hoặc bản sao bảng điểm, hồ sơ sẽ hiển thị ngay tại đây."
+        action={<Button size="sm" onClick={() => setCreated(true)}>Tạo hồ sơ mẫu</Button>}
+        secondaryAction={<Button size="sm" variant="outline" onClick={() => setShowGuide((g) => !g)}>{showGuide ? "Ẩn hướng dẫn" : "Xem hướng dẫn"}</Button>}
+      />
+      {showGuide && (
+        <p role="status" className="text-xs text-[var(--gov-muted)]">
+          Nhấn “Tạo hồ sơ mẫu” để xem cách danh sách chuyển từ trạng thái trống sang có bản ghi cục bộ.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function PaginationDemo() {
   const [page, setPage] = React.useState(2);
   return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
@@ -235,14 +550,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Modal confirmation dialog for critical public-sector actions.",
     kind: "ui",
     code: `<AlertDialog trigger={<Button variant="danger">Thu hồi văn bản</Button>} title="Xác nhận thu hồi" description="..." />`,
-    render: () => (
-      <AlertDialog
-        trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
-        title="Xác nhận thu hồi văn bản 428/QĐ-MHU?"
-        description="Thao tác này sẽ ghi nhận vào Nhật ký Văn thư và thông báo tới tất cả đơn vị đã nhận văn bản."
-        confirmLabel="Xác nhận thu hồi"
-      />
-    ),
+    render: () => <AlertDialogDemo />,
   },
   {
     slug: "animated-number",
@@ -271,14 +579,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Dismissible institutional announcement banner.",
     kind: "ui",
     code: `<AnnouncementBar tag="KHẨN" message="Mở cổng đăng ký học phần HKII 2026–2027." />`,
-    render: () => (
-      <AnnouncementBar
-        tag="THÔNG BÁO"
-        message="Đã tích hợp Định danh điện tử (SSO Mẫu) cho 100% thủ tục hành chính mức độ 4 (Minh họa UI)."
-        actionLabel="Xem hướng dẫn"
-        dismissible={false}
-      />
-    ),
+    render: () => <AnnouncementBarDemo />,
   },
   {
     slug: "avatar",
@@ -328,15 +629,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Accessible hierarchical breadcrumb trail.",
     kind: "ui",
     code: `<Breadcrumb items={[{ label: "Trang chủ", href: "#" }, { label: "Thủ tục hành chính" }]} />`,
-    render: () => (
-      <Breadcrumb
-        items={[
-          { label: "Cổng DVC", href: "#top" },
-          { label: "Giáo dục & Đào tạo", href: "#top" },
-          { label: "Cấp bản sao văn bằng" },
-        ]}
-      />
-    ),
+    render: () => <BreadcrumbDemo />,
   },
   {
     slug: "button",
@@ -348,14 +641,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Submit a form, save a draft or confirm an action.",
     kind: "ui",
     code: `<Button variant="primary">Nộp hồ sơ trực tuyến</Button>`,
-    render: () => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="primary" size="sm">Nộp hồ sơ</Button>
-        <Button variant="secondary" size="sm">Lưu nháp</Button>
-        <Button variant="outline" size="sm">Tải biểu mẫu</Button>
-        <Button variant="danger" size="sm">Hủy bỏ</Button>
-      </div>
-    ),
+    render: () => <ButtonCatalogDemo />,
   },
   {
     slug: "calendar",
@@ -496,15 +782,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Keyboard-first quick search palette.",
     kind: "ui",
     code: `<CommandMenu items={[{ id: "1", group: "Thủ tục", label: "Cấp bản sao văn bằng" }]} />`,
-    render: () => (
-      <CommandMenu
-        items={[
-          { id: "1", group: "Dịch vụ công", label: "Cấp bản sao bằng tốt nghiệp", shortcut: "DVC4" },
-          { id: "2", group: "Đào tạo", label: "Xem bảng điểm tích lũy GPA", shortcut: "SV" },
-          { id: "3", group: "Văn bản", label: "Soạn Quyết định Nghị định 30", shortcut: "NĐ30" },
-        ]}
-      />
-    ),
+    render: () => <CommandMenuDemo />,
   },
   {
     slug: "context-menu",
@@ -540,7 +818,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Tabular SLA and deadline countdown timer.",
     kind: "ui",
     code: `<Countdown seconds={5420} label="Hạn giải quyết hồ sơ SLA" />`,
-    render: () => <Countdown seconds={5420} label="Hạn xử lý hồ sơ H29.26-004821" running={false} />,
+    render: () => <CountdownDemo />,
   },
   {
     slug: "date-picker",
@@ -606,16 +884,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Accessible dropdown menu built on @base-ui/react.",
     kind: "ui",
     code: `<DropdownMenu trigger={<Button>Thao tác ▾</Button>} items={[{ id: "1", label: "In A4" }]} />`,
-    render: () => (
-      <DropdownMenu
-        trigger={<Button variant="outline" size="sm">Thao tác hồ sơ ▾</Button>}
-        items={[
-          { id: "print", label: "In phiếu hẹn A4" },
-          { id: "download", label: "Tải bản PDF ký số" },
-          { id: "cancel", label: "Rút hồ sơ", danger: true },
-        ]}
-      />
-    ),
+    render: () => <DropdownMenuDemo />,
   },
   {
     slug: "error-summary",
@@ -674,7 +943,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Press-and-hold confirmation button preventing accidental destructive actions.",
     kind: "ui",
     code: `<HoldButton onConfirm={() => revoke()}>Giữ để thu hồi chứng thư</HoldButton>`,
-    render: () => <HoldButton onConfirm={() => {}}>Giữ 1,2 giây để hủy hồ sơ</HoldButton>,
+    render: () => <HoldButtonDemo />,
   },
   {
     slug: "hover-card",
@@ -706,12 +975,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Accessible square icon button requiring aria-label.",
     kind: "ui",
     code: `<IconButton aria-label="Cơ quan"><GovBuildingIcon size={18} /></IconButton>`,
-    render: () => (
-      <div className="flex gap-2">
-        <IconButton aria-label="Cơ quan nhà nước"><GovBuildingIcon size={18} /></IconButton>
-        <IconButton aria-label="Trường đại học" variant="primary"><UniversityIcon size={18} /></IconButton>
-      </div>
-    ),
+    render: () => <IconButtonDemo />,
   },
   {
     slug: "input",
@@ -782,7 +1046,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "6-digit SMS/SSO OTP input with paste and keyboard navigation.",
     kind: "ui",
     code: `<OtpInput length={6} value="482910" />`,
-    render: () => <OtpInput length={6} value="482910" />,
+    render: () => <OtpInputDemo />,
   },
   {
     slug: "pagination",
@@ -1107,13 +1371,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Accessible live-region notification toast.",
     kind: "ui",
     code: `<Toast variant="success" title="Đã tiếp nhận hồ sơ H29.26-004821" />`,
-    render: () => (
-      <Toast
-        variant="success"
-        title="Đã tiếp nhận hồ sơ H29.26-004821"
-        description="Phiếu hẹn điện tử đã gửi về ứng dụng Định danh điện tử (SSO Mẫu)."
-      />
-    ),
+    render: () => <ToastDemo />,
   },
   {
     slug: "toggle-group",
@@ -1423,15 +1681,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Standard institutional empty state with role='status' for zero-dossier queues or empty course searches.",
     kind: "ui",
     code: `<EmptyState title="Chưa có hồ sơ trực tuyến nào" description="Nộp hồ sơ mới trên dvc-mau.example.vn để theo dõi tiến độ." />`,
-    render: () => (
-      <EmptyState
-        compact
-        title="Chưa có hồ sơ nào trong học kỳ này"
-        description="Khi sinh viên MHU-2026-001 gửi đề nghị xác nhận hoặc bản sao bảng điểm, hồ sơ sẽ hiển thị ngay tại đây."
-        action={<Button size="sm">Tạo hồ sơ mẫu</Button>}
-        secondaryAction={<Button size="sm" variant="outline">Xem hướng dẫn</Button>}
-      />
-    ),
+    render: () => <EmptyStateDemo />,
   },
   {
     slug: "split-pane",

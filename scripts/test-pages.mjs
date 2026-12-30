@@ -39,11 +39,24 @@ try {
   await page.getByText(/Quầy mẫu 04/).first().waitFor();
   await page.getByRole('button', { name: 'Xóa lọc' }).click();
   await page.getByRole('button', { name: /HS-042/ }).click();
+  // Validate fictional intake error -> focus -> fix -> book -> change -> cancel
+  await page.locator('#sample-case-code').fill('bad');
+  await page.getByRole('button', { name: 'Kiểm tra phiếu mẫu' }).click();
+  await page.getByText(/Nhập mã hồ sơ mẫu đúng dạng/).click();
+  assert.ok(await page.locator('#sample-case-code').evaluate(el => el === document.activeElement));
+  await page.locator('#sample-case-code').fill('HS-042');
+  await page.getByRole('button', { name: 'Kiểm tra phiếu mẫu' }).click();
+  await page.getByText(/Phiếu mẫu HS-042 hợp lệ/).first().waitFor();
   await page.getByRole('radio', { name: '08:30' }).check();
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();
   await page.getByText(/Lịch mẫu: 08:30/).waitFor();
+  await page.getByText(/Đã giữ lịch mẫu 08:30/).first().waitFor();
   await page.getByText('Đổi giờ', { exact: true }).click();
   assert.ok(await page.getByRole('radio', { name: /09:00/ }).isDisabled());
+  await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();
+  await page.getByRole('button', { name: 'Hủy lịch mẫu' }).click();
+  await page.getByText(/Đã hủy lịch mẫu/).first().waitFor();
+  assert.ok(await page.getByRole('radio', { name: '08:30' }).evaluate(el => el === document.activeElement));
   await page.getByRole('button', { name: 'Thành phần UI' }).click();
   const search = page.getByPlaceholder(/Tìm theo tên/);
   const first = page.locator('main article h2 a').first();

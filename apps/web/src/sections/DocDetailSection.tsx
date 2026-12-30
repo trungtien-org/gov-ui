@@ -1,5 +1,14 @@
 import * as React from "react";
-import { AppointmentBooking, Button, CodeBlock, type ButtonProps } from "@trungtien-org/gov-ui";
+import {
+  Alert,
+  AppointmentBooking,
+  Badge,
+  Button,
+  CodeBlock,
+  Input,
+  Progress,
+  type ButtonProps,
+} from "@trungtien-org/gov-ui";
 import { ALL_SHOWCASE_ITEMS } from "../data/showcase-catalog";
 import { COPY, type Locale } from "../i18n";
 import { buildHref } from "../router";
@@ -15,6 +24,11 @@ const parents = { ui: "components", block: "blocks", studio: "studios", template
 export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSectionProps) {
   const [state, setState] = React.useState("ready");
   const [variant, setVariant] = React.useState<NonNullable<ButtonProps["variant"]>>("primary");
+  const [alertTone, setAlertTone] = React.useState<"info" | "warning" | "success" | "danger">("warning");
+  const [badgeTone, setBadgeTone] = React.useState<"primary" | "info" | "success" | "warning" | "danger">("primary");
+  const [progressVal, setProgressVal] = React.useState(75);
+  const [inputState, setInputState] = React.useState<"default" | "invalid" | "disabled">("default");
+  const [inputValue, setInputValue] = React.useState("HS-042");
   const [submitted, setSubmitted] = React.useState(false);
 
   const index = ALL_SHOWCASE_ITEMS.findIndex((item) => item.slug === slug);
@@ -26,7 +40,11 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
   const t = COPY[locale];
   const registry = `https://trungtien-org.github.io/gov-ui/r/${slug}.json`;
 
-  const link = (path: string, text: string, className = "text-[var(--gov-link)] hover:underline underline-offset-4") => (
+  const link = (
+    path: string,
+    text: string,
+    className = "text-[var(--gov-link)] hover:underline underline-offset-4",
+  ) => (
     <a
       className={className}
       href={buildHref(path)}
@@ -42,6 +60,31 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
 
   const isButton = slug === "button";
   const isBooking = slug === "appointment-booking";
+  const isAlert = slug === "alert";
+  const isBadge = slug === "badge";
+  const isProgress = slug === "progress";
+  const isInput = slug === "input";
+  const hasPlaygroundControls = isButton || isBooking || isAlert || isBadge || isProgress || isInput;
+
+  const isDirty =
+    (isButton && (state !== "ready" || variant !== "primary" || submitted)) ||
+    (isBooking && state !== "ready") ||
+    (isAlert && alertTone !== "warning") ||
+    (isBadge && badgeTone !== "primary") ||
+    (isProgress && progressVal !== 75) ||
+    (isInput && (inputState !== "default" || inputValue !== "HS-042"));
+
+  const resetPlayground = () => {
+    setState("ready");
+    setVariant("primary");
+    setAlertTone("warning");
+    setBadgeTone("primary");
+    setProgressVal(75);
+    setInputState("default");
+    setInputValue("HS-042");
+    setSubmitted(false);
+  };
+
   const label = vi ? "Nộp hồ sơ" : "Submit application";
   const states = [
     ["ready", vi ? "Mặc định" : "Default"],
@@ -65,7 +108,15 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
     ? `<Button${variantAttr}${state === "ready" ? "" : ` ${state}`}>${label}</Button>`
     : isBooking
       ? `<AppointmentBooking locale="${locale}"${state === "empty" ? " slots={[]}" : ""} />`
-      : entry.code;
+      : isAlert
+        ? `<Alert variant="${alertTone}" title="${vi ? "Thông báo mẫu" : "Sample notice"}">\n  ${vi ? "Nội dung hướng dẫn mẫu tại quầy Một cửa." : "Sample counter guidance message."}\n</Alert>`
+        : isBadge
+          ? `<Badge variant="${badgeTone}">${vi ? "Trạng thái mẫu" : "Sample status"}</Badge>`
+          : isProgress
+            ? `<Progress value={${progressVal}} label="${vi ? "Tiến độ xử lý hồ sơ mẫu" : "Sample dossier progress"}" />`
+            : isInput
+              ? `<Input value="${inputValue}"${inputState === "invalid" ? " aria-invalid" : ""}${inputState === "disabled" ? " disabled" : ""} />`
+              : entry.code;
 
   const copy = { copyLabel: t.copyCli, copiedLabel: t.copied, wrap: true };
 
@@ -119,7 +170,7 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
             {vi ? "Thử trực tiếp với dữ liệu mẫu" : "Interactive sample playground"}
           </h2>
 
-          {(isButton || isBooking) && (
+          {hasPlaygroundControls && (
             <div className="flex flex-wrap items-center gap-3 text-sm">
               {isButton && (
                 <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
@@ -140,23 +191,98 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
                   </select>
                 </label>
               )}
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
-                <span>{vi ? "Trạng thái" : "State"}</span>
-                <select
-                  className="min-h-[36px] px-2.5 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] text-xs font-medium"
-                  value={state}
-                  onChange={(event) => {
-                    setState(event.target.value);
-                    setSubmitted(false);
-                  }}
-                >
-                  {states.map(([value, name]) => (
-                    <option key={value} value={value}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+
+              {(isButton || isBooking) && (
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
+                  <span>{vi ? "Trạng thái" : "State"}</span>
+                  <select
+                    className="min-h-[36px] px-2.5 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] text-xs font-medium"
+                    value={state}
+                    onChange={(event) => {
+                      setState(event.target.value);
+                      setSubmitted(false);
+                    }}
+                  >
+                    {states.map(([value, name]) => (
+                      <option key={value} value={value}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              {isAlert && (
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
+                  <span>{vi ? "Mức độ" : "Variant"}</span>
+                  <select
+                    className="min-h-[36px] px-2.5 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] text-xs font-medium"
+                    value={alertTone}
+                    onChange={(e) => setAlertTone(e.target.value as "info" | "warning" | "success" | "danger")}
+                  >
+                    <option value="info">Info</option>
+                    <option value="warning">Warning</option>
+                    <option value="success">Success</option>
+                    <option value="danger">Danger</option>
+                  </select>
+                </label>
+              )}
+
+              {isBadge && (
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
+                  <span>{vi ? "Màu nhãn" : "Variant"}</span>
+                  <select
+                    className="min-h-[36px] px-2.5 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] text-xs font-medium"
+                    value={badgeTone}
+                    onChange={(e) =>
+                      setBadgeTone(e.target.value as "primary" | "info" | "success" | "warning" | "danger")
+                    }
+                  >
+                    <option value="primary">Primary</option>
+                    <option value="info">Info</option>
+                    <option value="success">Success</option>
+                    <option value="warning">Warning</option>
+                    <option value="danger">Danger</option>
+                  </select>
+                </label>
+              )}
+
+              {isProgress && (
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
+                  <span>{vi ? "Giá trị" : "Value"}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={5}
+                    value={progressVal}
+                    onChange={(e) => setProgressVal(Number(e.target.value))}
+                    className="accent-[var(--gov-primary)]"
+                  />
+                  <span className="font-mono gov-tabular text-[var(--gov-text)]">{progressVal}%</span>
+                </label>
+              )}
+
+              {isInput && (
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-[var(--gov-muted)]">
+                  <span>{vi ? "Trạng thái" : "State"}</span>
+                  <select
+                    className="min-h-[36px] px-2.5 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] text-xs font-medium"
+                    value={inputState}
+                    onChange={(e) => setInputState(e.target.value as "default" | "invalid" | "disabled")}
+                  >
+                    <option value="default">{vi ? "Mặc định" : "Default"}</option>
+                    <option value="invalid">{vi ? "Lỗi (aria-invalid)" : "Invalid"}</option>
+                    <option value="disabled">{vi ? "Vô hiệu hóa" : "Disabled"}</option>
+                  </select>
+                </label>
+              )}
+
+              {isDirty && (
+                <Button size="sm" variant="ghost" onClick={resetPlayground}>
+                  {vi ? "Đặt lại" : "Reset"}
+                </Button>
+              )}
             </div>
           )}
         </div>
@@ -179,6 +305,31 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
             </div>
           ) : isBooking ? (
             <AppointmentBooking key={state} locale={locale} slots={state === "empty" ? [] : undefined} />
+          ) : isAlert ? (
+            <Alert variant={alertTone} title={vi ? "Thông báo mẫu" : "Sample notice"}>
+              {vi
+                ? "Bộ phận Một cửa tiếp nhận trực tuyến 24/7; dữ liệu trên trang chỉ mang tính minh họa."
+                : "One-stop desk sample notice — all data shown is local and fictional."}
+            </Alert>
+          ) : isBadge ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant={badgeTone}>{vi ? "Trạng thái mẫu" : "Sample status"}</Badge>
+            </div>
+          ) : isProgress ? (
+            <Progress value={progressVal} label={vi ? "Tiến độ xử lý hồ sơ mẫu" : "Sample dossier progress"} />
+          ) : isInput ? (
+            <div className="max-w-sm space-y-1.5">
+              <label htmlFor="playground-input" className="block text-sm font-medium">
+                {vi ? "Mã hồ sơ mẫu" : "Sample dossier code"}
+              </label>
+              <Input
+                id="playground-input"
+                value={inputValue}
+                disabled={inputState === "disabled"}
+                aria-invalid={inputState === "invalid"}
+                onChange={(e) => setInputValue(e.target.value)}
+              />
+            </div>
           ) : (
             entry.render(locale)
           )}
