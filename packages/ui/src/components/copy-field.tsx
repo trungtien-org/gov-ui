@@ -35,16 +35,16 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(value);
       setCopyState("copied");
       onCopied?.(value);
+      timerRef.current = window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setCopyState("error");
     }
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopyState("idle"), 2000);
   };
 
   return (
@@ -78,6 +78,11 @@ export function CopyField({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? `${copiedLabel}: ${value}` : copyState === "error" ? "Không thể sao chép vào bộ nhớ tạm" : ""}
       </span>
+      {copyState === "error" && (
+        <p className="text-[0.6875rem] text-[var(--gov-danger-fg)]">
+          Không thể sao chép tự động — hãy chọn mã phía trên để chép tay hoặc thử lại.
+        </p>
+      )}
       {hint && <p className="text-[0.6875rem] text-[var(--gov-muted)]">{hint}</p>}
     </div>
   );

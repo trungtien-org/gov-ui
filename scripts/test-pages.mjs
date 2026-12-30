@@ -50,15 +50,23 @@ try {
   await page.getByRole('radio', { name: '08:30' }).check();
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();
   await page.getByText(/Lịch mẫu: 08:30/).waitFor();
-  await page.getByText(/Đã giữ lịch mẫu 08:30/).first().waitFor();
+  await page.getByText(/Đã giữ lịch mẫu 08:30.*Mã hẹn: HS-042/).first().waitFor();
+  // Editing code after confirm must NOT silently mutate the confirmed booking's code
+  await page.locator('#sample-case-code').fill('HS-999');
+  await page.getByText(/Đã giữ lịch mẫu 08:30.*Mã hẹn: HS-042/).first().waitFor();
+  assert.equal(await page.getByText(/Mã hẹn: HS-999/).count(), 0);
   // Dossier progress must stay at factual sample 75%, not fake 100%
   assert.ok((await page.locator('#procedure-detail-panel').innerText()).includes('75%'));
-  // Switch A -> B: B must be unbooked (no state leakage)
+  // Switch A -> B: B must be unbooked (no state leakage on button, radio, or label)
   await page.locator('#proc-row-student-card').click();
   assert.ok(await page.getByRole('button', { name: 'Xác nhận giờ hẹn' }).isDisabled());
+  assert.equal(await page.getByRole('radio', { name: '10:00' }).isChecked(), false);
   await page.getByText(/Chưa đặt lịch hẹn mẫu/).first().waitFor();
-  // Return B -> A: A keeps confirmed 08:30 booking -> change -> cancel
+  // Return B -> A: A keeps confirmed 08:30 radio, button, and status -> change -> cancel
   await page.locator('#proc-row-diploma-copy').click();
+  assert.ok(await page.getByRole('radio', { name: '08:30' }).isChecked());
+  assert.ok(await page.getByRole('radio', { name: '08:30' }).isDisabled());
+  await page.getByText(/Đã giữ lịch mẫu 08:30.*Mã hẹn: HS-042/).first().waitFor();
   await page.getByText('Đổi giờ', { exact: true }).click();
   assert.ok(await page.getByRole('radio', { name: /09:00/ }).isDisabled());
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();

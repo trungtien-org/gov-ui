@@ -26,7 +26,14 @@ export function IconsSection({ locale }: { locale: Locale }) {
   const [cat, setCat] = React.useState<"all" | GovIconCategory>("all");
   const [copied, setCopied] = React.useState<string | null>(null);
   const [copyError, setCopyError] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
   const vi = locale === "vi";
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const filtered = GOV_ICON_NAMES.filter((name) => {
     const meta = GOV_ICON_META[name];
@@ -145,16 +152,16 @@ export function IconsSection({ locale }: { locale: Locale }) {
                 key={name}
                 type="button"
                 onClick={async () => {
+                  if (timerRef.current !== null) window.clearTimeout(timerRef.current);
                   try {
                     if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
                     await navigator.clipboard.writeText(`<${name} size={20} />`);
                     setCopyError(null);
                     setCopied(name);
-                    window.setTimeout(() => setCopied(null), 1500);
+                    timerRef.current = window.setTimeout(() => setCopied(null), 1500);
                   } catch {
                     setCopied(null);
                     setCopyError(name);
-                    window.setTimeout(() => setCopyError(null), 1800);
                   }
                 }}
                 className="min-h-[92px] p-3.5 border-r border-b border-[var(--gov-border)] flex flex-col items-center justify-center gap-2 text-center hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"

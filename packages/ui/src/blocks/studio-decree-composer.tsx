@@ -20,10 +20,31 @@ export interface DecreeComposerStudioProps {
 
 export function DecreeComposerStudio({ className }: DecreeComposerStudioProps) {
   const [doc, setDoc] = React.useState<OfficialDocumentData>(SAMPLE_DECREE_DOC);
-  const [copied, setCopied] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const update = <K extends keyof OfficialDocumentData>(key: K, val: OfficialDocumentData[K]) => {
     setDoc((prev) => ({ ...prev, [key]: val }));
+  };
+
+  const jsonPayload = React.useMemo(() => JSON.stringify(doc, null, 2), [doc]);
+
+  const handleCopyJson = async () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(jsonPayload);
+      setCopyState("copied");
+      timerRef.current = window.setTimeout(() => setCopyState("idle"), 1800);
+    } catch {
+      setCopyState("error");
+    }
   };
 
   return (
@@ -97,22 +118,22 @@ export function DecreeComposerStudio({ className }: DecreeComposerStudioProps) {
             >
               In bản A4 / PDF
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(JSON.stringify(doc, null, 2));
-                } catch {
-                  // ignore
-                }
-                setCopied(true);
-                window.setTimeout(() => setCopied(false), 1600);
-              }}
-            >
-              {copied ? "✓ Đã sao chép JSON" : "Sao chép JSON NĐ30"}
+            <Button variant="outline" size="sm" onClick={handleCopyJson}>
+              {copyState === "copied"
+                ? "✓ Đã sao chép JSON"
+                : copyState === "error"
+                  ? "Thử sao chép lại"
+                  : "Sao chép JSON NĐ30"}
             </Button>
           </div>
+          {copyState === "error" && (
+            <div role="status" className="space-y-1.5 text-xs text-[var(--gov-danger-fg)]">
+              <p>Không thể sao chép tự động vào bộ nhớ tạm. Chọn khối JSON bên dưới để sao chép tay:</p>
+              <pre className="max-h-28 overflow-auto rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-2 font-mono text-[0.6875rem] text-[var(--gov-text)] select-all">
+                {jsonPayload}
+              </pre>
+            </div>
+          )}
         </div>
       </section>
 

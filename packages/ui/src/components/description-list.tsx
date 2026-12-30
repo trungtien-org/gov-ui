@@ -51,20 +51,17 @@ export function DescriptionList({
   }, []);
 
   const handleCopy = async (key: string, text: string) => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setCopyError(false);
       setCopiedKey(key);
+      timerRef.current = window.setTimeout(() => setCopiedKey(null), 1800);
     } catch {
       setCopiedKey(null);
       setCopyError(true);
     }
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => {
-      setCopiedKey(null);
-      setCopyError(false);
-    }, 1800);
   };
 
   return (

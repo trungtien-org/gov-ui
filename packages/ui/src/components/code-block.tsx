@@ -24,17 +24,24 @@ export function CodeBlock({
   className,
 }: CodeBlockProps) {
   const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
   const copied = copyState === "copied";
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const handleCopy = async () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(code);
       setCopyState("copied");
-      window.setTimeout(() => setCopyState("idle"), 1800);
+      timerRef.current = window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
       setCopyState("error");
-      window.setTimeout(() => setCopyState("idle"), 2000);
     }
   };
 

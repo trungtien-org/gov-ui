@@ -54,6 +54,7 @@ interface SampleProcedure {
 interface ProcedureBookingState {
   time: string;
   confirmed: boolean;
+  bookedCode?: string;
 }
 
 interface ProcedureIntakeState {
@@ -400,7 +401,7 @@ function ProcedureCounterBooking({
 
       <p role="status" aria-atomic="true" className="text-xs text-[var(--gov-muted)] leading-relaxed">
         {booking?.confirmed
-          ? `${vi ? "Đã xác nhận. Lịch mẫu" : "Confirmed. Sample appointment"}: ${booking.time} · ${procedure.dateLabel}`
+          ? `${vi ? "Đã xác nhận. Lịch mẫu" : "Confirmed. Sample appointment"}: ${booking.time} · ${procedure.dateLabel}${booking.bookedCode ? ` (${vi ? "Mã hẹn" : "Booked code"}: ${booking.bookedCode})` : ""}`
           : cancelled
             ? vi
               ? "Đã hủy lịch mẫu. Chọn khung giờ khác nếu cần."
@@ -579,8 +580,8 @@ export function OverviewSection({
   const bookingStatusLabel =
     isConfirmedBooking && activeBooking && activeBooking !== "cancelled"
       ? vi
-        ? `Đã giữ lịch mẫu ${activeBooking.time} · ${activeProc.dateLabel}`
-        : `Sample slot held: ${activeBooking.time} · ${activeProc.dateLabel}`
+        ? `Đã giữ lịch mẫu ${activeBooking.time} · ${activeProc.dateLabel}${activeBooking.bookedCode ? ` (Mã hẹn: ${activeBooking.bookedCode})` : ""}`
+        : `Sample slot held: ${activeBooking.time} · ${activeProc.dateLabel}${activeBooking.bookedCode ? ` (Booked code: ${activeBooking.bookedCode})` : ""}`
       : isSelectingBooking && activeBooking && activeBooking !== "cancelled"
         ? vi
           ? `Đang chọn giờ ${activeBooking.time} (chưa xác nhận)`
@@ -892,9 +893,18 @@ export function OverviewSection({
                         setBookingByProc((prev) => {
                           const cur = prev[activeProc.id];
                           if (!cur || cur === "cancelled") return prev;
+                          const nextConfirmed = !cur.confirmed;
+                          const snapshotCode =
+                            currentIntake.verified && codeValid
+                              ? currentIntake.code.trim().toUpperCase()
+                              : activeProc.code;
                           return {
                             ...prev,
-                            [activeProc.id]: { ...cur, confirmed: !cur.confirmed },
+                            [activeProc.id]: {
+                              ...cur,
+                              confirmed: nextConfirmed,
+                              bookedCode: nextConfirmed ? snapshotCode : cur.bookedCode,
+                            },
                           };
                         })
                       }

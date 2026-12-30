@@ -112,19 +112,26 @@ const PROMPT_RECIPES = [
 export function SkillsMcpSection({ locale }: { locale: Locale }) {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
   const [failedId, setFailedId] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
   const vi = locale === "vi";
 
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const copyPrompt = async (id: string, text: string) => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setFailedId(null);
       setCopiedId(id);
-      window.setTimeout(() => setCopiedId(null), 1600);
+      timerRef.current = window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
       setCopiedId(null);
       setFailedId(id);
-      window.setTimeout(() => setFailedId(null), 2000);
     }
   };
 

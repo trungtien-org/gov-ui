@@ -32,7 +32,26 @@ export interface PromptLibraryProps {
 }
 
 export function PromptLibrary({ className }: PromptLibraryProps) {
-  const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [feedback, setFeedback] = React.useState<{ id: string; status: "copied" | "error" } | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopy = async (id: string, snippet: string) => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(snippet);
+      setFeedback({ id, status: "copied" });
+      timerRef.current = window.setTimeout(() => setFeedback(null), 1800);
+    } catch {
+      setFeedback({ id, status: "error" });
+    }
+  };
 
   return (
     <Card className={cn("w-full", className)}>
@@ -40,37 +59,44 @@ export function PromptLibrary({ className }: PromptLibraryProps) {
         <CardTitle>Kho Mẫu Công văn & Câu hỏi Tra cứu Chuẩn</CardTitle>
       </CardHeader>
       <CardContent className="grid sm:grid-cols-3 gap-3">
-        {TEMPLATES.map((tpl) => (
-          <div
-            key={tpl.id}
-            className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 p-3.5 flex flex-col justify-between gap-2.5"
-          >
-            <div className="space-y-1.5">
-              <Badge size="sm" variant="info">
-                {tpl.category}
-              </Badge>
-              <div className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
-                {tpl.title}
-              </div>
-              <p className="text-xs text-[var(--gov-muted)] leading-relaxed">{tpl.snippet}</p>
-            </div>
-            <button
-              type="button"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(tpl.snippet);
-                } catch {
-                  // ignore clipboard restrictions in headless tests
-                }
-                setCopiedId(tpl.id);
-                window.setTimeout(() => setCopiedId(null), 1500);
-              }}
-              className="text-left text-xs font-semibold text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+        {TEMPLATES.map((tpl) => {
+          const isCopied = feedback?.id === tpl.id && feedback.status === "copied";
+          const isError = feedback?.id === tpl.id && feedback.status === "error";
+          return (
+            <div
+              key={tpl.id}
+              className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/40 p-3.5 flex flex-col justify-between gap-2.5"
             >
-              {copiedId === tpl.id ? "✓ Đã sao chép mẫu" : "Sao chép mẫu này"}
-            </button>
-          </div>
-        ))}
+              <div className="space-y-1.5">
+                <Badge size="sm" variant="info">
+                  {tpl.category}
+                </Badge>
+                <div className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
+                  {tpl.title}
+                </div>
+                <p className="text-xs text-[var(--gov-muted)] leading-relaxed select-all">{tpl.snippet}</p>
+              </div>
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => handleCopy(tpl.id, tpl.snippet)}
+                  className="text-left text-xs font-semibold text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+                >
+                  {isCopied
+                    ? "✓ Đã sao chép mẫu"
+                    : isError
+                      ? "Thử sao chép lại"
+                      : "Sao chép mẫu này"}
+                </button>
+                {isError && (
+                  <p role="status" className="text-[0.6875rem] text-[var(--gov-danger-fg)] leading-snug">
+                    Không thể sao chép tự động — hãy chọn đoạn mẫu phía trên để chép tay.
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </CardContent>
     </Card>
   );
