@@ -6,6 +6,8 @@ import { Button } from "../components/button";
 
 export interface AppointmentBookingProps {
   locale?: "vi" | "en";
+  title?: string;
+  counterLabel?: string;
   dateLabel?: string;
   slots?: readonly { time: string; full?: boolean }[];
 }
@@ -13,8 +15,16 @@ export interface AppointmentBookingProps {
 const sampleSlots = [{ time: "08:30" }, { time: "09:00", full: true }, { time: "10:30" }, { time: "14:00" }];
 
 /** Local demonstration only. Times must be unique within a day. */
-export function AppointmentBooking({ locale = "vi", dateLabel = "12/05/2027", slots = sampleSlots }: AppointmentBookingProps) {
+export function AppointmentBooking({
+  locale = "vi",
+  title,
+  counterLabel,
+  dateLabel = "12/05/2027",
+  slots = sampleSlots,
+}: AppointmentBookingProps) {
   const vi = locale === "vi";
+  const heading = title ?? (vi ? "Hẹn nhận bản sao văn bằng" : "Collect a diploma copy");
+  const counter = counterLabel ?? (vi ? "Quầy mẫu 02" : "Sample counter 02");
   const group = React.useId();
   const [choice, setChoice] = React.useState<{ date: string; time: string; confirmed: boolean }>();
   const selected = choice?.date === dateLabel && slots.some(slot => slot.time === choice.time && !slot.full) ? choice : undefined;
@@ -34,8 +44,8 @@ export function AppointmentBooking({ locale = "vi", dateLabel = "12/05/2027", sl
   return (
     <div className="space-y-4 text-sm">
       <div>
-        <h2 className="text-lg font-semibold">{vi ? "Hẹn nhận bản sao văn bằng" : "Collect a diploma copy"}</h2>
-        <p className="mt-1 text-[var(--gov-muted)]">{vi ? "Quầy mẫu 02" : "Sample counter 02"} · {dateLabel}</p>
+        <h2 className="text-lg font-semibold">{heading}</h2>
+        <p className="mt-1 text-[var(--gov-muted)]">{counter} · {dateLabel}</p>
       </div>
       <fieldset className="min-w-0" disabled={selected?.confirmed}>
         <legend className="mb-2 font-medium">{vi ? "Chọn giờ đến" : "Choose a time"}</legend>

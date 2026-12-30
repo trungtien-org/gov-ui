@@ -5,7 +5,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const root = process.argv[2] || 'http://127.0.0.1:4777/gov-ui';
 const registry = JSON.parse(readFileSync('apps/web/dist/r/registry.json', 'utf8'));
 const sections = {
-  '/': 'Giao diện cho', '/components': 'Thành phần UI', '/blocks': 'Khối nghiệp vụ',
+  '/': 'Tra cứu thủ tục', '/components': 'Thành phần UI', '/blocks': 'Khối nghiệp vụ',
   '/icons': 'Biểu tượng', '/skills': 'MCP', '/ai': 'MCP', '/templates': 'Mẫu',
   '/studios': 'Xưởng', '/releases': 'Phát hành',
 };
@@ -33,6 +33,12 @@ try {
     assert.equal((await page.goto(root + path)).status(), 404);
   }
   await page.goto(root + '/');
+  const procSearch = page.locator('#procedure-search');
+  await procSearch.fill('cu tru');
+  await page.getByText('Xác nhận thông tin cư trú mẫu').first().waitFor();
+  await page.getByText(/Quầy mẫu 04/).first().waitFor();
+  await page.getByRole('button', { name: 'Xóa lọc' }).click();
+  await page.getByRole('button', { name: /HS-042/ }).click();
   await page.getByRole('radio', { name: '08:30' }).check();
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();
   await page.getByText(/Lịch mẫu: 08:30/).waitFor();
