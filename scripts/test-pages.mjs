@@ -63,6 +63,42 @@ try {
   assert.ok(await field.evaluate(input => input === document.activeElement));
   await field.fill('HS-042');
   await page.getByText('Mã hợp lệ', { exact: true }).waitFor();
+  for (const mode of ['light', 'dark']) {
+    await page.goto(`${root}/?theme=civic-aaa&mode=${mode}&lang=vi`);
+    const action = page.getByRole('button', { name: 'Xác nhận giờ hẹn' });
+    const backgrounds = new Set();
+    for (const state of ['disabled', 'default', 'hover', 'focus']) {
+      if (state === 'disabled') assert.ok(await action.isDisabled());
+      if (state === 'default') {
+        await page.getByRole('radio', { name: '08:30' }).check();
+        assert.ok(await action.isEnabled());
+      }
+      if (state === 'hover') await action.hover();
+      if (state === 'focus') {
+        await page.mouse.move(0, 0);
+        await page.keyboard.press('Tab');
+        assert.ok(await action.evaluate(el => el.matches(':focus-visible')));
+      }
+      const { background, ratio } = await action.evaluate(async el => {
+        const style = getComputedStyle(el);
+        await Promise.all(el.getAnimations().map(animation => animation.finished));
+        const context = document.createElement('canvas').getContext('2d');
+        function luminance(color) {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data]
+            .map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+        const a = luminance(style.color), b = luminance(style.backgroundColor);
+        return { background: style.backgroundColor, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+      });
+      console.log(`Booking ${mode} ${state}: ${ratio.toFixed(2)}:1`);
+      assert.ok(ratio >= 7, `${mode} ${state} text contrast`);
+      backgrounds.add(background);
+    }
+    assert.equal(backgrounds.size, 4, `${mode} booking states must remain distinct`);
+  }
   assert.deepEqual(errors, []);
   console.log(`${paths.length} direct pages OK; unknown routes 404; booking, search, history, locale and reload OK`);
 } finally { await browser.close(); }

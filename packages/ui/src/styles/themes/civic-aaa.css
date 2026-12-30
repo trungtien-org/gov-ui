@@ -150,6 +150,19 @@
   border-color: #4CE095;
 }
 
+/* Keep the small booking label above 7:1 without changing the primary palette. */
+@scope ([data-gov-theme="civic-aaa"]:not([data-gov-mode="dark"])) to ([data-gov-theme]) {
+  .gov-appointment-action:enabled {
+    background-color: var(--gov-primary-hover);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gov-appointment-action:enabled:hover {
+      background-color: var(--gov-primary-soft-fg);
+    }
+  }
+}
+
 /* GOV.UK Error Summary — high-visibility solid crimson frame in civic-aaa */
 [data-gov-theme="civic-aaa"] .gov-error-summary {
   border: 3px solid var(--gov-danger);

@@ -43,7 +43,7 @@ export function AppointmentBooking({ locale = "vi", dateLabel = "12/05/2027", sl
           : selected?.confirmed ? `${vi ? "Lịch mẫu" : "Sample appointment"}: ${selected.time} · ${dateLabel}`
           : vi ? "Chỉ minh họa, không gửi yêu cầu đặt lịch." : "Demo only. No booking will be sent."}
       </p>
-      <Button disabled={!selected} onClick={() => selected && setChoice({ ...selected, confirmed: !selected.confirmed })}>
+      <Button className="gov-appointment-action" disabled={!selected} onClick={() => selected && setChoice({ ...selected, confirmed: !selected.confirmed })}>
         {selected?.confirmed ? vi ? "Đổi giờ" : "Change time" : vi ? "Xác nhận giờ hẹn" : "Confirm time"}
       </Button>
     </div>
