@@ -23,8 +23,15 @@ export function ContextMenu({ actions, children, className }: ContextMenuProps) 
 
   React.useEffect(() => {
     const close = () => setPos(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPos(null);
+    };
     window.addEventListener("click", close);
-    return () => window.removeEventListener("click", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("click", close);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   return (

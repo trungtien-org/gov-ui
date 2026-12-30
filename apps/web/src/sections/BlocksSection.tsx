@@ -15,10 +15,10 @@ export function BlocksSection({
       items={blocksOnly}
       locale={locale}
       onNavigatePath={onNavigatePath}
-      headingVi="41 Khối Chuyên ngành Công lập, Đại học & Điều hành"
-      headingEn="41 Public-Sector, University & Enterprise Ops Blocks"
-      subtitleVi="17 khối đặc trưng cho Cổng Dịch vụ công, Nghị định 30/2020/NĐ-CP và Đại học kết hợp 24 khối Dữ liệu, AI & Quản trị chuẩn cơ quan."
-      subtitleEn="17 signature e-Government, Decree 30, and University blocks paired with 24 Data, AI & Workspace operations blocks."
+      headingVi="Khối nghiệp vụ"
+      headingEn="Service blocks"
+      subtitleVi="Thử đặt lịch, tra cứu hồ sơ hoặc xem bảng điểm với dữ liệu hư cấu."
+      subtitleEn="Try booking a visit, tracking a case or reviewing a transcript using fictional data. Some sample records are in Vietnamese."
     />
   );
 }

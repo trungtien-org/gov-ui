@@ -42,7 +42,7 @@ export function DataTable({
   const [sortAsc, setSortAsc] = React.useState(true);
   const [selected, setSelected] = React.useState<string[]>([]);
   const [page, setPage] = React.useState(1);
-  const [exported, setExported] = React.useState(false);
+  const [exportMessage, setExportMessage] = React.useState<string | null>(null);
 
   const pageSize = 4;
   const filtered = rows
@@ -64,8 +64,24 @@ export function DataTable({
   };
 
   const handleExportCsv = () => {
-    setExported(true);
-    window.setTimeout(() => setExported(false), 1800);
+    const targetRows = selected.length > 0 ? filtered.filter((r) => selected.includes(r.code)) : filtered;
+    const esc = (v: string) => `"${v.replaceAll('"', '""')}"`;
+    const csvLines = [
+      ["Ma", "Trich yeu", "Don vi", "Han", "Do khan", "Trang thai"].map(esc).join(","),
+      ...targetRows.map((r) => [r.code, r.title, r.unit, r.deadline, r.priority, r.status].map(esc).join(",")),
+    ];
+    try {
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "so-van-ban-mau.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      setExportMessage(`Đã tải tệp so-van-ban-mau.csv (${targetRows.length} bản ghi mẫu).`);
+    } catch {
+      setExportMessage("Không thể tạo tệp CSV trong môi trường trình duyệt hiện tại.");
+    }
   };
 
   return (
@@ -93,10 +109,15 @@ export function DataTable({
               Sắp xếp mã {sortAsc ? "↑" : "↓"}
             </Button>
             <Button variant="secondary" size="sm" onClick={handleExportCsv}>
-              {exported ? "✓ Đã xuất CSV" : "Xuất CSV"}
+              Xuất CSV
             </Button>
           </div>
         </div>
+        {exportMessage && (
+          <p role="status" className="text-xs text-[var(--gov-muted)] mt-2">
+            {exportMessage}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="space-y-3">
         <Table>

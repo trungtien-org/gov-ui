@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>Gov UI — Hệ thống Giao diện Chuẩn mực cho Đại học, Dịch vụ công & Cơ quan Công lập</title>
     <meta
       name="description"
-      content="Gov UI (@trungtien-org/gov-ui): Thư viện UI React 19 + Tailwind CSS v4 chuẩn WCAG 2.2 AA/AAA cho Trường Đại học, Cổng Dịch vụ công và Cơ quan Công lập với 5 biến thể thể chế, 123 thành phần tương tác, thể thức Nghị định 30/2020/NĐ-CP và hỗ trợ AI MCP."
+      content="Gov UI — Ví dụ và tài liệu React cho dịch vụ công và đại học."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,9 +27,12 @@
             sp = new URLSearchParams(window.location.search);
           }
           var themes = ["gov-portal", "university", "admin-ops", "civic-aaa", "decree-doc"];
-          var t = sp.get("theme");
-          var m = sp.get("mode") === "dark" ? "dark" : "light";
-          var l = sp.get("lang") === "en" ? "en" : "vi";
+          function preference(key) {
+            return sp.get(key) || localStorage.getItem('gov-ui:' + key);
+          }
+          var t = preference("theme");
+          var m = preference("mode") === "dark" ? "dark" : "light";
+          var l = preference("lang") === "en" ? "en" : "vi";
           var root = document.documentElement;
           root.setAttribute("data-gov-theme", t && themes.indexOf(t) !== -1 ? t : "gov-portal");
           root.setAttribute("data-gov-mode", m);

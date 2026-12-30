@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, CodeBlock } from "@trungtien-org/gov-ui";
+import { CodeBlock } from "@trungtien-org/gov-ui";
 import type { Locale } from "../i18n";
 
 const SKILLS = [
@@ -82,8 +82,8 @@ const AGENT_PATHS = [
     step: "03",
     titleVi: "Kết nối stdio MCP Server (8 công cụ)",
     titleEn: "Connect stdio MCP Server (8 tools)",
-    descVi: "Cho phép Claude Code, Codex, Cursor hoặc Antigravity tự tra cứu 123 mục, sinh văn bản NĐ30 mẫu và kiểm tra chuẩn truy cập.",
-    descEn: "Let Claude Code, Codex, Cursor, or Antigravity query all 123 items, generate Decree 30 JSON, and verify accessibility rules.",
+    descVi: "Cho phép Claude Code, Codex, Cursor hoặc Antigravity tự tra cứu registry, sinh văn bản NĐ30 mẫu và kiểm tra chuẩn truy cập.",
+    descEn: "Let Claude Code, Codex, Cursor, or Antigravity query the registry, generate Decree 30 JSON, and verify accessibility rules.",
     cmd: "gov-ui mcp",
   },
 ];
@@ -111,111 +111,126 @@ const PROMPT_RECIPES = [
 
 export function SkillsMcpSection({ locale }: { locale: Locale }) {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [failedId, setFailedId] = React.useState<string | null>(null);
+  const timerRef = React.useRef<number | null>(null);
+  const vi = locale === "vi";
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const copyPrompt = async (id: string, text: string) => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      setFailedId(null);
+      setCopiedId(id);
+      timerRef.current = window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
-      // ignore in headless browsers
+      setCopiedId(null);
+      setFailedId(id);
     }
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(null), 1600);
   };
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div className="space-y-1">
-          <h1 className="text-xl sm:text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)]">
-            {locale === "vi"
+    <section className="space-y-8">
+      <div className="gov-page-rule pb-5 flex flex-wrap items-baseline justify-between gap-3">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[var(--gov-text)]">
+            {vi
               ? "Hệ sinh thái AI-Native: 8 Skills, stdio MCP & shadcn Registry"
               : "AI-Native Ecosystem: 8 Skills, stdio MCP & shadcn Registry"}
           </h1>
-          <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[68ch]">
-            {locale === "vi"
-              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu 123 thành phần, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua MCP — lấy cảm hứng từ cách Nigeria Design System nổi bật AI Skills cho khu vực công."
-              : "Enable AI coding agents to query all 123 components, audit WCAG AAA contrast, and scaffold Decree 30 documents via stdio MCP and 8 modular AI skills."}
+          <p className="text-sm leading-relaxed text-[var(--gov-muted)] max-w-[70ch]">
+            {vi
+              ? "Cho phép tác nhân AI tra cứu các mục registry, kiểm toán tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua MCP."
+              : "Enable AI coding agents to query registry items, audit WCAG AAA contrast, and scaffold Decree 30 documents via stdio MCP and 8 modular AI skills."}
           </p>
         </div>
-        <Badge variant="success" size="sm">8 MCP Tools · 123 Registry JSON</Badge>
+        <span className="font-mono text-xs font-semibold text-[var(--gov-muted)]">8 MCP Tools · Registry JSON</span>
       </div>
 
-      {/* Numbered 01 / 02 / 03 Integration Path (Inspired by Nigeria Design System developer guide) */}
-      <div className="gov-card divide-y divide-[var(--gov-border)]">
+      {/* Numbered 01 / 02 / 03 Integration Path */}
+      <div className="border-y border-[var(--gov-border)] bg-[var(--gov-surface)] divide-y divide-[var(--gov-border)]">
         {AGENT_PATHS.map((item) => (
           <div
             key={item.step}
-            className="px-5 py-4 grid md:grid-cols-[44px_1fr_minmax(0,340px)] items-center gap-3"
+            className="px-4 sm:px-5 py-4 grid md:grid-cols-[40px_1fr_minmax(0,340px)] items-center gap-3"
           >
-            <span className="font-mono text-[0.8125rem] font-semibold text-[var(--gov-muted)] gov-tabular">
+            <span className="font-mono text-sm font-semibold text-[var(--gov-muted)] gov-tabular">
               {item.step}
             </span>
             <div className="space-y-0.5 min-w-0">
               <div className="text-sm font-semibold text-[var(--gov-text)]">
-                {locale === "vi" ? item.titleVi : item.titleEn}
+                {vi ? item.titleVi : item.titleEn}
               </div>
               <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                {locale === "vi" ? item.descVi : item.descEn}
+                {vi ? item.descVi : item.descEn}
               </p>
             </div>
-            <div className="rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] px-3 py-1.5 font-mono text-[0.6875rem] text-[var(--gov-text)] truncate">
+            <div className="rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] px-3 py-2 font-mono text-xs text-[var(--gov-text)] overflow-x-auto">
               {item.cmd}
             </div>
           </div>
         ))}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-5 items-stretch">
+      <div className="grid md:grid-cols-2 gap-6 items-stretch">
         <CodeBlock
-          title={locale === "vi" ? "Cài trực tiếp qua shadcn Registry (Chạy ngay)" : "Install via shadcn Registry (Works now)"}
+          title={vi ? "Cài trực tiếp qua shadcn Registry" : "Install via shadcn Registry"}
           language="bash"
           wrap
-          copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
-          copiedLabel={locale === "vi" ? "✓ Đã chép" : "✓ Copied"}
-          code={`npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/description-list.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/file-attachment.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/filter-chip-bar.json`}
+          copyLabel={vi ? "Sao chép" : "Copy"}
+          copiedLabel={vi ? "✓ Đã chép" : "✓ Copied"}
+          code={`npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/appointment-booking.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/description-list.json\nnpx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/filter-chip-bar.json`}
         />
         <CodeBlock
-          title="mcp.json & CLI (@trungtien-org/gov-ui-cli v2.3.1)"
+          title="mcp.json & CLI (@trungtien-org/gov-ui-cli)"
           language="json"
           wrap
-          copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
-          copiedLabel={locale === "vi" ? "✓ Đã chép" : "✓ Copied"}
+          copyLabel={vi ? "Sao chép" : "Copy"}
+          copiedLabel={vi ? "✓ Đã chép" : "✓ Copied"}
           code={`{\n  "mcpServers": {\n    "gov-ui": {\n      "command": "gov-ui",\n      "args": ["mcp"]\n    }\n  }\n}`}
         />
       </div>
 
       {/* Ready-to-copy AI Prompt Recipes */}
       <div className="space-y-3">
-        <h2 className="text-[0.9375rem] font-semibold tracking-tight text-[var(--gov-text)]">
-          {locale === "vi" ? "Mẫu Prompt chuẩn cho AI Coding Agent" : "Ready-to-Use AI Agent Prompt Recipes"}
+        <h2 className="text-base font-semibold tracking-tight text-[var(--gov-text)]">
+          {vi ? "Mẫu Prompt chuẩn cho AI Coding Agent" : "Ready-to-Use AI Agent Prompt Recipes"}
         </h2>
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="border-y border-[var(--gov-border)] grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--gov-border)] bg-[var(--gov-surface)]">
           {PROMPT_RECIPES.map((recipe) => {
-            const promptText = locale === "vi" ? recipe.promptVi : recipe.promptEn;
+            const promptText = vi ? recipe.promptVi : recipe.promptEn;
             const copied = copiedId === recipe.id;
             return (
-              <div key={recipe.id} className="gov-card p-4 flex flex-col justify-between gap-3">
+              <div key={recipe.id} className="p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5">
-                  <div className="text-[0.8125rem] font-semibold text-[var(--gov-text)]">
-                    {locale === "vi" ? recipe.labelVi : recipe.labelEn}
+                  <div className="text-sm font-semibold text-[var(--gov-text)]">
+                    {vi ? recipe.labelVi : recipe.labelEn}
                   </div>
-                  <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                    “{promptText}”
-                  </p>
+                  <p className="text-xs text-[var(--gov-muted)] leading-relaxed">“{promptText}”</p>
                 </div>
                 <div>
                   <button
                     type="button"
                     onClick={() => copyPrompt(recipe.id, promptText)}
-                    className="h-[var(--gov-ctrl-h-sm)] px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                    className="min-h-[44px] px-3.5 text-xs font-semibold rounded-[var(--gov-radius-control)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
                   >
                     {copied
-                      ? locale === "vi"
+                      ? vi
                         ? "✓ Đã chép prompt"
                         : "✓ Prompt copied"
-                      : locale === "vi"
-                        ? "Sao chép prompt"
-                        : "Copy prompt"}
+                      : failedId === recipe.id
+                        ? vi
+                          ? "Trình duyệt chặn chép"
+                          : "Clipboard blocked"
+                        : vi
+                          ? "Sao chép prompt"
+                          : "Copy prompt"}
                   </button>
                 </div>
               </div>
@@ -224,20 +239,22 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {SKILLS.map((s) => (
-          <div key={s.name} className="gov-card p-4 space-y-2">
-            <span className="inline-block font-mono text-[0.6875rem] font-medium px-2 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)] text-[var(--gov-text)]">
-              {s.name}
-            </span>
-            <div className="text-[0.8125rem] font-semibold text-[var(--gov-text)]">
-              {locale === "vi" ? s.titleVi : s.titleEn}
+      {/* Skills Directory Ledger */}
+      <div className="space-y-3">
+        <h2 className="text-base font-semibold tracking-tight text-[var(--gov-text)]">
+          {vi ? "Danh mục 8 AI Skills" : "8 Modular AI Skills"}
+        </h2>
+        <div className="border-y border-[var(--gov-border)] divide-y divide-[var(--gov-border)] bg-[var(--gov-surface)]">
+          {SKILLS.map((s) => (
+            <div key={s.name} className="px-4 sm:px-5 py-3.5 grid sm:grid-cols-[minmax(0,220px)_1fr] gap-2 sm:gap-5 items-baseline">
+              <span className="font-mono text-xs font-semibold text-[var(--gov-text)]">{s.name}</span>
+              <div className="space-y-0.5">
+                <div className="text-sm font-semibold text-[var(--gov-text)]">{vi ? s.titleVi : s.titleEn}</div>
+                <p className="text-xs text-[var(--gov-muted)] leading-relaxed">{vi ? s.descVi : s.descEn}</p>
+              </div>
             </div>
-            <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-              {locale === "vi" ? s.descVi : s.descEn}
-            </p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

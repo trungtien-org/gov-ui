@@ -118,6 +118,7 @@ export * from "./blocks/project-checklist";
 export * from "./blocks/export-panel";
 export * from "./blocks/palette-picker";
 export * from "./blocks/audio-notice-player";
+export * from "./blocks/appointment-booking";
 export * from "./blocks/questionnaire";
 export * from "./blocks/portal-404";
 export * from "./blocks/weather-advisory-card";

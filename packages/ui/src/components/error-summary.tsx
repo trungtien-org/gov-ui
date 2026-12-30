@@ -1,5 +1,5 @@
 /**
- * @registry name="error-summary" type="ui" title="Error Summary (GOV.UK)" description="GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics." dependencies=""
+ * @registry name="error-summary" type="ui" title="Error Summary (GOV.UK)" description="GOV.UK-style form error summary box linking directly to each invalid field with accessible alert semantics." dependencies=""
  */
 import * as React from "react";
 import { cn } from "../lib/cn";
@@ -45,7 +45,7 @@ export function ErrorSummary({
             "input, select, textarea, button, a[href], [tabindex]",
           );
     (focusable ?? target).focus();
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.scrollIntoView({ behavior: "auto", block: "center" });
     return true;
   };
 

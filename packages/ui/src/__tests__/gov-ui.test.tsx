@@ -122,7 +122,7 @@ describe("gov-ui core system", () => {
     expect(screen.getByRole("button", { name: /Thay đổi Họ và tên người nộp/i })).toBeInTheDocument();
   });
 
-  it("supports all 12 v2.3 institutional micro-components with keyboard & ARIA semantics", () => {
+  it("supports all 12 v2.3 institutional micro-components with keyboard & ARIA semantics", async () => {
     render(
       <GovProvider target="self" theme="gov-portal">
         <SegmentedControl
@@ -191,10 +191,21 @@ describe("gov-ui core system", () => {
     expect(screen.getByText("Đang xử lý")).toBeInTheDocument();
     expect(screen.getByRole("note")).toBeInTheDocument();
 
-    // CopyField
+    // CopyField: reports error honestly when clipboard fails, and confirms only when writeText resolves
     expect(screen.getByText("HS-2026-000123")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Sao chép Mã hồ sơ mẫu/i }));
-    expect(screen.getByText("Đã chép")).toBeInTheDocument();
+    const copyBtn = screen.getByRole("button", { name: /Sao chép Mã hồ sơ mẫu/i });
+    const written: string[] = [];
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async (text: string) => {
+          written.push(text);
+        },
+      },
+    });
+    fireEvent.click(copyBtn);
+    expect(await screen.findByText("Đã chép")).toBeInTheDocument();
+    expect(written).toEqual(["HS-2026-000123"]);
 
     // InlineEdit Enter save & Escape cancel
     fireEvent.click(screen.getByRole("button", { name: /Sửa: Hồ sơ cấp bản sao văn bằng/i }));

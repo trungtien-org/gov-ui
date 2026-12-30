@@ -76,8 +76,8 @@ export function parseRoute(pathname: string, search = ""): AppRoute {
   if (clean === "/404") return { kind: "not-found", pathname: clean };
 
   if (clean.startsWith("/docs/")) {
-    const slug = decodeURIComponent(clean.slice("/docs/".length)).trim();
-    if (slug && !slug.includes("/")) {
+    const slug = clean.slice("/docs/".length);
+    if (/^[a-z0-9-]+$/.test(slug)) {
       return { kind: "doc", slug };
     }
   }

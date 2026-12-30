@@ -627,7 +627,7 @@
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error Summary (GOV.UK)",
-      "description": "GOV.UK WCAG 2.2 AAA form error summary box linking directly to each invalid field with accessible alert semantics.",
+      "description": "GOV.UK-style form error summary box linking directly to each invalid field with accessible alert semantics.",
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
@@ -1420,6 +1420,23 @@
           "path": "gov-ui/blocks/app-shell.tsx",
           "type": "registry:block",
           "target": "src/components/ui/gov/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "appointment-booking",
+      "type": "registry:block",
+      "title": "Appointment Booking",
+      "description": "Accessible slot selection and local appointment review for a public service counter. No personal information or network requests.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/blocks/appointment-booking.tsx",
+          "type": "registry:block",
+          "target": "src/components/ui/gov/appointment-booking.tsx"
         }
       ]
     },

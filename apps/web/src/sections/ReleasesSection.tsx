@@ -125,15 +125,16 @@ const RELEASES: ReleaseNote[] = [
 ];
 
 export function ReleasesSection({ locale }: { locale: Locale }) {
+  const vi = locale === "vi";
   return (
-    <section className="space-y-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div className="space-y-1">
-          <h1 className="text-xl sm:text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)]">
-            {locale === "vi" ? "Nhật ký Phát hành & Tiêu chuẩn Tham chiếu" : "Releases & Design Benchmarks"}
+    <section className="space-y-8">
+      <div className="gov-page-rule pb-5 flex flex-wrap items-baseline justify-between gap-3">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[var(--gov-text)]">
+            {vi ? "Nhật ký Phát hành & Tiêu chuẩn Tham chiếu" : "Releases & Design Benchmarks"}
           </h1>
-          <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[68ch]">
-            {locale === "vi"
+          <p className="text-sm leading-relaxed text-[var(--gov-muted)] max-w-[68ch]">
+            {vi
               ? "Lịch sử phiên bản @trungtien-org/gov-ui cùng các tiêu chuẩn công lập quốc tế (GOV.UK, USWDS, Nigeria Design System) và bài học kiểm định truy cập."
               : "Version history for @trungtien-org/gov-ui alongside international public-sector benchmarks (GOV.UK, USWDS, Nigeria Design System) and accessibility lessons."}
           </p>
@@ -143,11 +144,11 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
         </Badge>
       </div>
 
-      <div className="space-y-4">
+      <div className="border-y border-[var(--gov-border)] divide-y divide-[var(--gov-border)] bg-[var(--gov-surface)]">
         {RELEASES.map((rel) => (
-          <article key={rel.version} className="gov-card p-5 space-y-3">
+          <article key={rel.version} className="p-5 sm:p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <span className="font-mono text-sm font-semibold text-[var(--gov-text)]">
                   {rel.version}
                 </span>
@@ -159,11 +160,11 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
                 {rel.date}
               </span>
             </div>
-            <h2 className="text-[0.9375rem] font-semibold tracking-tight text-[var(--gov-text)]">
-              {locale === "vi" ? rel.titleVi : rel.titleEn}
+            <h2 className="text-base font-semibold tracking-tight text-[var(--gov-text)]">
+              {vi ? rel.titleVi : rel.titleEn}
             </h2>
-            <ul className="list-disc pl-5 space-y-1.5 text-[0.8125rem] text-[var(--gov-muted)] leading-relaxed">
-              {(locale === "vi" ? rel.highlightsVi : rel.highlightsEn).map((item, idx) => (
+            <ul className="list-disc pl-5 space-y-1.5 text-sm text-[var(--gov-muted)] leading-relaxed">
+              {(vi ? rel.highlightsVi : rel.highlightsEn).map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
@@ -171,30 +172,30 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <div className="gov-card p-5 space-y-2.5">
-        <h2 className="text-sm font-semibold text-[var(--gov-text)]">
-          {locale === "vi"
+      <div className="border-t border-[var(--gov-border)] pt-6 space-y-3">
+        <h2 className="text-base font-semibold text-[var(--gov-text)]">
+          {vi
             ? "Tham chiếu Đối thủ & Tiêu chí Kiểm định Công lập"
             : "Public-Sector Benchmarks & Audit Criteria"}
         </h2>
-        <ul className="list-disc pl-5 space-y-1.5 text-xs text-[var(--gov-muted)] leading-relaxed">
+        <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--gov-muted)] leading-relaxed">
           <li>
             <strong className="font-semibold text-[var(--gov-text)]">GOV.UK & USWDS:</strong>{" "}
-            {locale === "vi"
+            {vi
               ? "Mẫu ErrorSummary đầu biểu mẫu, CheckAnswers trước khi nộp, vòng focus #FFDD00 và cấu trúc Banner/Identifier rõ ràng."
               : "Top-of-form ErrorSummary, CheckAnswers summary, #FFDD00 keyboard focus, and structured Banner/Identifier."}
           </li>
           <li>
             <strong className="font-semibold text-[var(--gov-text)]">Nigeria Design System (AI Skills):</strong>{" "}
-            {locale === "vi"
+            {vi
               ? "Mở rộng mô hình AI-first với 8 Skills chạy được kèm script kiểm toán WCAG/NĐ30/Tiếng Việt và stdio MCP Server."
               : "Extends the AI-first model with 8 executable skills and a built-in stdio MCP server."}
           </li>
           <li>
             <strong className="font-semibold text-[var(--gov-text)]">
-              {locale === "vi" ? "Bài học tránh lỗi từ các phản biện Design System (Ghana / GGDS):" : "Lessons from public-sector design system critiques (Ghana / GGDS):"}
+              {vi ? "Bài học tránh lỗi từ các phản biện Design System (Ghana / GGDS):" : "Lessons from public-sector design system critiques (Ghana / GGDS):"}
             </strong>{" "}
-            {locale === "vi"
+            {vi
               ? "Kiểm định nghiêm tương phản WCAG AA/AAA, đồng nhất lưới 4px & chiều cao control, trang tài liệu tương tác /docs/:slug cho 100% thành phần và dữ liệu minh họa minh bạch."
               : "Strict WCAG AA/AAA contrast checks, consistent 4px grid & control heights, dedicated /docs/:slug live pages for 100% of items, and transparent example-only data."}
           </li>

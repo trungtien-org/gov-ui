@@ -118,7 +118,9 @@
 [data-gov-theme="civic-aaa"] input:focus-visible,
 [data-gov-theme="civic-aaa"] select:focus-visible,
 [data-gov-theme="civic-aaa"] textarea:focus-visible,
-[data-gov-theme="civic-aaa"] [tabindex]:focus-visible {
+[data-gov-theme="civic-aaa"] [tabindex]:not(main):focus-visible {
+  /* Switch both colors together; interpolating green to yellow briefly hides the text. */
+  transition: none !important;
   background-color: #FFDD00 !important;
   color: #0B0C0C !important;
   outline: 3px solid transparent !important;
@@ -127,7 +129,9 @@
   text-decoration: none !important;
 }
 
-[data-gov-theme="civic-aaa"] :is(button, a, input, select, textarea, [tabindex]):focus-visible * {
+[data-gov-theme="civic-aaa"] :is(button, a, input, select, textarea, [tabindex]):not(main):focus-visible * {
+  transition: none !important;
+  background-color: transparent !important;
   color: #0B0C0C !important;
 }
 
@@ -144,6 +148,19 @@
 
 [data-gov-theme="civic-aaa"][data-gov-mode="dark"] .gov-btn-primary {
   border-color: #4CE095;
+}
+
+/* Opt in to higher contrast for small action labels without changing the palette. */
+@scope ([data-gov-theme="civic-aaa"]:not([data-gov-mode="dark"])) to ([data-gov-theme]) {
+  :is(.gov-appointment-action, .gov-contrast-action):enabled {
+    background-color: var(--gov-primary-hover);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.gov-appointment-action, .gov-contrast-action):enabled:hover {
+      background-color: var(--gov-primary-soft-fg);
+    }
+  }
 }
 
 /* GOV.UK Error Summary — high-visibility solid crimson frame in civic-aaa */

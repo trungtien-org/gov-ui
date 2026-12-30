@@ -23,15 +23,25 @@ export function CodeBlock({
   copiedLabel = "✓ Đã chép",
   className,
 }: CodeBlockProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
+  const timerRef = React.useRef<number | null>(null);
+  const copied = copyState === "copied";
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleCopy = async () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setCopyState("copied");
+      timerRef.current = window.setTimeout(() => setCopyState("idle"), 1800);
     } catch {
-      setCopied(false);
+      setCopyState("error");
     }
   };
 
@@ -51,7 +61,7 @@ export function CodeBlock({
           onClick={handleCopy}
           className="inline-flex min-w-[5.5rem] items-center justify-center px-2.5 py-1 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface)] text-[var(--gov-text)] font-medium shadow-xs hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
         >
-          {copied ? copiedLabel : copyLabel}
+          {copied ? copiedLabel : copyState === "error" ? "Lỗi chép" : copyLabel}
         </button>
       </div>
       <div className="relative flex-1 min-w-0">
@@ -67,7 +77,7 @@ export function CodeBlock({
         </pre>
       </div>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? copiedLabel : ""}
+        {copied ? copiedLabel : copyState === "error" ? "Không thể sao chép vào bộ nhớ tạm" : ""}
       </span>
     </div>
   );

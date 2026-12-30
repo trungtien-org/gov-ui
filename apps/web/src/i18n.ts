@@ -12,16 +12,19 @@ export type SectionId =
 
 export const COPY = {
   vi: {
-    brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Công lập",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Nghị định 30/2020/NĐ-CP · 123/123 thành phần live",
-    heroTitle: "Hệ thống giao diện chuẩn mực cho Đại học & Cơ quan Công lập",
+    brandSub: "Thư viện giao diện công vụ & đại học",
+    demoBanner:
+      "Bản minh họa thư viện React gov-ui · Chỉ dùng dữ liệu mẫu (*.example.vn), không phải cổng cơ quan thật.",
+    demoBannerShort: "Bản minh họa thư viện gov-ui · Không phải cổng thật",
+    heroEyebrow: "Cổng dịch vụ công & học vụ mẫu",
+    heroTitle: "Tra cứu thủ tục và đặt lịch mẫu",
     heroDesc:
-      "Một bộ API React 19 + Tailwind v4 thống nhất với kiểu chữ tiếng Việt sắc nét (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 biến thể thể chế trên nền OKLCH tĩnh lặng và 123 thành phần tương tác thực chiến.",
-    ctaExploreComponents: "Khám phá thành phần",
-    ctaOpenStudio: "Mở Xưởng Văn bản NĐ30",
-    fiveThemesHeading: "5 biến thể thể chế trên cùng một hệ API",
+      "Tìm theo tên thủ tục để xem giấy tờ, trạng thái xử lý mẫu và đặt giờ hẹn tại quầy — không thu thập dữ liệu cá nhân.",
+    ctaExploreComponents: "Thành phần UI",
+    ctaBlocks: "Khối nghiệp vụ",
+    fiveThemesHeading: "Năm phong cách thể chế trên cùng một hệ thành phần",
     fiveThemesSub:
-      "Phân biệt bằng nhiệt độ bề mặt OKLCH, độ sắc nét đường viền, thang bo góc, mật độ hiển thị và một màu nhấn duy nhất — bấm vào bất kỳ thẻ nào để áp dụng toàn trang.",
+      "Chuyển ngay giữa cổng dịch vụ công, đại học, văn thư nội bộ, tiếp cận AAA và văn bản Nghị định 30 — giữ nguyên cỡ chữ và chế độ sáng/tối.",
     applyTheme: "Đang dùng",
     selectTheme: "Áp dụng",
     nav: {
@@ -43,19 +46,23 @@ export const COPY = {
     viewDocs: "Tài liệu",
     close: "Đóng",
     noResults: "Không tìm thấy thành phần phù hợp.",
-    liveCoverage: "123/123 mục Registry tương tác thật",
+    footerDisclaimer:
+      "gov-ui là thư viện giao diện React mã nguồn mở. Mọi cơ quan, mã hồ sơ, bảng điểm và lịch hẹn trên trang đều là dữ liệu minh họa (*.example.vn), không đại diện cho cơ quan nhà nước hay trường đại học thật.",
   },
   en: {
-    brandSub: "Authoritative UI System for Universities & Public Institutions",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Decree 30/2020/ND-CP · 123/123 live items",
-    heroTitle: "Authoritative UI system for universities & government portals",
+    brandSub: "Public service & university UI library",
+    demoBanner:
+      "Interactive gov-ui React library demo · Sample data only (*.example.vn), not a real government or university portal.",
+    demoBannerShort: "gov-ui library demo · Sample data only",
+    heroEyebrow: "Sample civic & university portal",
+    heroTitle: "Find a procedure and book a sample visit",
     heroDesc:
-      "One unified React 19 + Tailwind v4 API with crisp Vietnamese & English typography (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 quiet OKLCH institutional themes, and 123 live interactive components.",
-    ctaExploreComponents: "Explore components",
-    ctaOpenStudio: "Open Decree 30 Studio",
-    fiveThemesHeading: "Five institutional themes on one component API",
+      "Search a procedure to inspect required documents, sample dossier status, and counter booking — zero personal data collected.",
+    ctaExploreComponents: "UI components",
+    ctaBlocks: "Service blocks",
+    fiveThemesHeading: "Five institutional themes, one component API",
     fiveThemesSub:
-      "Distinguished through OKLCH surface temperature, hairline geometry, corner scale, density, and a single calibrated accent — click any card to switch live.",
+      "Switch live across public portal, university, internal operations, WCAG AAA, and Decree 30 document styles while keeping text size and light/dark mode.",
     applyTheme: "Active",
     selectTheme: "Apply",
     nav: {
@@ -77,6 +84,7 @@ export const COPY = {
     viewDocs: "Docs",
     close: "Close",
     noResults: "No matching registry items found.",
-    liveCoverage: "123/123 live interactive registry items",
+    footerDisclaimer:
+      "gov-ui is an open-source React UI library. Every office, dossier code, transcript, and appointment shown here uses fictional sample data (*.example.vn) and does not represent any real agency or university.",
   },
 } as const;

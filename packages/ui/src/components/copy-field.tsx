@@ -24,8 +24,9 @@ export function CopyField({
   onCopied,
   className,
 }: CopyFieldProps) {
-  const [copied, setCopied] = React.useState(false);
+  const [copyState, setCopyState] = React.useState<"idle" | "copied" | "error">("idle");
   const timerRef = React.useRef<number | null>(null);
+  const copied = copyState === "copied";
 
   React.useEffect(() => {
     return () => {
@@ -34,15 +35,16 @@ export function CopyField({
   }, []);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Fallback gracefully when clipboard permissions are restricted
-    }
-    setCopied(true);
-    onCopied?.(value);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopied(false), 1800);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      setCopyState("copied");
+      onCopied?.(value);
+      timerRef.current = window.setTimeout(() => setCopyState("idle"), 1800);
+    } catch {
+      setCopyState("error");
+    }
   };
 
   return (
@@ -70,12 +72,17 @@ export function CopyField({
           ) : (
             <CopyCodeIcon size={14} className="shrink-0 text-[var(--gov-muted)]" />
           )}
-          <span>{copied ? copiedLabel : copyLabel}</span>
+          <span>{copied ? copiedLabel : copyState === "error" ? "Lỗi chép" : copyLabel}</span>
         </button>
       </div>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `${copiedLabel}: ${value}` : ""}
+        {copied ? `${copiedLabel}: ${value}` : copyState === "error" ? "Không thể sao chép vào bộ nhớ tạm" : ""}
       </span>
+      {copyState === "error" && (
+        <p className="text-[0.6875rem] text-[var(--gov-danger-fg)]">
+          Không thể sao chép tự động — hãy chọn mã phía trên để chép tay hoặc thử lại.
+        </p>
+      )}
       {hint && <p className="text-[0.6875rem] text-[var(--gov-muted)]">{hint}</p>}
     </div>
   );
