@@ -63,11 +63,11 @@ export function ErrorSummary({
     >
       <h2
         id={titleId}
-        className="text-[14px] font-semibold text-[var(--gov-danger-fg)] mb-2"
+        className="text-sm font-semibold text-[var(--gov-danger-fg)] mb-2"
       >
         {title}
       </h2>
-      <ul className="list-disc pl-5 space-y-1.5 text-[13px]">
+      <ul className="list-disc pl-5 space-y-1.5 text-[0.8125rem]">
         {errors.map((err) => (
           <li key={err.id}>
             <a

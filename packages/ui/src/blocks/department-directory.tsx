@@ -107,10 +107,10 @@ export function DepartmentDirectory({
                 </Badge>
               </div>
               <div className="text-xs text-[var(--gov-muted)]">{dept.location}</div>
-              <div className="text-xs font-mono text-[var(--gov-primary)] gov-tabular">
+              <div className="text-xs font-mono text-[var(--gov-primary-soft-fg)] gov-tabular">
                 {dept.hotline} · {dept.email}
               </div>
-              <div className="text-[11px] text-[var(--gov-muted)]">Giờ tiếp: {dept.hours}</div>
+              <div className="text-[0.6875rem] text-[var(--gov-muted)]">Giờ tiếp: {dept.hours}</div>
             </div>
           ))}
         </div>

@@ -12,6 +12,7 @@ export interface ProgressMeterProps {
   label: string;
   valueLabel?: string;
   unit?: string;
+  thresholdLabel?: string;
   zoneLabels?: {
     low: string;
     medium: string;
@@ -26,6 +27,11 @@ const DEFAULT_ZONE_LABELS = {
   high: "Đạt chuẩn",
 };
 
+function formatWithUnit(n: number | string, unit: string): string {
+  if (!unit) return String(n);
+  return unit === "%" ? `${n}%` : `${n} ${unit}`;
+}
+
 export function ProgressMeter({
   value,
   min = 0,
@@ -35,6 +41,7 @@ export function ProgressMeter({
   label,
   valueLabel,
   unit = "",
+  thresholdLabel = "Ngưỡng",
   zoneLabels = DEFAULT_ZONE_LABELS,
   className,
 }: ProgressMeterProps) {
@@ -62,19 +69,20 @@ export function ProgressMeter({
         : "bg-[var(--gov-success-soft)] text-[var(--gov-success-fg)]";
 
   const formattedVal =
-    valueLabel ?? `${clamped.toLocaleString("vi-VN")} / ${safeMax.toLocaleString("vi-VN")}${unit ? ` ${unit}` : ""}`;
+    valueLabel ??
+    `${clamped.toLocaleString("vi-VN")} / ${formatWithUnit(safeMax.toLocaleString("vi-VN"), unit)}`;
 
   return (
     <div className={cn("w-full space-y-2 min-w-0", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[13px] font-semibold text-[var(--gov-text)]">{label}</span>
+        <span className="text-[0.8125rem] font-semibold text-[var(--gov-text)]">{label}</span>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[12px] font-medium text-[var(--gov-text)] gov-tabular">
-            {formattedVal} ({pct}%)
+          <span className="text-xs font-medium text-[var(--gov-text)] gov-tabular">
+            {formattedVal} {unit === "%" ? "" : `(${pct}%)`}
           </span>
           <span
             className={cn(
-              "inline-flex items-center px-2 py-0.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium",
+              "inline-flex items-center px-2 py-0.5 rounded-[var(--gov-radius-sm)] text-[0.6875rem] font-medium",
               badgeTone,
             )}
           >
@@ -101,28 +109,22 @@ export function ProgressMeter({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 w-px bg-[var(--gov-surface)]"
+          className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[var(--gov-text)]/55 ring-1 ring-[var(--gov-surface)]"
           style={{ left: `${Math.min(98, Math.max(2, lowPct))}%` }}
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 w-px bg-[var(--gov-surface)]"
+          className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[var(--gov-text)]/55 ring-1 ring-[var(--gov-surface)]"
           style={{ left: `${Math.min(98, Math.max(2, highPct))}%` }}
         />
       </div>
 
-      <div className="flex items-center justify-between text-[11px] text-[var(--gov-muted)] gov-tabular">
+      <div className="flex items-center justify-between text-[0.6875rem] text-[var(--gov-muted)] gov-tabular">
+        <span>{formatWithUnit(min, unit)}</span>
         <span>
-          {min}
-          {unit ? ` ${unit}` : ""}
+          {thresholdLabel}: {lowThreshold} · {highThreshold}
         </span>
-        <span>
-          Ngưỡng: {lowThreshold} · {highThreshold}
-        </span>
-        <span>
-          {safeMax}
-          {unit ? ` ${unit}` : ""}
-        </span>
+        <span>{formatWithUnit(safeMax, unit)}</span>
       </div>
     </div>
   );

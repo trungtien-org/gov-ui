@@ -36,18 +36,34 @@ export function Sparkline({
   className,
 }: SparklineProps) {
   const gradId = React.useId();
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [measuredWidth, setMeasuredWidth] = React.useState(360);
   const [focusIdx, setFocusIdx] = React.useState<number | null>(null);
+
+  React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = Math.floor(el.getBoundingClientRect().width);
+      if (w > 60) setMeasuredWidth(w);
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   if (data.length === 0) {
     return (
-      <div role="status" className="text-[12px] text-[var(--gov-muted)]">
+      <div role="status" className="text-xs text-[var(--gov-muted)]">
         Chưa có dữ liệu chuỗi thời gian.
       </div>
     );
   }
 
-  const width = 240;
-  const padX = 6;
+  const width = measuredWidth;
+  const padX = 5;
   const padY = 6;
   const values = data.map((d) => d.value);
   const minVal = Math.min(...values);
@@ -78,18 +94,38 @@ export function Sparkline({
 
   const ariaSummary = `${title}: mới nhất ${latest} ${unit} (${data[data.length - 1].label}), thấp nhất ${minVal}, cao nhất ${maxVal}`;
 
+  const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
+    if (data.length === 0) return;
+    const baseIdx = focusIdx ?? data.length - 1;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setFocusIdx(Math.max(0, baseIdx - 1));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setFocusIdx(Math.min(data.length - 1, baseIdx + 1));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setFocusIdx(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setFocusIdx(data.length - 1);
+    } else if (e.key === "Escape") {
+      setFocusIdx(null);
+    }
+  };
+
   return (
     <div className={cn("w-full space-y-2 min-w-0", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[12px] font-medium text-[var(--gov-muted)] truncate">
+          <div className="text-xs font-medium text-[var(--gov-muted)] truncate">
             {title}
           </div>
           <div className="flex items-baseline gap-2 mt-0.5">
-            <span className="text-[18px] font-semibold tracking-tight text-[var(--gov-text)] gov-tabular leading-none">
+            <span className="text-lg font-semibold tracking-tight text-[var(--gov-text)] gov-tabular leading-none">
               {activePoint.value.toLocaleString("vi-VN")}
             </span>
-            <span className="text-[11px] text-[var(--gov-muted)]">
+            <span className="text-[0.6875rem] text-[var(--gov-muted)]">
               {unit} · {activePoint.label}
             </span>
           </div>
@@ -98,7 +134,7 @@ export function Sparkline({
         {showDelta && (
           <span
             className={cn(
-              "inline-flex items-center px-2 py-0.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium gov-tabular",
+              "inline-flex items-center px-2 py-0.5 rounded-[var(--gov-radius-sm)] text-[0.6875rem] font-medium gov-tabular",
               deltaPct >= 0
                 ? "bg-[var(--gov-success-soft)] text-[var(--gov-success-fg)]"
                 : "bg-[var(--gov-danger-soft)] text-[var(--gov-danger-fg)]",
@@ -109,13 +145,19 @@ export function Sparkline({
         )}
       </div>
 
-      <div className="w-full">
+      <div ref={containerRef} className="w-full min-w-0">
         <svg
           role="img"
+          tabIndex={0}
           aria-label={ariaSummary}
           viewBox={`0 0 ${width} ${height}`}
-          className={cn("w-full overflow-visible", TONE_CLASSES[tone])}
+          className={cn(
+            "block w-full overflow-visible rounded-[var(--gov-radius-sm)]",
+            TONE_CLASSES[tone],
+          )}
           style={{ height: `${height}px` }}
+          onKeyDown={onKeyDown}
+          onBlur={() => setFocusIdx(null)}
           onMouseLeave={() => setFocusIdx(null)}
         >
           <defs>
@@ -160,7 +202,7 @@ export function Sparkline({
         </svg>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] text-[var(--gov-muted)] gov-tabular">
+      <div className="flex items-center justify-between text-[0.6875rem] text-[var(--gov-muted)] gov-tabular">
         <span>{data[0].label}</span>
         <span>{data[data.length - 1].label}</span>
       </div>

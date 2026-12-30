@@ -122,7 +122,7 @@ export function DataTable({
                     className="h-4 w-4 accent-[var(--gov-primary)] cursor-pointer"
                   />
                 </TableCell>
-                <TableCell className="font-mono font-semibold text-[var(--gov-primary)]">
+                <TableCell className="font-mono font-semibold text-[var(--gov-primary-soft-fg)]">
                   {row.code}
                 </TableCell>
                 <TableCell className="font-medium max-w-xs">{row.title}</TableCell>

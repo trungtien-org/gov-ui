@@ -54,7 +54,7 @@ export function Leaderboard({
                 <Badge size="sm" variant="info">
                   {entry.tag}
                 </Badge>
-                <span className="font-mono text-sm font-semibold text-[var(--gov-primary)] gov-tabular">
+                <span className="font-mono text-sm font-semibold text-[var(--gov-primary-soft-fg)] gov-tabular">
                   {entry.score.toFixed(1)}
                 </span>
               </div>

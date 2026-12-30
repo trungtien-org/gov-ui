@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 const calloutVariants = cva(
-  "relative w-full rounded-r-[var(--gov-radius-control)] border-y border-r border-[var(--gov-border)] border-l-[3px] bg-[var(--gov-surface-alt)]/55 px-4 py-3 text-[13px] text-[var(--gov-text)]",
+  "gov-callout relative w-full rounded-r-[var(--gov-radius-control)] border-l-[3px] bg-[var(--gov-surface-alt)]/70 px-4 py-3 text-[0.8125rem] text-[var(--gov-text)]",
   {
     variants: {
       variant: {
@@ -30,6 +30,7 @@ export interface CalloutProps
   citation?: string;
   icon?: React.ReactNode;
   action?: React.ReactNode;
+  live?: "off" | "polite" | "assertive";
 }
 
 export function Callout({
@@ -39,14 +40,17 @@ export function Callout({
   citation,
   icon,
   action,
+  live = "off",
   children,
   ...props
 }: CalloutProps) {
-  const isUrgent = variant === "danger" || variant === "warning";
+  const role =
+    live === "assertive" ? "alert" : live === "polite" ? "status" : "note";
 
   return (
     <div
-      role={isUrgent ? "alert" : "note"}
+      role={role}
+      aria-live={live === "off" ? undefined : live}
       className={cn(calloutVariants({ variant }), className)}
       {...props}
     >
@@ -62,15 +66,15 @@ export function Callout({
           )}
           <div className="min-w-0 space-y-1">
             {title && (
-              <div className="text-[13px] font-semibold leading-snug text-[var(--gov-text)]">
+              <div className="text-[0.8125rem] font-semibold leading-snug text-[var(--gov-text)]">
                 {title}
               </div>
             )}
-            <div className="text-[13px] leading-relaxed text-[var(--gov-muted)]">
+            <div className="text-[0.8125rem] leading-relaxed text-[var(--gov-muted)]">
               {children}
             </div>
             {citation && (
-              <div className="pt-0.5 text-[11px] font-medium text-[var(--gov-muted)] gov-tabular">
+              <div className="pt-0.5 text-[0.6875rem] font-medium text-[var(--gov-muted)] gov-tabular">
                 {citation}
               </div>
             )}

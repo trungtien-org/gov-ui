@@ -29,12 +29,15 @@ import {
   CopyField,
   Countdown,
   DatePicker,
+  DescriptionList,
   Dialog,
   Drawer,
   DropdownMenu,
   EmptyState,
   ErrorSummary,
+  FileAttachment,
   FileDropzone,
+  FilterChipBar,
   FormField,
   GovBuildingIcon,
   GovEmblemIcon,
@@ -238,7 +241,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     code: `<AnimatedNumber value={99.4} decimals={1} suffix="%" />`,
     render: () => (
       <div className="flex items-baseline gap-6">
-        <AnimatedNumber value={99.4} decimals={1} suffix="%" className="text-2xl text-[var(--gov-primary)]" />
+        <AnimatedNumber value={99.4} decimals={1} suffix="%" className="text-2xl text-[var(--gov-primary-soft-fg)]" />
         <AnimatedNumber value={14820} suffix=" hồ sơ" className="text-lg text-[var(--gov-text)]" />
       </div>
     ),
@@ -1432,14 +1435,15 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     descriptionEn: "Pointer & keyboard resizable dual pane for comparing sample decrees and routing memos with mobile switcher collapse.",
     kind: "ui",
     wide: true,
-    code: `<SplitPane leftTitle="Dự thảo văn bản mẫu" rightTitle="Phiếu tờ trình đối chiếu" left={...} right={...} />`,
+    code: `<SplitPane variant="flush" leftTitle="Dự thảo văn bản mẫu" rightTitle="Phiếu tờ trình đối chiếu" left={...} right={...} />`,
     render: () => (
       <SplitPane
+        variant="flush"
         leftTitle="Dự thảo Quyết định (428/QĐ-MHU)"
         rightTitle="Tờ trình thẩm định (HS-2026-000123)"
         defaultSplit={52}
         left={
-          <div className="space-y-2 text-[13px] leading-relaxed">
+          <div className="space-y-2 text-[0.8125rem] leading-relaxed">
             <div className="font-semibold text-[var(--gov-text)]">Điều 1. Phạm vi áp dụng mẫu</div>
             <p className="text-[var(--gov-muted)]">
               Ban hành bộ tiêu chuẩn giao diện web cho cổng dịch vụ công dvc-mau.example.vn và cổng đào tạo daotao-mau.example.vn theo WCAG 2.2 AA/AAA.
@@ -1447,7 +1451,7 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
           </div>
         }
         right={
-          <div className="space-y-2 text-[13px] leading-relaxed">
+          <div className="space-y-2 text-[0.8125rem] leading-relaxed">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-[var(--gov-text)]">Ý kiến Phòng Pháp chế mẫu</span>
               <StatusDot status="completed" size="sm" label="Đã đối chiếu" />
@@ -1460,4 +1464,113 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
       />
     ),
   },
+  {
+    slug: "description-list",
+    titleVi: "DescriptionList (Bảng Trích yếu Key–Value)",
+    titleEn: "DescriptionList",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Bảng mô tả <dl>/<dt>/<dd> gọn sạch cho chi tiết hồ sơ một cửa, lý lịch sinh viên và thông tin văn bản, hỗ trợ sao chép 1 chạm.",
+    descriptionEn: "Clean semantic <dl>/<dt>/<dd> metadata summary for dossiers, student records, and decrees with tabular numerals and optional copy actions.",
+    kind: "ui",
+    code: `<DescriptionList\n  columns={2}\n  items={[\n    { label: "Mã hồ sơ", value: "HS-2026-000123", mono: true, copyValue: "HS-2026-000123" },\n    { label: "Người nộp", value: "Nguyễn Văn Mẫu" },\n  ]}\n/>`,
+    render: () => (
+      <DescriptionList
+        columns={2}
+        items={[
+          { label: "Mã hồ sơ", value: "HS-2026-000123", mono: true, copyValue: "HS-2026-000123" },
+          { label: "Mã sinh viên", value: "MHU-2026-001", mono: true, copyValue: "MHU-2026-001" },
+          { label: "Người nộp", value: "Nguyễn Văn Mẫu" },
+          { label: "Hạn trả kết quả", value: "30/12/2026 17:00", mono: true },
+          { label: "Đơn vị tiếp nhận", value: "Bộ phận Một cửa — dvc-mau.example.vn", span: 2 },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "file-attachment",
+    titleVi: "FileAttachment (Tệp Đính kèm & Chứng thực CA)",
+    titleEn: "FileAttachment",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Hàng tệp đính kèm 1 dòng hiển thị định dạng monospace, dung lượng KB/MB thẳng cột, huy hiệu ký số Demo-CA và nút thao tác chuẩn cảm ứng.",
+    descriptionEn: "Single-row attachment display with fixed format badge, tabular file size, CA signature verification, and touch-safe preview/download/remove actions.",
+    kind: "ui",
+    code: `<FileAttachment\n  name="428-QD-MHU-Mau.pdf"\n  sizeBytes={430080}\n  fileType="PDF"\n  signedBy="Demo-CA"\n  onDownload={() => {}}\n/>`,
+    render: () => <FileAttachmentDemo />,
+  },
+  {
+    slug: "filter-chip-bar",
+    titleVi: "FilterChipBar (Thanh Bộ lọc Nhanh aria-pressed)",
+    titleEn: "FilterChipBar",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Thanh chip lọc nhanh đơn/đa chọn có aria-pressed, bộ đếm tabular-nums, nút Đặt lại và cuộn ngang mượt trên di động.",
+    descriptionEn: "Accessible single- or multi-select filter chip bar with aria-pressed states, tabular counts, reset action, and mobile scroll fade.",
+    kind: "ui",
+    code: `<FilterChipBar\n  options={[\n    { value: "all", label: "Tất cả", count: 24 },\n    { value: "urgent", label: "Hỏa tốc", count: 3 },\n    { value: "signed", label: "Đã ký Demo-CA", count: 13 },\n  ]}\n  value={active}\n  onValueChange={setActive}\n  onReset={() => setActive("all")}\n/>`,
+    render: () => <FilterChipBarDemo />,
+  },
 ];
+
+function FileAttachmentDemo() {
+  const [notice, setNotice] = React.useState("");
+  return (
+    <div className="space-y-2.5 min-w-0">
+      <FileAttachment
+        name="428-QD-MHU-Mau.pdf"
+        sizeBytes={430080}
+        fileType="PDF"
+        signedBy="Demo-CA"
+        onPreview={() => setNotice("Đang xem trước 428-QD-MHU-Mau.pdf")}
+        onDownload={() => setNotice("Đã mô phỏng tải 428-QD-MHU-Mau.pdf")}
+      />
+      <FileAttachment
+        name="Bang-diem-MHU-2026-001.pdf"
+        sizeBytes={189440}
+        fileType="PDF"
+        signedBy="daotao-mau.example.vn"
+        onPreview={() => setNotice("Đang xem trước Bang-diem-MHU-2026-001.pdf")}
+        onDownload={() => setNotice("Đã mô phỏng tải Bang-diem-MHU-2026-001.pdf")}
+      />
+      <FileAttachment
+        name="To-trinh-du-thao.docx"
+        sizeBytes={94208}
+        fileType="DOCX"
+        status="uploading"
+        progress={68}
+      />
+      {notice && (
+        <p role="status" aria-live="polite" className="text-xs text-[var(--gov-muted)]">
+          {notice}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function FilterChipBarDemo() {
+  const [selected, setSelected] = React.useState<string>("all");
+  const options = [
+    { value: "all", label: "Tất cả", count: 24 },
+    { value: "urgent", label: "Hỏa tốc", count: 3 },
+    { value: "pending", label: "Chờ duyệt", count: 8 },
+    { value: "signed", label: "Đã ký Demo-CA", count: 13 },
+  ];
+  const current = options.find((o) => o.value === selected);
+  return (
+    <div className="space-y-2.5 min-w-0">
+      <FilterChipBar
+        ariaLabel="Lọc sổ văn bản mẫu"
+        options={options}
+        value={selected}
+        onValueChange={(next) => setSelected(String(next))}
+        onReset={() => setSelected("all")}
+        liveSummary={`Đang lọc: ${current?.label ?? selected}`}
+      />
+      <div className="text-xs text-[var(--gov-muted)] gov-tabular">
+        Đang hiển thị nhóm: <strong className="text-[var(--gov-text)]">{current?.label}</strong> ({current?.count} văn bản mẫu)
+      </div>
+    </div>
+  );
+}

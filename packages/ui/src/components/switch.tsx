@@ -36,14 +36,14 @@ export function Switch({
         defaultChecked={defaultChecked}
         disabled={disabled}
         onCheckedChange={(val) => onCheckedChange?.(Boolean(val))}
-        className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] p-0.5 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] data-[checked]:bg-[var(--gov-primary)] data-[checked]:border-[var(--gov-primary)]"
+        className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-[var(--gov-border-strong)] bg-[var(--gov-surface-alt)] p-0.5 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] data-[checked]:bg-[var(--gov-primary)] data-[checked]:border-[var(--gov-primary)] before:content-[''] before:absolute before:-inset-1.5"
       >
-        <BaseSwitch.Thumb className="block h-3.5 w-3.5 rounded-full bg-[var(--gov-surface)] shadow-xs transition-transform duration-[var(--gov-dur-glide)] ease-[var(--gov-ease-glide)] translate-x-0 data-[checked]:translate-x-4" />
+        <BaseSwitch.Thumb className="block h-3.5 w-3.5 rounded-full bg-[var(--gov-surface)] shadow-xs transition-transform duration-[var(--gov-dur-glide)] ease-[var(--gov-ease-glide)] translate-x-0 data-[checked]:translate-x-4 data-[checked]:bg-[var(--gov-primary-fg)]" />
       </BaseSwitch.Root>
       {(label || description) && (
         <span className="flex flex-col">
-          {label && <span className="text-[13px] font-medium text-[var(--gov-text)]">{label}</span>}
-          {description && <span className="text-[12px] text-[var(--gov-muted)]">{description}</span>}
+          {label && <span className="text-[0.8125rem] font-medium text-[var(--gov-text)]">{label}</span>}
+          {description && <span className="text-xs text-[var(--gov-muted)]">{description}</span>}
         </span>
       )}
     </label>

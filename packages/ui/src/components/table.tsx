@@ -8,7 +8,7 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
   return (
     <div className="w-full overflow-x-auto rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)]">
       <table
-        className={cn("w-full border-collapse text-left text-[13px] gov-tabular", className)}
+        className={cn("w-full border-collapse text-left text-[0.8125rem] gov-tabular", className)}
         {...props}
       />
     </div>
@@ -22,7 +22,7 @@ export function TableHeader({
   return (
     <thead
       className={cn(
-        "bg-[var(--gov-surface-alt)]/55 border-b border-[var(--gov-border)] text-[12px] font-medium text-[var(--gov-muted)]",
+        "bg-[var(--gov-surface-alt)]/55 border-b border-[var(--gov-border)] text-xs font-medium text-[var(--gov-muted)]",
         className,
       )}
       {...props}
@@ -41,7 +41,7 @@ export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTable
   return (
     <tr
       className={cn(
-        "hover:bg-[var(--gov-surface-alt)]/45 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+        "h-[var(--gov-row-h)] hover:bg-[var(--gov-surface-alt)]/45 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
         className,
       )}
       {...props}
@@ -50,9 +50,9 @@ export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTable
 }
 
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
-  return <th className={cn("px-3.5 py-2.5 font-medium whitespace-nowrap", className)} {...props} />;
+  return <th className={cn("px-3.5 py-2 font-medium whitespace-nowrap", className)} {...props} />;
 }
 
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
-  return <td className={cn("px-3.5 py-2.5 text-[var(--gov-text)] align-middle", className)} {...props} />;
+  return <td className={cn("px-3.5 py-2 text-[var(--gov-text)] align-middle", className)} {...props} />;
 }

@@ -41,7 +41,7 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
               aria-pressed={active}
               onClick={() => setTheme(t)}
               className={cn(
-                "inline-flex h-7 items-center gap-1.5 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+                "inline-flex h-7 items-center gap-1.5 px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
                 active
                   ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)]"
                   : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
@@ -71,7 +71,7 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
               aria-pressed={scale === s.id}
               onClick={() => setScale(s.id)}
               className={cn(
-                "px-2 h-6 text-[11px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
+                "px-2 h-6 text-[0.6875rem] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]",
                 scale === s.id
                   ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
                   : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]",
@@ -85,7 +85,7 @@ export function GovThemeBar({ locale = "vi", className }: GovThemeBarProps) {
         <button
           type="button"
           onClick={toggleMode}
-          className="h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+          className="h-7 px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
         >
           {mode === "light"
             ? locale === "vi"

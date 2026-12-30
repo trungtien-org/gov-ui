@@ -46,8 +46,16 @@ export function Accordion({
               </span>
             </BaseAccordion.Trigger>
           </BaseAccordion.Header>
-          <BaseAccordion.Panel className="px-4 pb-4 pt-1 text-sm text-[var(--gov-muted)] leading-relaxed">
-            {item.content}
+          <BaseAccordion.Panel
+            keepMounted
+            className="gov-fold data-[open]:grid-rows-[1fr] data-[open]:opacity-100"
+            data-open={undefined}
+          >
+            <div>
+              <div className="px-4 pb-4 pt-1 text-sm text-[var(--gov-muted)] leading-relaxed">
+                {item.content}
+              </div>
+            </div>
           </BaseAccordion.Panel>
         </BaseAccordion.Item>
       ))}

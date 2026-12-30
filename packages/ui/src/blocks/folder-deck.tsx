@@ -44,13 +44,13 @@ export function FolderDeck({ className }: FolderDeckProps) {
                 {folder.count} tệp
               </Badge>
             </div>
-            <div className="font-mono text-[11px] font-semibold text-[var(--gov-muted)]">
+            <div className="font-mono text-[0.6875rem] font-semibold text-[var(--gov-muted)]">
               {folder.code}
             </div>
             <div className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
               {folder.title}
             </div>
-            <div className="text-[11px] text-[var(--gov-muted)]">{folder.tag}</div>
+            <div className="text-[0.6875rem] text-[var(--gov-muted)]">{folder.tag}</div>
           </button>
         ))}
       </CardContent>

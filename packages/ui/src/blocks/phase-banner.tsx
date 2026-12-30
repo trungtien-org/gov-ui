@@ -62,7 +62,7 @@ export function PhaseBanner({
       role="region"
       aria-label={locale === "vi" ? "Trạng thái triển khai dịch vụ" : "Service phase banner"}
       className={cn(
-        "gov-phase-banner w-full border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/55 px-4 py-2.5 text-[12px] text-[var(--gov-text)]",
+        "gov-phase-banner w-full border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/55 px-4 py-2.5 text-xs text-[var(--gov-text)]",
         className,
       )}
       {...props}

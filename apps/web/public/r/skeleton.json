@@ -13,7 +13,7 @@
       "path": "gov-ui/components/skeleton.tsx",
       "type": "registry:ui",
       "target": "src/components/ui/gov/skeleton.tsx",
-      "content": "/**\n * @registry name=\"skeleton\" type=\"ui\" title=\"Skeleton\" description=\"Accessible loading placeholder respecting reduced-motion settings.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)] border border-[var(--gov-border)]/50\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "/**\n * @registry name=\"skeleton\" type=\"ui\" title=\"Skeleton\" description=\"Accessible loading placeholder respecting reduced-motion settings.\" dependencies=\"\"\n */\nimport * as React from \"react\";\nimport { cn } from \"@/lib/gov/cn\";\n\nexport function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={cn(\n        \"animate-pulse motion-reduce:animate-none rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

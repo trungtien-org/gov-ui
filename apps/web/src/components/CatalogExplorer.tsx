@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button, EmptyState, Input } from "@trungtien-org/gov-ui";
+import { Badge, Button, EmptyState, FilterChipBar, Input } from "@trungtien-org/gov-ui";
 import { COPY, type Locale } from "../i18n";
 import type { ShowcaseEntry } from "../data/types";
 import { ShowcaseCard } from "./ShowcaseCard";
@@ -27,10 +27,18 @@ export function CatalogExplorer({
   const [activeGroup, setActiveGroup] = React.useState("ALL");
   const t = COPY[locale];
 
-  const groups = React.useMemo(() => {
-    const map = new Map<string, string>();
+  const groupCounts = React.useMemo(() => {
+    const map = new Map<string, { label: string; count: number }>();
     for (const item of items) {
-      map.set(item.groupEn, locale === "vi" ? item.groupVi : item.groupEn);
+      const existing = map.get(item.groupEn);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(item.groupEn, {
+          label: locale === "vi" ? item.groupVi : item.groupEn,
+          count: 1,
+        });
+      }
     }
     return Array.from(map.entries());
   }, [items, locale]);
@@ -56,10 +64,10 @@ export function CatalogExplorer({
       <div className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div className="space-y-1">
-            <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--gov-text)]">
+            <h1 className="text-xl sm:text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)]">
               {locale === "vi" ? headingVi : headingEn}
             </h1>
-            <p className="text-[13px] text-[var(--gov-muted)] max-w-[65ch]">
+            <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[65ch]">
               {locale === "vi" ? subtitleVi : subtitleEn}
             </p>
           </div>
@@ -68,41 +76,43 @@ export function CatalogExplorer({
           </Badge>
         </div>
 
-        {/* Single-row 32px Toolbar */}
-        <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between pt-1">
-          <Input
-            aria-label={t.searchPlaceholder}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.searchPlaceholder}
-            className="md:max-w-xs"
-          />
-          <div className="flex flex-wrap gap-1">
-            <button
-              type="button"
-              onClick={() => setActiveGroup("ALL")}
-              className={`h-8 px-3 text-[12px] font-medium rounded-[var(--gov-radius-control)] border cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
-                activeGroup === "ALL"
-                  ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
-                  : "bg-[var(--gov-surface)] text-[var(--gov-muted)] border-[var(--gov-border)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]"
-              }`}
-            >
-              {t.allGroups}
-            </button>
-            {groups.map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setActiveGroup(key)}
-                className={`h-8 px-3 text-[12px] font-medium rounded-[var(--gov-radius-control)] border cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
-                  activeGroup === key
-                    ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
-                    : "bg-[var(--gov-surface)] text-[var(--gov-muted)] border-[var(--gov-border)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+        {/* Single-row Toolbar powered by FilterChipBar */}
+        <div className="flex flex-col gap-2.5 pt-1">
+          <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center justify-between">
+            <Input
+              aria-label={t.searchPlaceholder}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              className="md:max-w-xs"
+            />
+            <FilterChipBar
+              ariaLabel={locale === "vi" ? "Lọc theo nhóm thành phần" : "Filter by category"}
+              value={activeGroup}
+              onValueChange={(next) => setActiveGroup(String(next))}
+              onReset={
+                activeGroup !== "ALL" || query.trim() !== ""
+                  ? () => {
+                      setQuery("");
+                      setActiveGroup("ALL");
+                    }
+                  : undefined
+              }
+              resetLabel={locale === "vi" ? "Đặt lại" : "Reset"}
+              liveSummary={
+                locale === "vi"
+                  ? `Hiển thị ${filtered.length} trên ${items.length} mục`
+                  : `Showing ${filtered.length} of ${items.length} items`
+              }
+              options={[
+                { value: "ALL", label: t.allGroups, count: items.length },
+                ...groupCounts.map(([key, meta]) => ({
+                  value: key,
+                  label: meta.label,
+                  count: meta.count,
+                })),
+              ]}
+            />
           </div>
         </div>
       </div>

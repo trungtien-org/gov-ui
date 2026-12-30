@@ -61,7 +61,7 @@ export function Combobox({
           setQuery(e.target.value);
           setOpen(true);
         }}
-        className="gov-input-surface flex h-8 w-full px-3 py-1 text-[13px]"
+        className="gov-input-surface flex h-8 w-full px-3 py-1 text-[0.8125rem]"
       />
       {open && (
         <ul
@@ -84,7 +84,7 @@ export function Combobox({
                   className={cn(
                     "w-full px-3 py-2 text-left text-sm flex items-center justify-between gap-2 hover:bg-[var(--gov-surface-alt)] cursor-pointer",
                     opt.value === selectedValue &&
-                      "bg-[var(--gov-primary-soft)] font-semibold text-[var(--gov-primary)]",
+                      "bg-[var(--gov-primary-soft)] font-semibold text-[var(--gov-primary-soft-fg)]",
                   )}
                 >
                   <span>{opt.label}</span>

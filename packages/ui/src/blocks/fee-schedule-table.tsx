@@ -77,7 +77,7 @@ export function FeeScheduleTable({ items = DEFAULT_FEES, className }: FeeSchedul
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.code}>
-                <TableCell className="font-mono text-xs font-semibold text-[var(--gov-primary)]">
+                <TableCell className="font-mono text-xs font-semibold text-[var(--gov-primary-soft-fg)]">
                   {item.code}
                 </TableCell>
                 <TableCell className="font-medium">{item.name}</TableCell>
@@ -104,7 +104,7 @@ export function FeeScheduleTable({ items = DEFAULT_FEES, className }: FeeSchedul
           </div>
           <div className="sm:text-right shrink-0">
             <div className="text-xs text-[var(--gov-muted)]">Dự kiến phải đóng</div>
-            <div className="text-lg font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
+            <div className="text-lg font-mono font-semibold text-[var(--gov-primary-soft-fg)] gov-tabular">
               {fmtVnd(estimated)}
             </div>
           </div>

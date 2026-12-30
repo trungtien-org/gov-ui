@@ -18,13 +18,13 @@ export const buttonVariants = cva(
         ghost:
           "bg-transparent text-[var(--gov-text)] border border-transparent rounded-[var(--gov-radius-control)] hover:bg-[var(--gov-surface-alt)]",
         danger:
-          "bg-[var(--gov-danger)] text-[var(--gov-primary-fg)] border-[length:var(--gov-border-width)] border-[var(--gov-danger)] rounded-[var(--gov-radius-control)] hover:opacity-90 active:scale-[0.97]",
+          "bg-[var(--gov-danger-fill)] text-[var(--gov-danger-fg-on-fill)] border-[length:var(--gov-border-width)] border-[var(--gov-danger-fill)] rounded-[var(--gov-radius-control)] hover:opacity-90 active:scale-[0.97]",
         link: "bg-transparent text-[var(--gov-link)] underline underline-offset-4 hover:opacity-80 p-0 h-auto",
       },
       size: {
-        sm: "h-7 px-2.5 text-[12px]",
-        md: "h-8 px-3 text-[13px]",
-        lg: "h-9 px-4 text-[14px]",
+        sm: "h-[var(--gov-ctrl-h-sm)] px-2.5 text-xs",
+        md: "h-[var(--gov-ctrl-h-md)] px-3 text-[0.8125rem]",
+        lg: "h-[var(--gov-ctrl-h-lg)] px-4 text-sm",
       },
     },
     defaultVariants: {

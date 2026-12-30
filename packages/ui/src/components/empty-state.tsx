@@ -12,6 +12,7 @@ export interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {
   action?: React.ReactNode;
   secondaryAction?: React.ReactNode;
   compact?: boolean;
+  live?: boolean;
 }
 
 export function EmptyState({
@@ -21,15 +22,16 @@ export function EmptyState({
   action,
   secondaryAction,
   compact = false,
+  live = false,
   className,
   ...props
 }: EmptyStateProps) {
   return (
     <div
       role="status"
-      aria-live="polite"
+      aria-live={live ? "polite" : "off"}
       className={cn(
-        "w-full rounded-[var(--gov-radius)] border border-dashed border-[var(--gov-border-strong)]/60 bg-[var(--gov-surface-alt)]/35 flex flex-col items-center justify-center text-center",
+        "w-full rounded-[var(--gov-radius)] border-[length:var(--gov-border-width)] border-dashed border-[var(--gov-border-strong)]/60 bg-[var(--gov-surface-alt)]/35 flex flex-col items-center justify-center text-center",
         compact ? "px-4 py-6 gap-2.5" : "px-6 py-10 gap-3",
         className,
       )}
@@ -43,11 +45,11 @@ export function EmptyState({
       </div>
 
       <div className="space-y-1 max-w-[44ch]">
-        <h3 className="text-[14px] font-semibold tracking-tight text-[var(--gov-text)]">
+        <h3 className="text-sm font-semibold tracking-tight text-[var(--gov-text)]">
           {title}
         </h3>
         {description && (
-          <p className="text-[13px] text-[var(--gov-muted)] leading-relaxed">
+          <p className="text-[0.8125rem] text-[var(--gov-muted)] leading-relaxed">
             {description}
           </p>
         )}

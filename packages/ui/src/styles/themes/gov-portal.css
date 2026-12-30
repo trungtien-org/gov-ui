@@ -24,6 +24,7 @@
   --gov-primary-hover: oklch(0.405 0.175 26);
   --gov-primary-fg: oklch(0.99 0 0);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 10%, transparent);
+  --gov-primary-soft-fg: oklch(0.39 0.16 26);
   --gov-secondary: oklch(0.38 0.12 258);
   --gov-accent: oklch(0.64 0.13 82);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 13%, transparent);
@@ -63,10 +64,11 @@
   --gov-border: oklch(0.29 0.009 25);
   --gov-border-strong: oklch(0.42 0.012 25);
 
-  --gov-primary: oklch(0.61 0.195 25);
-  --gov-primary-hover: oklch(0.66 0.195 25);
+  --gov-primary: oklch(0.55 0.19 25);
+  --gov-primary-hover: oklch(0.50 0.19 25);
   --gov-primary-fg: oklch(0.99 0 0);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 16%, transparent);
+  --gov-primary-soft-fg: oklch(0.86 0.11 25);
   --gov-secondary: oklch(0.72 0.12 252);
   --gov-accent: oklch(0.78 0.13 84);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 16%, transparent);
@@ -81,6 +83,8 @@
   --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 15%, transparent);
   --gov-warning-fg: oklch(0.87 0.10 80);
   --gov-danger: oklch(0.65 0.18 25);
+  --gov-danger-fill: oklch(0.53 0.19 25);
+  --gov-danger-fg-on-fill: oklch(0.99 0 0);
   --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 16%, transparent);
   --gov-danger-fg: oklch(0.84 0.12 25);
   --gov-info: oklch(0.72 0.13 238);

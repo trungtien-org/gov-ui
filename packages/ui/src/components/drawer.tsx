@@ -25,13 +25,13 @@ export function Drawer({
     <BaseDialog.Root>
       <BaseDialog.Trigger render={<span className="inline-flex">{trigger}</span>} />
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/50" />
+        <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity duration-[var(--gov-dur)] ease-[var(--gov-ease-out)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-[var(--gov-dur-fast)] motion-reduce:transition-none" />
         <BaseDialog.Popup
           className={cn(
-            "gov-card fixed z-50 bg-[var(--gov-surface)] overflow-y-auto",
+            "gov-card fixed z-50 bg-[var(--gov-surface)] overflow-y-auto transition-[opacity,transform] duration-[var(--gov-dur)] ease-[var(--gov-ease-out)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-[var(--gov-dur-fast)] motion-reduce:transition-none",
             side === "bottom"
-              ? "inset-x-0 bottom-0 max-h-[80vh] rounded-b-none"
-              : "inset-y-0 right-0 w-[min(92vw,420px)] rounded-r-none",
+              ? "inset-x-0 bottom-0 max-h-[80vh] max-h-[80dvh] rounded-b-none data-[starting-style]:translate-y-4 data-[ending-style]:translate-y-4"
+              : "inset-y-0 right-0 w-[min(92vw,420px)] rounded-r-none data-[starting-style]:translate-x-4 data-[ending-style]:translate-x-4",
           )}
         >
           <div className="gov-card-header-surface px-5 py-3.5 flex items-center justify-between gap-3">

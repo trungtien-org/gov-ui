@@ -105,7 +105,7 @@ export function OfficialNoticeBoard({
                       MỚI
                     </Badge>
                   )}
-                  <span className="font-mono text-xs font-semibold text-[var(--gov-primary)]">
+                  <span className="font-mono text-xs font-semibold text-[var(--gov-primary-soft-fg)]">
                     {item.docNumber}
                   </span>
                 </div>

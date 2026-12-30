@@ -8,6 +8,9 @@ export interface CodeBlockProps {
   code: string;
   language?: string;
   title?: string;
+  wrap?: boolean;
+  copyLabel?: string;
+  copiedLabel?: string;
   className?: string;
 }
 
@@ -15,6 +18,9 @@ export function CodeBlock({
   code,
   language = "tsx",
   title,
+  wrap = false,
+  copyLabel = "Sao chép",
+  copiedLabel = "✓ Đã chép",
   className,
 }: CodeBlockProps) {
   const [copied, setCopied] = React.useState(false);
@@ -32,25 +38,37 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]",
+        "flex flex-col overflow-hidden rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]",
         className,
       )}
     >
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-header-bg)] text-xs">
-        <span className="font-mono font-semibold text-[var(--gov-muted)]">
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-header-bg)] text-xs">
+        <span className="font-mono font-semibold text-[var(--gov-muted)] truncate">
           {title ?? language}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="px-2 py-0.5 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)] font-semibold hover:bg-[var(--gov-surface-alt)] cursor-pointer"
+          className="inline-flex min-w-[5.5rem] items-center justify-center px-2.5 py-1 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface)] text-[var(--gov-text)] font-medium shadow-xs hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
         >
-          {copied ? "✓ Đã sao chép" : "Sao chép"}
+          {copied ? copiedLabel : copyLabel}
         </button>
       </div>
-      <pre className="p-3.5 overflow-x-auto text-xs leading-relaxed font-mono text-[var(--gov-text)]">
-        <code>{code}</code>
-      </pre>
+      <div className="relative flex-1 min-w-0">
+        <pre
+          className={cn(
+            "h-full p-3.5 text-xs leading-relaxed font-mono text-[var(--gov-text)]",
+            wrap
+              ? "whitespace-pre-wrap break-words"
+              : "overflow-x-auto whitespace-pre",
+          )}
+        >
+          <code>{code}</code>
+        </pre>
+      </div>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? copiedLabel : ""}
+      </span>
     </div>
   );
 }

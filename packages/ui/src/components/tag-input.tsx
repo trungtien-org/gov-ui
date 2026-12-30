@@ -66,7 +66,7 @@ export function TagInput({
           }
         }}
         placeholder={placeholder}
-        className="flex-1 min-w-[140px] bg-transparent px-1.5 py-0.5 text-[13px] text-[var(--gov-text)] rounded-[var(--gov-radius-sm)] focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)]"
+        className="flex-1 min-w-[140px] bg-transparent px-1.5 py-0.5 text-[0.8125rem] text-[var(--gov-text)] rounded-[var(--gov-radius-sm)] focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)]"
       />
     </div>
   );

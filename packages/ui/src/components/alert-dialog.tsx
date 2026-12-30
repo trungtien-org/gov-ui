@@ -36,10 +36,10 @@ export function AlertDialog({
               "gov-card pointer-events-auto w-full max-w-[440px] p-5 shadow-[var(--gov-shadow-lg)]",
             )}
           >
-            <BaseAlertDialog.Title className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
+            <BaseAlertDialog.Title className="text-[0.9375rem] font-semibold tracking-tight text-[var(--gov-text)]">
               {title}
             </BaseAlertDialog.Title>
-            <BaseAlertDialog.Description className="mt-2 text-[13px] text-[var(--gov-muted)] leading-relaxed">
+            <BaseAlertDialog.Description className="mt-2 text-[0.8125rem] text-[var(--gov-muted)] leading-relaxed">
               {description}
             </BaseAlertDialog.Description>
             <div className="mt-5 flex justify-end gap-2">

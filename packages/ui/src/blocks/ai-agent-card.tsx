@@ -65,7 +65,7 @@ export function AiAgentCard({
             </Button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--gov-border)] text-[11px] text-[var(--gov-muted)]">
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--gov-border)] text-[0.6875rem] text-[var(--gov-muted)]">
           <span className="font-semibold">Nguồn trích dẫn:</span>
           {citations.map((c) => (
             <Badge key={c} size="sm" variant="default">

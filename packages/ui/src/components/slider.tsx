@@ -36,7 +36,7 @@ export function Slider({
       {label && (
         <div className="flex items-center justify-between text-xs font-semibold">
           <span className="text-[var(--gov-text)]">{label}</span>
-          <span className="font-mono text-[var(--gov-primary)] gov-tabular">
+          <span className="font-mono text-[var(--gov-primary-soft-fg)] gov-tabular">
             {current}
             {unit}
           </span>

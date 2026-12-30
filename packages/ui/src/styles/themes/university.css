@@ -11,10 +11,10 @@
   --gov-font-body: var(--gov-font-sans);
   --gov-font-heading: var(--gov-font-sans);
 
-  --gov-bg: oklch(0.985 0.004 250);
+  --gov-bg: oklch(0.978 0.008 250);
   --gov-surface: oklch(1 0 0);
-  --gov-surface-alt: oklch(0.956 0.008 250);
-  --gov-header-bg: oklch(0.978 0.005 250);
+  --gov-surface-alt: oklch(0.950 0.011 250);
+  --gov-header-bg: oklch(0.970 0.009 250);
   --gov-text: oklch(0.18 0.014 255);
   --gov-muted: oklch(0.46 0.015 255);
   --gov-border: oklch(0.895 0.010 250);
@@ -24,6 +24,7 @@
   --gov-primary-hover: oklch(0.41 0.175 260);
   --gov-primary-fg: oklch(0.99 0 0);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 10%, transparent);
+  --gov-primary-soft-fg: oklch(0.38 0.16 260);
   --gov-secondary: oklch(0.36 0.12 256);
   --gov-accent: oklch(0.64 0.14 75);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 12%, transparent);
@@ -40,7 +41,7 @@
   --gov-btn-ledge: none;
   --gov-row-h: 40px;
 
-  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-top: 2px solid color-mix(in oklch, var(--gov-primary) 28%, var(--gov-border));
   --gov-card-border-left: 1px solid var(--gov-border);
   --gov-card-pad: 20px;
 
@@ -67,6 +68,7 @@
   --gov-primary-hover: oklch(0.70 0.165 256);
   --gov-primary-fg: oklch(0.14 0.015 255);
   --gov-primary-soft: color-mix(in oklch, var(--gov-primary) 16%, transparent);
+  --gov-primary-soft-fg: oklch(0.86 0.10 256);
   --gov-secondary: oklch(0.74 0.13 252);
   --gov-accent: oklch(0.78 0.14 78);
   --gov-accent-soft: color-mix(in oklch, var(--gov-accent) 15%, transparent);
@@ -80,6 +82,8 @@
   --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 15%, transparent);
   --gov-warning-fg: oklch(0.87 0.10 80);
   --gov-danger: oklch(0.66 0.17 24);
+  --gov-danger-fill: oklch(0.53 0.19 25);
+  --gov-danger-fg-on-fill: oklch(0.99 0 0);
   --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 15%, transparent);
   --gov-danger-fg: oklch(0.84 0.12 24);
   --gov-info: oklch(0.72 0.13 238);
@@ -87,6 +91,11 @@
   --gov-info-fg: oklch(0.85 0.10 238);
 
   --gov-shadow: 0 1px 2px oklch(0 0 0 / 0.25);
-  --gov-card-border-top: 1px solid var(--gov-border);
+  --gov-card-border-top: 2px solid color-mix(in oklch, var(--gov-primary) 34%, var(--gov-border));
   --gov-card-border-left: 1px solid var(--gov-border);
+}
+
+/* Signature academic cobalt hairline on official strip */
+[data-gov-theme="university"] .gov-official-strip {
+  border-bottom: 1px solid color-mix(in oklch, var(--gov-primary) 32%, var(--gov-border));
 }

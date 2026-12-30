@@ -21,7 +21,7 @@ interface RegistryEntry {
 const TOOLS = [
   {
     name: "list_components",
-    description: "List all Gov UI registry items (foundation, 68 base UI primitives & civic micro-components, 49 public/university/enterprise/studio/template blocks).",
+    description: "List all Gov UI registry items (foundation, 71 base UI primitives & civic micro-components, 49 public/university/enterprise/studio/template blocks).",
     inputSchema: {
       type: "object",
       properties: {
@@ -223,7 +223,7 @@ export async function runMcpServer(cwd: string): Promise<void> {
           result: {
             protocolVersion: "2024-11-05",
             capabilities: { tools: {} },
-            serverInfo: { name: "gov-ui-mcp", version: "2.3.0" },
+            serverInfo: { name: "gov-ui-mcp", version: "2.3.1" },
           },
         },
         useContentLength,

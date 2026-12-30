@@ -89,7 +89,7 @@ export function FullChat({ className }: FullChatProps) {
                   : "bg-[var(--gov-surface-alt)]/60 border-[var(--gov-border)]",
               )}
             >
-              <div className="flex items-center justify-between gap-3 text-[11px] font-semibold text-[var(--gov-muted)] mb-1">
+              <div className="flex items-center justify-between gap-3 text-[0.6875rem] font-semibold text-[var(--gov-muted)] mb-1">
                 <span>{m.author}</span>
                 <span className="font-mono">{m.time}</span>
               </div>

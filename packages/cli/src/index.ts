@@ -193,12 +193,12 @@ async function cmdAdd(args: ParsedArgs): Promise<void> {
 
 function printHelp(): void {
   console.log(`
-GOV UI CLI (@trungtien-org/gov-ui-cli v2.3.0)
+GOV UI CLI (@trungtien-org/gov-ui-cli v2.3.1)
 Authoritative WCAG 2.2 AA/AAA UI System for Universities & Public Institutions
 
 Commands:
   gov-ui init                     Initialize components.json with @gov-ui registry
-  gov-ui list                     List all 120 registry components & institutional blocks
+  gov-ui list                     List all 123 registry components & institutional blocks
   gov-ui add <name...>            Install registry items + dependencies into your project
   gov-ui skill [list|add|show]    Inspect or install modular AI skills (.agents/skills or --claude)
   gov-ui mcp                      Start built-in stdio MCP server (8 tools) for AI coding agents

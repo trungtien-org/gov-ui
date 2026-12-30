@@ -61,7 +61,7 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
       {/* Breadcrumb */}
       <nav
         aria-label={locale === "vi" ? "Đường dẫn tài liệu" : "Documentation breadcrumb"}
-        className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--gov-muted)]"
+        className="flex flex-wrap items-center gap-2 text-xs text-[var(--gov-muted)]"
       >
         <a
           href={buildHref("/")}
@@ -98,15 +98,15 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
             href={`${REGISTRY_BASE}/${entry.slug}.json`}
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] font-mono text-[var(--gov-link)] hover:underline underline-offset-4"
+            className="text-[0.6875rem] font-mono text-[var(--gov-link)] hover:underline underline-offset-4"
           >
             r/{entry.slug}.json ↗
           </a>
         </div>
-        <h1 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-[var(--gov-text)]">
+        <h1 className="text-[1.375rem] sm:text-[1.625rem] font-semibold tracking-tight text-[var(--gov-text)]">
           {locale === "vi" ? entry.titleVi : entry.titleEn}
         </h1>
-        <p className="text-[14px] text-[var(--gov-muted)] max-w-[68ch] leading-relaxed">
+        <p className="text-sm text-[var(--gov-muted)] max-w-[68ch] leading-relaxed">
           {locale === "vi" ? entry.descriptionVi : entry.descriptionEn}
         </p>
       </header>
@@ -114,7 +114,7 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
       {/* Live Interactive Stage */}
       <section className="gov-card overflow-hidden">
         <div className="px-4 h-10 border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 flex items-center justify-between gap-2">
-          <span className="text-[12px] font-medium text-[var(--gov-text)]">
+          <span className="text-xs font-medium text-[var(--gov-text)]">
             {locale === "vi" ? "Bản xem trước tương tác thật" : "Live Interactive Preview"}
           </span>
           <Button variant="ghost" size="sm" onClick={copyShadcn}>
@@ -130,23 +130,35 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
         <div className="p-5 sm:p-6 bg-[var(--gov-surface)]">{entry.render()}</div>
       </section>
 
-      {/* Install & Usage */}
-      <section className="grid lg:grid-cols-2 gap-5">
-        <div className="space-y-2 min-w-0">
-          <h2 className="text-[14px] font-semibold text-[var(--gov-text)]">
+      {/* Install & Usage (equal-height columns + wrapped CLI) */}
+      <section className="grid lg:grid-cols-2 gap-5 items-stretch">
+        <div className="flex flex-col space-y-2 min-w-0">
+          <h2 className="text-sm font-semibold text-[var(--gov-text)]">
             {locale === "vi" ? "Cài đặt qua shadcn Registry (Chạy ngay)" : "Install via shadcn Registry"}
           </h2>
           <CodeBlock
             title="shadcn CLI"
             language="bash"
-            code={`${shadcnCmd}\n# hoặc qua CLI đóng gói (@trungtien-org/gov-ui-cli):\n${cliCmd}`}
+            wrap
+            copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+            copiedLabel={locale === "vi" ? "✓ Đã chép" : "✓ Copied"}
+            className="flex-1"
+            code={`${shadcnCmd}\n# ${locale === "vi" ? "hoặc qua CLI đóng gói" : "or via bundled CLI"} (@trungtien-org/gov-ui-cli):\n${cliCmd}`}
           />
         </div>
-        <div className="space-y-2 min-w-0">
-          <h2 className="text-[14px] font-semibold text-[var(--gov-text)]">
+        <div className="flex flex-col space-y-2 min-w-0">
+          <h2 className="text-sm font-semibold text-[var(--gov-text)]">
             {locale === "vi" ? "Mã sử dụng JSX" : "JSX Usage"}
           </h2>
-          <CodeBlock title="JSX" language="tsx" code={entry.code} />
+          <CodeBlock
+            title="JSX"
+            language="tsx"
+            wrap
+            copyLabel={locale === "vi" ? "Sao chép" : "Copy"}
+            copiedLabel={locale === "vi" ? "✓ Đã chép" : "✓ Copied"}
+            className="flex-1"
+            code={entry.code}
+          />
         </div>
       </section>
 
@@ -159,9 +171,9 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
           <a
             href={buildHref(`/docs/${prev.slug}`)}
             onClick={(e) => handleLink(e, `/docs/${prev.slug}`)}
-            className="gov-card px-3.5 py-2 text-[12px] hover:border-[var(--gov-border-strong)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+            className="gov-card px-3.5 py-2 text-xs hover:border-[var(--gov-border-strong)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
           >
-            <div className="text-[11px] text-[var(--gov-muted)]">
+            <div className="text-[0.6875rem] text-[var(--gov-muted)]">
               ← {locale === "vi" ? "Trước" : "Previous"}
             </div>
             <div className="font-medium text-[var(--gov-text)]">
@@ -176,9 +188,9 @@ export function DocDetailSection({ slug, locale, onNavigatePath }: DocDetailSect
           <a
             href={buildHref(`/docs/${next.slug}`)}
             onClick={(e) => handleLink(e, `/docs/${next.slug}`)}
-            className="gov-card px-3.5 py-2 text-[12px] text-right hover:border-[var(--gov-border-strong)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+            className="gov-card px-3.5 py-2 text-xs text-right hover:border-[var(--gov-border-strong)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
           >
-            <div className="text-[11px] text-[var(--gov-muted)]">
+            <div className="text-[0.6875rem] text-[var(--gov-muted)]">
               {locale === "vi" ? "Tiếp theo" : "Next"} →
             </div>
             <div className="font-medium text-[var(--gov-text)]">

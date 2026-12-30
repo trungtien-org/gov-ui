@@ -101,7 +101,7 @@ export function StepByStep({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5 min-w-0">
             <CardTitle>{title}</CardTitle>
-            <p className="text-[12px] text-[var(--gov-muted)]">{subtitle}</p>
+            <p className="text-xs text-[var(--gov-muted)]">{subtitle}</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {currentIdx >= 0 && (
@@ -112,7 +112,7 @@ export function StepByStep({
             <button
               type="button"
               onClick={toggleAll}
-              className="h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-link)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+              className="h-7 px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-link)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
             >
               {allOpen ? "Thu gọn tất cả" : "Mở tất cả bước"}
             </button>
@@ -141,7 +141,7 @@ export function StepByStep({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "h-7 w-7 rounded-full border text-[12px] font-mono font-semibold gov-tabular inline-flex items-center justify-center shrink-0 mt-0.5",
+                      "h-7 w-7 rounded-full border text-xs font-mono font-semibold gov-tabular inline-flex items-center justify-center shrink-0 mt-0.5",
                       isDone
                         ? "bg-[var(--gov-success-soft)] border-[var(--gov-success)]/50 text-[var(--gov-success-fg)]"
                         : isCurrent
@@ -159,7 +159,7 @@ export function StepByStep({
                         aria-expanded={expanded}
                         aria-controls={panelId}
                         onClick={() => toggleOne(step.id)}
-                        className="text-left text-[14px] font-semibold text-[var(--gov-text)] hover:text-[var(--gov-link)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                        className="text-left text-sm font-semibold text-[var(--gov-text)] hover:text-[var(--gov-link)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
                       >
                         <span>
                           Bước {index + 1}: {step.title}
@@ -168,7 +168,7 @@ export function StepByStep({
 
                       <div className="flex items-center gap-2 shrink-0">
                         {step.duration && (
-                          <span className="text-[11px] font-medium text-[var(--gov-muted)] gov-tabular">
+                          <span className="text-[0.6875rem] font-medium text-[var(--gov-muted)] gov-tabular">
                             {step.duration}
                           </span>
                         )}
@@ -182,10 +182,10 @@ export function StepByStep({
                     </div>
 
                     {expanded && (
-                      <div id={panelId} className="space-y-2 pt-0.5 text-[13px] text-[var(--gov-muted)]">
+                      <div id={panelId} className="space-y-2 pt-0.5 text-[0.8125rem] text-[var(--gov-muted)]">
                         <p className="leading-relaxed">{step.summary}</p>
                         {step.checklist && step.checklist.length > 0 && (
-                          <ul className="list-disc pl-5 space-y-1 text-[12px] text-[var(--gov-text)]">
+                          <ul className="list-disc pl-5 space-y-1 text-xs text-[var(--gov-text)]">
                             {step.checklist.map((item) => (
                               <li key={item}>{item}</li>
                             ))}

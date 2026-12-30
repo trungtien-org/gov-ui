@@ -59,7 +59,7 @@ export function OfficialDocumentViewer({
     <div className={cn("space-y-3", className)}>
       {showPrintButton && (
         <div className="flex flex-wrap items-center justify-between gap-2 gov-no-print">
-          <div className="text-[12px] font-medium text-[var(--gov-muted)]">
+          <div className="text-xs font-medium text-[var(--gov-muted)]">
             Thể thức chuẩn Phụ lục I — Nghị định 30/2020/NĐ-CP · Khổ giấy A4
           </div>
           <Button
@@ -76,41 +76,41 @@ export function OfficialDocumentViewer({
 
       <article
         data-gov-print-target="true"
-        className="gov-a4-sheet p-6 sm:p-10 rounded-[var(--gov-radius-sm)] text-[14px] leading-relaxed"
+        className="gov-a4-sheet p-6 sm:p-10 rounded-[var(--gov-radius-sm)] text-sm leading-relaxed"
       >
         {/* Quốc hiệu - Tiêu ngữ & Cơ quan ban hành */}
         <div className="grid sm:grid-cols-2 gap-6 text-center gov-decree-rule pb-4">
           <div className="space-y-0.5">
-            <div className="text-[12px] uppercase tracking-wide font-normal text-[var(--gov-doc-muted)]">
+            <div className="text-xs uppercase tracking-wide font-normal text-[var(--gov-doc-muted)]">
               {doc.parentAgency}
             </div>
-            <div className="text-[13px] uppercase font-semibold text-[var(--gov-doc-ink)]">
+            <div className="text-[0.8125rem] uppercase font-semibold text-[var(--gov-doc-ink)]">
               {doc.issuingAgency}
             </div>
             <div className="mx-auto mt-1 h-px w-24 bg-[var(--gov-doc-ink)]" />
-            <div className="pt-2 text-[13px] font-normal text-[var(--gov-doc-ink)] gov-tabular">
+            <div className="pt-2 text-[0.8125rem] font-normal text-[var(--gov-doc-ink)] gov-tabular">
               {doc.docNumber}
             </div>
           </div>
 
           <div className="space-y-0.5">
-            <div className="text-[12px] uppercase font-semibold tracking-tight text-[var(--gov-doc-ink)]">
+            <div className="text-xs uppercase font-semibold tracking-tight text-[var(--gov-doc-ink)]">
               CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
             </div>
-            <div className="text-[13px] font-semibold text-[var(--gov-doc-ink)]">
+            <div className="text-[0.8125rem] font-semibold text-[var(--gov-doc-ink)]">
               Độc lập - Tự do - Hạnh phúc
             </div>
             <div className="mx-auto mt-1 h-px w-40 bg-[var(--gov-doc-ink)]" />
-            <div className="pt-2 text-[13px] italic text-[var(--gov-doc-muted)]">{doc.placeAndDate}</div>
+            <div className="pt-2 text-[0.8125rem] italic text-[var(--gov-doc-muted)]">{doc.placeAndDate}</div>
           </div>
         </div>
 
         {/* Tên loại & Trích yếu */}
         <div className="mt-6 text-center space-y-1.5">
-          <h3 className="text-[15px] font-semibold uppercase tracking-wide text-[var(--gov-doc-ink)]">
+          <h3 className="text-[0.9375rem] font-semibold uppercase tracking-wide text-[var(--gov-doc-ink)]">
             {doc.docType}
           </h3>
-          <p className="text-[14px] font-semibold text-[var(--gov-doc-ink)] max-w-xl mx-auto">
+          <p className="text-sm font-semibold text-[var(--gov-doc-ink)] max-w-xl mx-auto">
             {doc.subject}
           </p>
           <div className="mx-auto mt-2 h-px w-36 bg-[var(--gov-doc-ink)]" />
@@ -127,7 +127,7 @@ export function OfficialDocumentViewer({
 
         {/* Nơi nhận & Chữ ký số CA */}
         <div className="mt-8 grid sm:grid-cols-2 gap-6 items-start">
-          <div className="text-[12px] text-[var(--gov-doc-muted)]">
+          <div className="text-xs text-[var(--gov-doc-muted)]">
             <div className="font-semibold italic mb-1 text-[var(--gov-doc-ink)]">Nơi nhận:</div>
             <ul className="space-y-0.5">
               {doc.recipients.map((r, i) => (
@@ -137,7 +137,7 @@ export function OfficialDocumentViewer({
           </div>
 
           <div className="text-center space-y-3">
-            <div className="text-[13px] font-semibold uppercase whitespace-pre-line text-[var(--gov-doc-ink)]">
+            <div className="text-[0.8125rem] font-semibold uppercase whitespace-pre-line text-[var(--gov-doc-ink)]">
               {doc.signerRole}
             </div>
             <DigitalSignatureBadge
@@ -147,7 +147,7 @@ export function OfficialDocumentViewer({
               caProvider={doc.caProvider ?? "Tổ chức Chứng thực Số Mẫu (Demo-CA)"}
               signedAt={doc.signedAt ?? "29/12/2026 09:42:15 +07:00"}
             />
-            <div className="text-[13px] font-semibold text-[var(--gov-doc-ink)]">{doc.signerName}</div>
+            <div className="text-[0.8125rem] font-semibold text-[var(--gov-doc-ink)]">{doc.signerName}</div>
           </div>
         </div>
       </article>

@@ -33,7 +33,7 @@ export function AuditLogTerminal({ className }: AuditLogTerminalProps) {
                 type="button"
                 onClick={() => setFilter(lvl)}
                 className={cn(
-                  "px-2 py-0.5 text-[11px] font-mono font-semibold rounded-[var(--gov-radius-sm)] border cursor-pointer",
+                  "px-2 py-0.5 text-[0.6875rem] font-mono font-semibold rounded-[var(--gov-radius-sm)] border cursor-pointer",
                   filter === lvl
                     ? "bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] border-[var(--gov-primary)]"
                     : "bg-[var(--gov-surface)] text-[var(--gov-text)] border-[var(--gov-border)]",
@@ -46,7 +46,7 @@ export function AuditLogTerminal({ className }: AuditLogTerminalProps) {
         </div>
       </CardHeader>
       <CardContent className="p-0">
-        <div className="bg-[var(--gov-terminal-bg)] text-[var(--gov-terminal-fg)] font-mono text-[12px] p-4 space-y-2 overflow-x-auto gov-tabular">
+        <div className="bg-[var(--gov-terminal-bg)] text-[var(--gov-terminal-fg)] font-mono text-xs p-4 space-y-2 overflow-x-auto gov-tabular">
           {visible.map((log, i) => (
             <div key={i} className="flex flex-wrap sm:flex-nowrap items-baseline gap-2.5 leading-relaxed">
               <span className="text-[var(--gov-terminal-muted)] shrink-0">{log.ts}</span>

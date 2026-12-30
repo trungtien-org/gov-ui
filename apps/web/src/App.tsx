@@ -133,6 +133,13 @@ function DocsShell({
 
   return (
     <div id="top" className="min-h-screen min-h-[100dvh] overflow-x-clip bg-[var(--gov-bg)] text-[var(--gov-text)] flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-[var(--gov-radius-control)] focus:bg-[var(--gov-primary)] focus:text-[var(--gov-primary-fg)] focus:text-xs focus:font-semibold"
+      >
+        {locale === "vi" ? "Chuyển tới nội dung chính" : "Skip to main content"}
+      </a>
+
       <div className="gov-no-print">
         <OfficialBanner
           locale={locale}
@@ -144,7 +151,7 @@ function DocsShell({
           }
         />
 
-        <header className="sticky top-0 z-30 border-b border-[var(--gov-border)] bg-[var(--gov-surface)]/92 backdrop-blur-md">
+        <header className="gov-sticky-header sticky top-0 z-30 border-b border-[var(--gov-border)] bg-[var(--gov-surface)]/92 backdrop-blur-md">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 min-h-[52px] flex items-center justify-between gap-3">
             {/* Brand + Single-Row Primary Nav */}
             <div className="flex items-center gap-3 min-w-0">
@@ -156,11 +163,11 @@ function DocsShell({
                 <span className="h-6 w-6 rounded-[var(--gov-radius-sm)] bg-[var(--gov-primary)] text-[var(--gov-primary-fg)] inline-flex items-center justify-center shrink-0">
                   <GovEmblemIcon size={14} />
                 </span>
-                <span className="text-[14px] font-semibold tracking-tight text-[var(--gov-text)]">
+                <span className="text-sm font-semibold tracking-tight text-[var(--gov-text)]">
                   gov-ui
                 </span>
-                <span className="hidden xl:inline-flex text-[11px] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
-                  v2.3
+                <span className="hidden xl:inline-flex text-[0.6875rem] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
+                  v2.3.1
                 </span>
               </a>
 
@@ -176,7 +183,7 @@ function DocsShell({
                       href={buildHref(item.path)}
                       aria-current={active ? "page" : undefined}
                       onClick={(e) => handleAnchor(e, item.path)}
-                      className={`inline-flex items-center h-7 px-2 text-[13px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                      className={`inline-flex items-center h-7 px-2 text-[0.8125rem] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                         active
                           ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
                           : "text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]/60"
@@ -198,7 +205,7 @@ function DocsShell({
                 id="gov-theme-select"
                 value={theme}
                 onChange={(e) => setTheme(e.target.value as GovTheme)}
-                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] cursor-pointer max-w-[164px]"
+                className="h-7 px-2 text-base sm:text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] cursor-pointer max-w-[140px] sm:max-w-[164px]"
               >
                 {GOV_THEMES.map((id) => {
                   const meta = GOV_THEME_META[id];
@@ -222,7 +229,7 @@ function DocsShell({
                     aria-label={s.aria}
                     aria-pressed={scale === s.id}
                     onClick={() => setScale(s.id)}
-                    className={`px-1.5 h-full text-[11px] font-medium gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                    className={`px-1.5 h-full text-[0.6875rem] font-medium gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                       scale === s.id
                         ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
                         : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
@@ -232,6 +239,20 @@ function DocsShell({
                   </button>
                 ))}
               </div>
+
+              {/* Mobile single-tap font scale cycle (visible < sm) */}
+              <button
+                type="button"
+                onClick={() => setScale(scale === "sm" ? "md" : scale === "md" ? "lg" : "sm")}
+                aria-label={
+                  locale === "vi"
+                    ? `Đổi cỡ chữ (hiện tại: ${scale === "sm" ? "A-" : scale === "md" ? "A" : "A+"})`
+                    : `Cycle font size (current: ${scale === "sm" ? "A-" : scale === "md" ? "A" : "A+"})`
+                }
+                className="sm:hidden h-7 px-2 text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+              >
+                {scale === "sm" ? "A-" : scale === "md" ? "A" : "A+"}
+              </button>
 
               <button
                 type="button"
@@ -245,7 +266,7 @@ function DocsShell({
                       ? "Chuyển sang chế độ sáng"
                       : "Switch to light mode"
                 }
-                className="h-7 px-2 text-[12px] font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                className="h-7 px-2 text-xs font-medium rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
               >
                 {mode === "light"
                   ? locale === "vi"
@@ -260,7 +281,7 @@ function DocsShell({
                 type="button"
                 onClick={() => setLocale(locale === "vi" ? "en" : "vi")}
                 aria-label={locale === "vi" ? "Switch to English" : "Chuyển sang Tiếng Việt"}
-                className="h-7 px-2 text-[11px] font-mono font-medium uppercase rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                className="h-7 px-2 text-[0.6875rem] font-mono font-medium uppercase rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
               >
                 {locale}
               </button>
@@ -272,7 +293,7 @@ function DocsShell({
             aria-label={locale === "vi" ? "Điều hướng di động" : "Mobile navigation"}
             className="lg:hidden border-t border-[var(--gov-border)] bg-[var(--gov-surface)]"
           >
-            <div className="mx-auto max-w-6xl px-4 py-1.5 flex items-center gap-1 overflow-x-auto">
+            <div className="gov-nav-fade-right mx-auto max-w-6xl px-4 pr-8 py-1.5 flex items-center gap-1 overflow-x-auto">
               {navItems.map((item) => {
                 const active = activeSection === item.id;
                 return (
@@ -281,7 +302,7 @@ function DocsShell({
                     href={buildHref(item.path)}
                     aria-current={active ? "page" : undefined}
                     onClick={(e) => handleAnchor(e, item.path)}
-                    className={`inline-flex items-center h-7 px-2.5 text-[12px] font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                    className={`inline-flex items-center h-7 px-2.5 text-xs font-medium whitespace-nowrap rounded-[var(--gov-radius-control)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                       active
                         ? "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
                         : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
@@ -296,7 +317,7 @@ function DocsShell({
         </header>
       </div>
 
-      <main className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6 py-8 sm:py-10 flex-1">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6 py-8 sm:py-10 flex-1 scroll-mt-16 focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] focus-visible:outline-offset-2">
         {route.kind === "section" && route.section === "overview" && (
           <OverviewSection locale={locale} onNavigate={navigateSection} />
         )}

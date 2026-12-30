@@ -2,6 +2,31 @@
 
 All notable changes to **`@trungtien-org/gov-ui`** (`gov-ui`) are documented in this file.
 
+## [2.3.1] - 2026-12-30
+
+### Peer UI Master Audit (`UI-01` → `UI-24`) & WCAG Contrast Fixes
+- **P0 Fixes (`UI-01`→`UI-06`):**
+  - Corrected Dark Mode primary & danger contrast in `gov-portal` (`oklch(0.55 0.19 25)` / `oklch(0.50 0.19 25)`) and `civic-aaa` (`#2FD181` / `#4CE095` with `#0B0C0C` ink, > 9.8:1 AAA), added `--gov-danger-fill` / `--gov-danger-fg-on-fill`, and ensured `#FFDD00` focus cascades `#0B0C0C` ink to child elements.
+  - Converted 248 hardcoded `text-[Npx]` utilities to `rem` across `packages/ui/src` and `apps/web/src` so citizen scaling (`A- / A / A+`) works everywhere (plus `em` inside `WcagAuditStudio` scoped previews) and added a mobile font-scale toggle button (`< 640px`).
+  - Separated `StatusDot` `processing` (`--gov-info` solid blue with finite 3-cycle `.gov-pulse-once-3`) from `rejected` red and gave `received` a hollow ring silhouette.
+  - Upgraded `Sparkline` with `ResizeObserver` full-width scaling (matching `Tuần 1` / `Tuần 6` edges) and keyboard arrow-key navigation.
+  - Fixed `NumberStepper` (`self-start`, `divide-x`, `.gov-touch-target`, bilingual labels) and `InlineEdit` (`-mx-2.5 px-2.5` shared-edge alignment, focus restoration on `Enter`/`Escape`, `aria-live="polite"`).
+  - Upgraded `CodeBlock` with `wrap`, borderless copy button, `min-w-[5.5rem]`, `aria-live`, bilingual labels, and equal-height columns in `DocDetailSection`.
+- **P1 & P2 Refinements (`UI-07`→`UI-24`):**
+  - Wired `--gov-ctrl-h-sm/md/lg` and `--gov-row-h` into `Button`, `Input`, `Select`, and `TableRow`.
+  - Switched `AvatarGroup` tooltip & overflow roster to `position: absolute`, removed duplicate `title`, added `Escape`/click-outside handling and bilingual props.
+  - Updated `SegmentedControl` indicator to `transition-[transform,width]`, removed nested indicator border outside `civic-aaa`, and added touch target ergonomics.
+  - Completed 100% EN parity on Overview, Theme cards, Skills/MCP, Icons, and DocDetail; synced metadata/SEO counts to `123` items / `v2.3.1`.
+  - Improved 390px mobile `OfficialBanner` layout + `.gov-fold`, Hero eyebrow `items-start`, and right fade cue on horizontal mobile nav.
+  - Added Skip-to-Content link (`#main-content`) and `aria-pressed` states on filter & theme switcher bars.
+  - Removed duplicate print button in `DecreeComposerStudio`, improved `ProgressMeter` threshold tick & `%` formatting, expanded `SplitPane` separator hit-area to 26px + `variant="flush"`, upgraded `ServiceRating` border width for `civic-aaa`, and added enter/exit choreography + `dvh` caps on `Dialog`/`Select`/`Drawer`/`Accordion`.
+  - Added consistent icons & concentric outer radius across all 5 theme cards, aligned `ShowcaseCard` slug row, refined `Callout` (`live="off"` default), `CopyField`, `Spinner` (`delayMs`), `Skeleton` (`.gov-skeleton-slot`), `Switch` hit-area, solid `civic-aaa` sticky header, and `university` cobalt hairline identity.
+
+### 3 New Civic & University Micro-Components (`120` → `123` Registry Items)
+- Added **`DescriptionList`** (`description-list`) — semantic `<dl>/<dt>/<dd>` metadata list with tabular numerals, responsive columns, and optional one-click copy.
+- Added **`FileAttachment`** (`file-attachment`) — compact single-row document attachment with monospace type badge, formatted byte size, `Demo-CA` signature indicator, upload progress bar, and touch-safe actions.
+- Added **`FilterChipBar`** (`filter-chip-bar`) — single/multi-select filter bar with `aria-pressed`, tabular counts, reset action, and live summary, wired directly into `CatalogExplorer` and `IconsSection`.
+
 ## [2.3.0] - 2026-12-30
 
 ### 12 Institutional & University Micro-Components (`108` → `120` Registry Items)

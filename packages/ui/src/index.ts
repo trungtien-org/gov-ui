@@ -3,7 +3,7 @@ export * from "./lib/cn";
 export * from "./provider/GovProvider";
 export * from "./icons";
 
-/* Base UI Primitives (68) */
+/* Base UI Primitives (71) */
 export * from "./components/accordion";
 export * from "./components/action-button";
 export * from "./components/alert";
@@ -28,12 +28,15 @@ export * from "./components/context-menu";
 export * from "./components/copy-field";
 export * from "./components/countdown";
 export * from "./components/date-picker";
+export * from "./components/description-list";
 export * from "./components/dialog";
 export * from "./components/drawer";
 export * from "./components/dropdown-menu";
 export * from "./components/empty-state";
 export * from "./components/error-summary";
+export * from "./components/file-attachment";
 export * from "./components/file-dropzone";
+export * from "./components/filter-chip-bar";
 export * from "./components/form-field";
 export * from "./components/hold-button";
 export * from "./components/hover-card";
