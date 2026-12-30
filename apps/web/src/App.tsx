@@ -50,7 +50,11 @@ function DocsShell() {
     window.scrollTo({ top: 0, behavior: "instant" });
   };
   React.useEffect(() => {
-    const restore = () => setRoute(currentRoute());
+    const restore = () => {
+      setRoute(currentRoute());
+      const returnId = history.state?.returnId;
+      if (returnId) requestAnimationFrame(() => document.getElementById(returnId)?.focus());
+    };
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
@@ -92,7 +96,7 @@ function DocsShell() {
     <div className="min-h-screen bg-[var(--gov-bg)] text-[var(--gov-text)]">
       <a href="#main-content" className="sr-only focus:not-sr-only">{vi ? "Tới nội dung chính" : "Skip to content"}</a>
       <header className="gov-no-print border-b border-[var(--gov-border)] bg-[var(--gov-surface)]">
-        <div className="docs-bar mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="docs-bar mx-auto max-w-7xl px-4 sm:px-6">
           {link("overview", <span className="flex items-center gap-2 font-semibold"><GovEmblemIcon size={22} />gov-ui</span>)}
           <nav aria-label={vi ? "Điều hướng chính" : "Main navigation"}>
             {ids.slice(1).map(id => link(id, nav[id]))}
@@ -102,16 +106,20 @@ function DocsShell() {
             {!active && <option disabled value="">{vi ? "Tài liệu" : "Docs"}</option>}
             {ids.map(id => <option key={id} value={id}>{nav[id]}</option>)}
           </select>
+          <div className="docs-actions">
+            <button onClick={toggleMode}>{mode === "light" ? vi ? "Tối" : "Dark" : vi ? "Sáng" : "Light"}</button>
+            <button onClick={() => setLocale(vi ? "en" : "vi")} aria-label={vi ? "Switch to English" : "Chuyển sang tiếng Việt"}>{vi ? "EN" : "VI"}</button>
+          </div>
           <div className="docs-tools">
             <select id="gov-theme-select" aria-label={vi ? "Giao diện" : "Theme"} value={theme}
               onChange={e => setTheme(e.target.value as GovTheme)}>
               {GOV_THEMES.map(id => <option key={id} value={id}>{vi ? GOV_THEME_META[id].labelVi : GOV_THEME_META[id].labelEn}</option>)}
             </select>
-            <button aria-label={vi ? "Đổi cỡ chữ" : "Cycle text size"} onClick={() => setScale(scale === "sm" ? "md" : scale === "md" ? "lg" : "sm")}>
-              {scale === "sm" ? "A−" : scale === "md" ? "A" : "A+"}
-            </button>
-            <button onClick={toggleMode}>{mode === "light" ? vi ? "Tối" : "Dark" : vi ? "Sáng" : "Light"}</button>
-            <button onClick={() => setLocale(vi ? "en" : "vi")} aria-label={vi ? "Switch to English" : "Chuyển sang tiếng Việt"}>{vi ? "EN" : "VI"}</button>
+            <select aria-label={vi ? "Cỡ chữ" : "Text size"} value={scale} onChange={event => setScale(event.target.value as GovScale)}>
+              <option value="sm">{vi ? "Cỡ chữ: Nhỏ" : "Text size: Small"}</option>
+              <option value="md">{vi ? "Cỡ chữ: Mặc định" : "Text size: Default"}</option>
+              <option value="lg">{vi ? "Cỡ chữ: Lớn" : "Text size: Large"}</option>
+            </select>
           </div>
         </div>
       </header>

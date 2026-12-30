@@ -10,10 +10,11 @@ describe("AppointmentBooking", () => {
     expect(screen.getByRole("radio", { name: /09:00/ })).toBeDisabled();
     fireEvent.click(screen.getByRole("radio", { name: "08:30" }));
     fireEvent.click(confirm);
-    expect(screen.getByRole("status")).toHaveTextContent("08:30");
+    expect(screen.getByRole("status")).toHaveTextContent("Đã xác nhận. Lịch mẫu: 08:30");
     const alternative = screen.getByRole("radio", { name: "14:00" });
     expect(alternative).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Đổi giờ" }));
+    expect(screen.getByRole("radio", { name: "08:30" })).toHaveFocus();
     fireEvent.click(alternative);
     fireEvent.click(confirm);
     expect(screen.getByRole("status")).toHaveTextContent("14:00");

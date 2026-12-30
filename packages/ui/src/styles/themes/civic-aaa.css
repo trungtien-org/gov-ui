@@ -150,14 +150,14 @@
   border-color: #4CE095;
 }
 
-/* Keep the small booking label above 7:1 without changing the primary palette. */
+/* Opt in to higher contrast for small action labels without changing the palette. */
 @scope ([data-gov-theme="civic-aaa"]:not([data-gov-mode="dark"])) to ([data-gov-theme]) {
-  .gov-appointment-action:enabled {
+  :is(.gov-appointment-action, .gov-contrast-action):enabled {
     background-color: var(--gov-primary-hover);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .gov-appointment-action:enabled:hover {
+    :is(.gov-appointment-action, .gov-contrast-action):enabled:hover {
       background-color: var(--gov-primary-soft-fg);
     }
   }

@@ -63,20 +63,22 @@ try {
   assert.ok(await field.evaluate(input => input === document.activeElement));
   await field.fill('HS-042');
   await page.getByText('Mã hợp lệ', { exact: true }).waitFor();
-  for (const mode of ['light', 'dark']) {
-    await page.goto(`${root}/?theme=civic-aaa&mode=${mode}&lang=vi`);
-    const action = page.getByRole('button', { name: 'Xác nhận giờ hẹn' });
+  async function checkContrast(mode, booking) {
+    const name = booking ? 'Xác nhận giờ hẹn' : 'Thành phần UI';
+    const action = page.getByRole('button', { name });
+    const states = booking ? ['disabled', 'default', 'hover', 'focus'] : ['default', 'hover', 'focus'];
     const backgrounds = new Set();
-    for (const state of ['disabled', 'default', 'hover', 'focus']) {
+    for (const state of states) {
       if (state === 'disabled') assert.ok(await action.isDisabled());
       if (state === 'default') {
-        await page.getByRole('radio', { name: '08:30' }).check();
+        if (booking) await page.getByRole('radio', { name: '08:30' }).check();
         assert.ok(await action.isEnabled());
       }
       if (state === 'hover') await action.hover();
       if (state === 'focus') {
         await page.mouse.move(0, 0);
-        await page.keyboard.press('Tab');
+        if (!booking) await page.getByRole('button', { name: 'Khối nghiệp vụ' }).focus();
+        await page.keyboard.press(booking ? 'Tab' : 'Shift+Tab');
         assert.ok(await action.evaluate(el => el.matches(':focus-visible')));
       }
       const { background, ratio } = await action.evaluate(async el => {
@@ -93,11 +95,49 @@ try {
         const a = luminance(style.color), b = luminance(style.backgroundColor);
         return { background: style.backgroundColor, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
       });
-      console.log(`Booking ${mode} ${state}: ${ratio.toFixed(2)}:1`);
+      console.log(`${name} ${mode} ${state}: ${ratio.toFixed(2)}:1`);
       assert.ok(ratio >= 7, `${mode} ${state} text contrast`);
       backgrounds.add(background);
     }
-    assert.equal(backgrounds.size, 4, `${mode} booking states must remain distinct`);
+    assert.equal(backgrounds.size, states.length, `${mode} ${name} states must remain distinct`);
+  }
+  for (const mode of ['light', 'dark']) {
+    await page.goto(`${root}/?theme=civic-aaa&mode=${mode}&lang=vi`);
+    await checkContrast(mode, false);
+    await checkContrast(mode, true);
+  }
+  for (const lang of ['vi', 'en']) {
+    const vi = lang === 'vi';
+    await page.setViewportSize({ width: vi ? 320 : 390, height: 844 });
+    await page.goto(`${root}/?theme=civic-aaa&lang=${lang}`);
+    const scale = page.getByLabel(vi ? 'Cỡ chữ' : 'Text size');
+    await scale.selectOption('lg');
+    assert.equal(await page.locator('html').getAttribute('data-gov-scale'), 'lg');
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+    await scale.selectOption('md');
+    await page.getByRole('button', { name: vi ? 'Khối nghiệp vụ' : 'Service blocks' }).click();
+    await page.getByRole('textbox').first().fill('AppointmentBooking');
+    const title = page.locator('#title-appointment-booking');
+    await title.press('Enter');
+    await page.locator('[data-doc="appointment-booking"]').waitFor();
+    const press = key => page.keyboard.press(key);
+    const slot = page.getByRole('radio', { name: '10:30' });
+    await page.getByRole('radio', { name: '08:30' }).focus();
+    await press('Space');
+    await press('ArrowRight');
+    assert.ok(await slot.isChecked()); // the full 09:00 slot must be skipped
+    await press('Tab');
+    await press('Enter');
+    await page.getByRole('status').filter({ hasText: vi ? 'Đã xác nhận' : 'Confirmed' }).waitFor();
+    assert.ok(await page.getByRole('button', { name: vi ? 'Đổi giờ' : 'Change time' }).evaluate(el => el === document.activeElement));
+    await press('Enter');
+    assert.ok(await slot.evaluate(el => el === document.activeElement));
+    await press('ArrowRight');
+    assert.ok(await page.getByRole('radio', { name: '14:00' }).isChecked());
+    await page.goBack();
+    await page.locator('#title-appointment-booking:focus').waitFor();
+    assert.equal(await page.getByRole('textbox').first().inputValue(), 'AppointmentBooking');
+    console.log(`${lang}: scale, catalog, booking keyboard loop and Back focus OK`);
   }
   assert.deepEqual(errors, []);
   console.log(`${paths.length} direct pages OK; unknown routes 404; booking, search, history, locale and reload OK`);

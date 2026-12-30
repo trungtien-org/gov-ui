@@ -14,7 +14,7 @@ export const COPY = {
   vi: {
     brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Công lập",
     heroTitle: "Giao diện cho dịch\u00a0vụ công và đại\u00a0học",
-    heroDesc: "Thư viện React cho biểu mẫu, hồ sơ và học vụ. Thử đặt lịch với dữ liệu mẫu hoặc xem cách tích hợp vào ứng dụng.",
+    heroDesc: "Thư viện React cho biểu mẫu, hồ sơ và học vụ. Thử đặt lịch với dữ liệu mẫu.",
     ctaExploreComponents: "Thành phần UI",
     ctaBlocks: "Khối nghiệp vụ",
     fiveThemesHeading: "Chọn giao diện cho toàn trang",
@@ -43,7 +43,7 @@ export const COPY = {
   en: {
     brandSub: "Authoritative UI System for Universities & Public Institutions",
     heroTitle: "Public service and university interfaces",
-    heroDesc: "A React library for forms, casework and academic records. Try a sample booking or explore the implementation.",
+    heroDesc: "React tools for forms, casework and academic records. Try a sample booking.",
     ctaExploreComponents: "UI components",
     ctaBlocks: "Service blocks",
     fiveThemesHeading: "Choose a site theme",

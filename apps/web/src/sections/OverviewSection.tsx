@@ -22,19 +22,19 @@ export function OverviewSection({ locale, onNavigate }: { locale: Locale; onNavi
   const t = COPY[locale];
   return (
     <div className="space-y-10 sm:space-y-14">
-      <section className="grid lg:grid-cols-2 gap-6 lg:gap-14 items-center">
+      <section className="docs-hero grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-14 items-center">
         <div className="space-y-4">
           <h1 className="text-[1.75rem] sm:text-[2.5rem] font-semibold tracking-tight leading-[1.2] text-balance">{t.heroTitle}</h1>
           <p className="leading-relaxed text-[var(--gov-muted)] max-w-[48ch]">{t.heroDesc}</p>
-          <div className="flex flex-wrap gap-3">
-            <Button size="lg" onClick={() => onNavigate("components")}>{t.ctaExploreComponents}</Button>
-            <Button size="lg" variant="outline" onClick={() => onNavigate("blocks")}>{t.ctaBlocks}</Button>
+          <div className="flex flex-wrap gap-2">
+            <Button className="gov-contrast-action min-h-[44px] px-2 sm:px-4" size="lg" onClick={() => onNavigate("components")}>{t.ctaExploreComponents}</Button>
+            <Button className="min-h-[44px] px-2 sm:px-4" size="lg" variant="outline" onClick={() => onNavigate("blocks")}>{t.ctaBlocks}</Button>
           </div>
         </div>
         <div className="gov-card min-w-0 p-4 sm:p-6">
           <AppointmentBooking locale={locale} />
           <div className="mt-4 pt-3 border-t border-[var(--gov-border)] text-sm">
-            <a className="underline underline-offset-4" href={buildHref("/docs/appointment-booking")}>
+            <a className="inline-flex items-center min-h-[44px] underline underline-offset-4" href={buildHref("/docs/appointment-booking")}>
               {vi ? "Xem mã ví dụ đặt lịch" : "View booking example code"} →
             </a>
           </div>

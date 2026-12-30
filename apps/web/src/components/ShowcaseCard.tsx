@@ -15,9 +15,10 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
   const docPath = `/docs/${entry.slug}`;
   const title = locale === "vi" ? entry.titleVi : entry.titleEn;
   const description = locale === "vi" ? entry.descriptionVi : entry.descriptionEn;
-  const handleDocLink = (event: React.MouseEvent) => {
+  const handleDocLink = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (!onNavigatePath || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    history.replaceState({ ...history.state, returnId: event.currentTarget.id }, "");
     onNavigatePath(docPath);
   };
 
@@ -25,13 +26,13 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
     <article className={`gov-card min-w-0 p-4 sm:p-5 space-y-4 ${entry.wide ? "lg:col-span-2" : ""}`}>
       <header className="space-y-1">
         <h2 className="font-semibold">
-          <a href={buildHref(docPath)} onClick={handleDocLink} className="hover:underline underline-offset-4">{title}</a>
+          <a id={`title-${entry.slug}`} href={buildHref(docPath)} onClick={handleDocLink} className="hover:underline underline-offset-4">{title}</a>
         </h2>
         <p className="text-sm text-[var(--gov-muted)] leading-relaxed">{description}</p>
       </header>
       <div className="overflow-auto p-1.5">{entry.render(locale)}</div>
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <a href={buildHref(docPath)} onClick={handleDocLink} className="underline underline-offset-4 mr-auto">{t.viewDocs} →</a>
+        <a id={`docs-${entry.slug}`} href={buildHref(docPath)} onClick={handleDocLink} className="inline-flex items-center min-h-[44px] underline underline-offset-4 mr-auto">{t.viewDocs} →</a>
         <Dialog trigger={<Button variant="outline" size="sm">{t.inspectCode}</Button>} title={title} description={entry.slug}>
           <div className="space-y-4">
             <CodeBlock title="shadcn" language="bash" wrap copyLabel={t.copyCli} copiedLabel={t.copied}

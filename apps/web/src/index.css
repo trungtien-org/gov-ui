@@ -6,7 +6,7 @@
 @import "../../../packages/ui/src/styles/themes/civic-aaa.css";
 @import "../../../packages/ui/src/styles/themes/decree-doc.css";
 
-.docs-bar, .docs-bar nav, .docs-tools {
+.docs-bar, .docs-bar nav, .docs-tools, .docs-actions {
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -18,8 +18,8 @@
 .docs-bar nav a[aria-current], .docs-bar a:hover { text-decoration: underline; text-underline-offset: .35em; }
 .docs-bar :is(button,select) {
   cursor: pointer;
-  min-height: 2.25rem;
-  min-width: 2.25rem;
+  min-height: 44px;
+  min-width: 44px;
   padding-inline: .4rem;
   border: 1px solid var(--gov-border);
   background: var(--gov-surface);
@@ -28,12 +28,23 @@
 .docs-bar button:hover { background: var(--gov-surface-alt); }
 .docs-menu { display: none; }
 #main-content { overflow-wrap: anywhere; }
-@media (max-width: 75rem) {
+@media (max-width: 80rem) {
   .docs-bar nav { display: none; }
   .docs-menu { display: block; }
 }
 @media (max-width: 40rem) {
-  .docs-tools { width: 100%; gap: .25rem; }
-  .docs-tools select { flex: 1; min-width: 7rem; }
-  .docs-bar { font-size: .8125rem; }
+  .docs-bar { font-size: .8125rem; padding: .5rem; gap: .25rem; }
+  .docs-actions, .docs-tools { gap: .25rem; }
+  .docs-tools { width: 100%; }
+  .docs-tools select { flex: 1 0 auto; field-sizing: content; }
+  .docs-bar :is(button, select) { padding-inline: .25rem; }
+  .docs-bar > a { display: flex; align-items: center; min-height: 44px; }
+  #main-content { padding-top: 1rem; }
+}
+@media (max-width: 360px) {
+  .docs-bar > a svg { display: none; }
+  .docs-menu { field-sizing: content; }
+  #main-content { padding-inline: .625rem; }
+  .docs-hero .gov-card { padding: .75rem; }
+  .docs-hero p { line-height: 1.45; }
 }
