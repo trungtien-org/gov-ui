@@ -11,6 +11,7 @@ export interface ServiceRatingProps {
   max?: number;
   labels?: string[];
   label?: string;
+  outOfLabel?: string;
   helperText?: string;
   readOnly?: boolean;
   className?: string;
@@ -31,6 +32,7 @@ export function ServiceRating({
   max = 5,
   labels = DEFAULT_LABELS,
   label = "Mức độ hài lòng về dịch vụ công mẫu",
+  outOfLabel = "trên",
   helperText,
   readOnly = false,
   className,
@@ -78,8 +80,8 @@ export function ServiceRating({
   return (
     <div className={cn("w-full space-y-2 min-w-0", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="text-[13px] font-semibold text-[var(--gov-text)]">{label}</span>
-        <span className="text-[12px] font-medium text-[var(--gov-muted)] gov-tabular">
+        <span className="text-[0.8125rem] font-semibold text-[var(--gov-text)]">{label}</span>
+        <span className="text-xs font-medium text-[var(--gov-muted)] gov-tabular">
           <strong className="font-semibold text-[var(--gov-text)]">
             {displayValue}/{max}
           </strong>{" "}
@@ -108,16 +110,16 @@ export function ServiceRating({
               type="button"
               role="radio"
               aria-checked={selected}
-              aria-label={`${level} trên ${max} — ${levelLabel}`}
+              aria-label={`${level} ${outOfLabel} ${max} — ${levelLabel}`}
               tabIndex={selected || (current === 0 && level === 1) ? 0 : -1}
               disabled={readOnly}
               onMouseEnter={() => !readOnly && setHovered(level)}
               onClick={() => select(level)}
               onKeyDown={(e) => handleKeyDown(e, level)}
               className={cn(
-                "gov-touch-target inline-flex h-9 items-center gap-1.5 px-2.5 rounded-[var(--gov-radius-control)] border text-[12px] font-medium cursor-pointer transition-[background-color,border-color,color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] active:scale-[0.94] disabled:cursor-default motion-reduce:transition-none",
+                "gov-touch-target gov-rating-btn inline-flex h-9 items-center gap-1.5 px-2.5 rounded-[var(--gov-radius-control)] border-[length:var(--gov-border-width)] text-xs font-medium cursor-pointer transition-[background-color,border-color,color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] active:scale-[0.94] disabled:cursor-default motion-reduce:transition-none",
                 selected
-                  ? "border-[var(--gov-primary)] bg-[var(--gov-primary-soft)] text-[var(--gov-text)] font-semibold"
+                  ? "gov-rating-selected border-[var(--gov-primary)] bg-[var(--gov-primary-soft)] ring-1 ring-[var(--gov-primary)] text-[var(--gov-text)] font-semibold"
                   : filled
                     ? "border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)]"
                     : "border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-muted)] hover:border-[var(--gov-border-strong)]",
@@ -147,7 +149,7 @@ export function ServiceRating({
       </div>
 
       {helperText && (
-        <p className="text-[12px] text-[var(--gov-muted)] leading-relaxed">{helperText}</p>
+        <p className="text-xs text-[var(--gov-muted)] leading-relaxed">{helperText}</p>
       )}
     </div>
   );

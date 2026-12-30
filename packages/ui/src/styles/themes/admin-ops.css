@@ -85,6 +85,8 @@
   --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 15%, transparent);
   --gov-warning-fg: oklch(0.87 0.10 80);
   --gov-danger: oklch(0.66 0.17 24);
+  --gov-danger-fill: oklch(0.53 0.19 25);
+  --gov-danger-fg-on-fill: oklch(0.99 0 0);
   --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 15%, transparent);
   --gov-danger-fg: oklch(0.84 0.12 24);
   --gov-info: oklch(0.72 0.13 238);

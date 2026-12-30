@@ -4,7 +4,6 @@
 import * as React from "react";
 import { cn } from "../lib/cn";
 import { Button } from "../components/button";
-import { Card, CardContent, CardHeader, CardTitle } from "../components/card";
 import { FormField } from "../components/form-field";
 import { Input } from "../components/input";
 import { Select } from "../components/select";
@@ -28,12 +27,14 @@ export function DecreeComposerStudio({ className }: DecreeComposerStudioProps) {
   };
 
   return (
-    <div className={cn("grid lg:grid-cols-[380px_1fr] gap-5 items-start", className)}>
-      <Card>
-        <CardHeader shaded>
-          <CardTitle>Trình Soạn Văn bản Nghị định 30 & Ký số CA</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3.5">
+    <div className={cn("grid lg:grid-cols-[360px_1fr] gap-5 items-start", className)}>
+      <section className="gov-concentric-inner bg-[var(--gov-surface-alt)]/45 overflow-hidden">
+        <div className="px-4 py-3 border-b border-[var(--gov-border)] bg-[var(--gov-header-bg)]/60">
+          <h3 className="text-sm font-semibold text-[var(--gov-text)]">
+            Trình Soạn Văn bản Nghị định 30 & Ký số CA
+          </h3>
+        </div>
+        <div className="p-4 space-y-3.5">
           <FormField htmlFor="decree-parent" label="Cơ quan chủ quản">
             <Input
               id="decree-parent"
@@ -112,10 +113,10 @@ export function DecreeComposerStudio({ className }: DecreeComposerStudioProps) {
               {copied ? "✓ Đã sao chép JSON" : "Sao chép JSON NĐ30"}
             </Button>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      <OfficialDocumentViewer doc={doc} />
+      <OfficialDocumentViewer doc={doc} showPrintButton={false} />
     </div>
   );
 }

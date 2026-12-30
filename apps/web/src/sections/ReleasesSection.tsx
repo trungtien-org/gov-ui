@@ -13,9 +13,26 @@ interface ReleaseNote {
 
 const RELEASES: ReleaseNote[] = [
   {
-    version: "v2.3.0",
+    version: "v2.3.1",
     date: "2026-12-30",
     tag: "Latest",
+    titleVi: "Kiểm định Thẩm mỹ Peer UI Master (UI-01→UI-24) & 3 Vi thành phần Công vụ mới",
+    titleEn: "Peer UI Master Craft Audit (UI-01→UI-24) & 3 New Civic Micro-Components",
+    highlightsVi: [
+      "Sửa trọn bộ 6 lỗi P0 (tương phản Dark Mode gov-portal & civic-aaa chuẩn AA/AAA, focus con #FFDD00, chuyển 248 vị trí text-[Npx] sang rem + nút cỡ chữ A-/A/A+ trên di động, tách màu StatusDot processing khỏi đỏ rejected, Sparkline giãn 100% khung bằng ResizeObserver + bàn phím, NumberStepper self-start & InlineEdit shared-edge + khôi phục focus, CodeBlock wrap/đồng cao).",
+      "Hoàn thiện 11 hạng mục P1 & 7 hạng mục P2: gắn token mật độ --gov-ctrl-h-* và --gov-row-h vào Button/Input/Select/TableRow, AvatarGroup tooltip absolute chống đẩy layout, SegmentedControl chuyển mượt width+transform, song ngữ EN 100%, OfficialBanner 2 dòng mobile + gov-fold, Skip-to-Content + aria-pressed, DecreeComposerStudio 1 nút In, ProgressMeter vạch ngưỡng 2 tông, SplitPane hit-area 26px + flush, ServiceRating AAA, enter/exit choreography + dvh, bản sắc university & civic-aaa header đặc.",
+      "Bổ sung 3 vi thành phần công vụ/đại học mới: DescriptionList (bảng trích yếu <dl>), FileAttachment (tệp đính kèm & chứng thực Demo-CA) và FilterChipBar (lắp trực tiếp vào CatalogExplorer & IconsSection) — nâng tổng số lên 123/123 mục Registry live.",
+    ],
+    highlightsEn: [
+      "Resolved all 6 P0 issues (gov-portal & civic-aaa Dark Mode AA/AAA contrast, #FFDD00 child focus ink, converted 248 text-[Npx] usages to rem + mobile A-/A/A+ cycle control, distinct StatusDot processing blue, full-width ResizeObserver Sparkline with keyboard navigation, NumberStepper self-start & InlineEdit shared-edge + focus restoration, and CodeBlock wrapping/equal height).",
+      "Completed all 11 P1 & 7 P2 craft refinements: wired --gov-ctrl-h-* / --gov-row-h density tokens, absolute AvatarGroup tooltips, transform+width SegmentedControl, 100% EN parity, 2-line mobile OfficialBanner + fold choreography, Skip-to-Content + aria-pressed, single DecreeComposerStudio print action, two-tone ProgressMeter thresholds, 26px SplitPane hit area + flush variant, AAA ServiceRating, Dialog/Select/Drawer/Accordion choreography + dvh, university accent identity, and opaque civic-aaa header.",
+      "Added 3 new civic/university micro-components: DescriptionList, FileAttachment, and FilterChipBar (wired directly into CatalogExplorer & IconsSection) — reaching 123/123 live registry items.",
+    ],
+  },
+  {
+    version: "v2.3.0",
+    date: "2026-12-30",
+    tag: "Craft",
     titleVi: "Tinh chỉnh Thẩm mỹ Kỹ thuật knu-* & 12 Vi thành phần Hành chính / Đại học",
     titleEn: "knu-* Aesthetic Craft Refinement & 12 Public-Sector / University Micro-Components",
     highlightsVi: [
@@ -112,17 +129,17 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
     <section className="space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-[var(--gov-text)]">
+          <h1 className="text-xl sm:text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)]">
             {locale === "vi" ? "Nhật ký Phát hành & Tiêu chuẩn Tham chiếu" : "Releases & Design Benchmarks"}
           </h1>
-          <p className="text-[13px] text-[var(--gov-muted)] max-w-[68ch]">
+          <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[68ch]">
             {locale === "vi"
               ? "Lịch sử phiên bản @trungtien-org/gov-ui cùng các tiêu chuẩn công lập quốc tế (GOV.UK, USWDS, Nigeria Design System) và bài học kiểm định truy cập."
               : "Version history for @trungtien-org/gov-ui alongside international public-sector benchmarks (GOV.UK, USWDS, Nigeria Design System) and accessibility lessons."}
           </p>
         </div>
         <Badge variant="primary" size="sm" className="font-mono">
-          v2.3.0
+          v2.3.1
         </Badge>
       </div>
 
@@ -131,21 +148,21 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
           <article key={rel.version} className="gov-card p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[14px] font-semibold text-[var(--gov-text)]">
+                <span className="font-mono text-sm font-semibold text-[var(--gov-text)]">
                   {rel.version}
                 </span>
                 <Badge variant={rel.tag === "Latest" ? "primary" : "default"} size="sm">
                   {rel.tag}
                 </Badge>
               </div>
-              <span className="font-mono text-[12px] text-[var(--gov-muted)] gov-tabular">
+              <span className="font-mono text-xs text-[var(--gov-muted)] gov-tabular">
                 {rel.date}
               </span>
             </div>
-            <h2 className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
+            <h2 className="text-[0.9375rem] font-semibold tracking-tight text-[var(--gov-text)]">
               {locale === "vi" ? rel.titleVi : rel.titleEn}
             </h2>
-            <ul className="list-disc pl-5 space-y-1.5 text-[13px] text-[var(--gov-muted)] leading-relaxed">
+            <ul className="list-disc pl-5 space-y-1.5 text-[0.8125rem] text-[var(--gov-muted)] leading-relaxed">
               {(locale === "vi" ? rel.highlightsVi : rel.highlightsEn).map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -155,12 +172,12 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
       </div>
 
       <div className="gov-card p-5 space-y-2.5">
-        <h2 className="text-[14px] font-semibold text-[var(--gov-text)]">
+        <h2 className="text-sm font-semibold text-[var(--gov-text)]">
           {locale === "vi"
             ? "Tham chiếu Đối thủ & Tiêu chí Kiểm định Công lập"
             : "Public-Sector Benchmarks & Audit Criteria"}
         </h2>
-        <ul className="list-disc pl-5 space-y-1.5 text-[12px] text-[var(--gov-muted)] leading-relaxed">
+        <ul className="list-disc pl-5 space-y-1.5 text-xs text-[var(--gov-muted)] leading-relaxed">
           <li>
             <strong className="font-semibold text-[var(--gov-text)]">GOV.UK & USWDS:</strong>{" "}
             {locale === "vi"

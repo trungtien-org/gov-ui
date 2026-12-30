@@ -8,9 +8,12 @@ import {
   computeContrastRatio,
   convertScoreToGpa,
   CopyField,
+  DescriptionList,
   DossierStatusTracker,
   EmptyState,
   ErrorSummary,
+  FileAttachment,
+  FilterChipBar,
   GOV_ICON_NAMES,
   GOV_THEMES,
   GovProvider,
@@ -217,5 +220,95 @@ describe("gov-ui core system", () => {
     expect(sep).toHaveAttribute("aria-valuenow", "50");
     fireEvent.keyDown(sep, { key: "ArrowRight" });
     expect(sep).toHaveAttribute("aria-valuenow", "55");
+  });
+
+  it("renders v2.3.1 civic micro-components (DescriptionList, FileAttachment, FilterChipBar) and focus/a11y fixes", () => {
+    let selectedChip = "all";
+    render(
+      <GovProvider defaultTheme="civic-aaa">
+        <DescriptionList
+          items={[
+            { label: "Mã hồ sơ", value: "HS-2026-000123", mono: true, copyValue: "HS-2026-000123" },
+            { label: "Đơn vị mẫu", value: "dvc-mau.example.vn" },
+          ]}
+        />
+        <FileAttachment
+          name="428-QD-MHU-Mau.pdf"
+          sizeBytes={430080}
+          signedBy="Demo-CA"
+          onDownload={() => {}}
+        />
+        <FilterChipBar
+          ariaLabel="Lọc văn bản"
+          options={[
+            { value: "all", label: "Tất cả", count: 24 },
+            { value: "urgent", label: "Hỏa tốc", count: 3 },
+          ]}
+          value={selectedChip}
+          onValueChange={(next) => {
+            selectedChip = String(next);
+          }}
+        />
+        <Callout variant="warning" title="Lưu ý tĩnh">
+          Không tự kích hoạt alert khi chưa bật live.
+        </Callout>
+        <Callout variant="danger" live="assertive" title="Lỗi khẩn">
+          Cần bổ sung gấp.
+        </Callout>
+        <InlineEdit label="Tiêu đề văn bản" defaultValue="Bản nháp" />
+        <Sparkline
+          title="Tiến độ tuần"
+          data={[
+            { label: "Tuần 1", value: 10 },
+            { label: "Tuần 2", value: 25 },
+          ]}
+        />
+        <AvatarGroup
+          max={1}
+          members={[
+            { id: "1", name: "Nguyễn Văn Mẫu" },
+            { id: "2", name: "Trần Thị Minh Họa" },
+          ]}
+        />
+      </GovProvider>,
+    );
+
+    // DescriptionList
+    expect(screen.getByText("Mã hồ sơ")).toBeInTheDocument();
+    expect(screen.getByText("HS-2026-000123")).toBeInTheDocument();
+
+    // FileAttachment
+    expect(screen.getByText("428-QD-MHU-Mau.pdf")).toBeInTheDocument();
+    expect(screen.getByText("420 KB")).toBeInTheDocument();
+    expect(screen.getByText(/Demo-CA/)).toBeInTheDocument();
+
+    // FilterChipBar aria-pressed
+    const allChip = screen.getByRole("button", { name: /Tất cả/i });
+    expect(allChip).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: /Hỏa tốc/i }));
+    expect(selectedChip).toBe("urgent");
+
+    // Callout live opt-in
+    expect(screen.getByRole("note")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+
+    // InlineEdit restores focus to trigger button on Enter
+    const editTrigger = screen.getByRole("button", { name: /Sửa: Bản nháp/i });
+    fireEvent.click(editTrigger);
+    const input = screen.getByRole("textbox", { name: "Tiêu đề văn bản" });
+    fireEvent.change(input, { target: { value: "Bản chính thức" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByRole("button", { name: /Sửa: Bản chính thức/i })).toHaveFocus();
+
+    // Sparkline keyboard arrow navigation
+    const chart = screen.getByRole("img", { name: /Tiến độ tuần/i });
+    fireEvent.keyDown(chart, { key: "ArrowLeft" });
+    expect(screen.getByText("10")).toBeInTheDocument();
+
+    // AvatarGroup Escape closes expanded roster
+    fireEvent.click(screen.getByRole("button", { name: /Xem thêm 1 thành viên khác/i }));
+    expect(screen.getByText("Trần Thị Minh Họa")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByText("Trần Thị Minh Họa")).not.toBeInTheDocument();
   });
 });

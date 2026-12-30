@@ -46,7 +46,7 @@ export function Select({
       <BaseSelect.Trigger
         aria-label={ariaLabel}
         className={cn(
-          "gov-input-surface flex h-8 w-full items-center justify-between gap-2 px-3 text-[13px] cursor-pointer",
+          "gov-input-surface flex h-[var(--gov-ctrl-h-md)] w-full items-center justify-between gap-2 px-3 text-[0.8125rem] cursor-pointer",
           className,
         )}
       >
@@ -55,12 +55,12 @@ export function Select({
       </BaseSelect.Trigger>
       <BaseSelect.Portal>
         <BaseSelect.Positioner sideOffset={6} className="z-50">
-          <BaseSelect.Popup className="min-w-[220px] max-h-60 overflow-y-auto rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] p-1 shadow-[var(--gov-shadow-lg)]">
+          <BaseSelect.Popup className="min-w-[220px] max-h-60 overflow-y-auto origin-top rounded-[var(--gov-radius-sm)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] p-1 shadow-[var(--gov-shadow-lg)] transition-[opacity,transform] duration-[var(--gov-dur)] ease-[var(--gov-ease-out)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.96] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.96] data-[ending-style]:duration-[var(--gov-dur-fast)] motion-reduce:transition-none">
             {options.map((opt) => (
               <BaseSelect.Item
                 key={opt.value}
                 value={opt.value}
-                className="flex items-center justify-between px-3 py-1.5 text-[13px] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--gov-primary)]"
+                className="flex items-center justify-between px-3 py-1.5 text-[0.8125rem] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] text-[var(--gov-text)] data-[highlighted]:bg-[var(--gov-surface-alt)] data-[selected]:font-semibold data-[selected]:text-[var(--gov-primary)]"
               >
                 <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                 <BaseSelect.ItemIndicator>✓</BaseSelect.ItemIndicator>

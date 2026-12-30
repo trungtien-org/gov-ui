@@ -112,7 +112,7 @@ export function SegmentedControl({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "relative inline-flex items-center p-1 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] select-none max-w-full overflow-x-auto",
+        "relative inline-flex items-center p-1 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] select-none max-w-full flex-wrap sm:flex-nowrap",
         fullWidth && "flex w-full",
         className,
       )}
@@ -121,9 +121,9 @@ export function SegmentedControl({
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute top-1 bottom-1 left-0 gov-concentric-control bg-[var(--gov-surface)] border border-[var(--gov-border)]/70 shadow-xs motion-reduce:transition-none",
+            "gov-segmented-indicator pointer-events-none absolute top-1 bottom-1 left-0 gov-concentric-control bg-[var(--gov-surface)] shadow-xs motion-reduce:transition-none",
             indicator.animate &&
-              "transition-transform duration-[var(--gov-dur-glide)] ease-[var(--gov-ease-glide)]",
+              "transition-[transform,width] duration-[var(--gov-dur-glide)] ease-[var(--gov-ease-glide)]",
           )}
           style={{
             width: `${indicator.width}px`,
@@ -148,8 +148,8 @@ export function SegmentedControl({
             onClick={() => !opt.disabled && selectValue(opt.value)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
             className={cn(
-              "relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] disabled:opacity-45 disabled:cursor-not-allowed motion-reduce:transition-none",
-              size === "sm" ? "h-6 px-2.5 text-[12px]" : "h-7 px-3 text-[13px]",
+              "gov-touch-target relative z-10 inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] disabled:opacity-45 disabled:cursor-not-allowed motion-reduce:transition-none",
+              size === "sm" ? "h-6 px-2.5 text-xs" : "h-7 px-3 text-[0.8125rem]",
               fullWidth && "flex-1 min-w-0",
               active
                 ? "text-[var(--gov-text)] font-semibold"
@@ -160,7 +160,7 @@ export function SegmentedControl({
             {opt.count !== undefined && (
               <span
                 className={cn(
-                  "text-[11px] font-mono gov-tabular px-1 rounded-[var(--gov-radius-sm)]",
+                  "text-[0.6875rem] font-mono gov-tabular px-1 rounded-[var(--gov-radius-sm)]",
                   active
                     ? "bg-[var(--gov-primary-soft)] text-[var(--gov-primary)]"
                     : "text-[var(--gov-muted)]",

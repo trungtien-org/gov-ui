@@ -91,7 +91,7 @@ export function KanbanBoard({ className }: KanbanBoardProps) {
                       <button
                         type="button"
                         onClick={() => advance(item.id)}
-                        className="text-[11px] font-semibold text-[var(--gov-link)] underline underline-offset-2 cursor-pointer"
+                        className="text-[0.6875rem] font-semibold text-[var(--gov-link)] underline underline-offset-2 cursor-pointer"
                       >
                         {item.stage === "signed" ? "↺ Mở lại" : "Chuyển bước kế →"}
                       </button>

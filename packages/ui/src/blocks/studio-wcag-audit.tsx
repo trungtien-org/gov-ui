@@ -123,7 +123,7 @@ export function WcagAuditStudio({ className }: WcagAuditStudioProps) {
                     setFg(p.fg);
                     setBg(p.bg);
                   }}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] hover:border-[var(--gov-primary)] cursor-pointer"
+                  className="px-2.5 py-1 text-[0.6875rem] font-semibold rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)] hover:border-[var(--gov-primary)] cursor-pointer"
                 >
                   {p.label}
                 </button>
@@ -142,15 +142,16 @@ export function WcagAuditStudio({ className }: WcagAuditStudioProps) {
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="font-semibold text-[14px]">Mô phỏng Cỡ chữ Công dân & Focus GOV.UK</div>
+            <div className="font-semibold text-[0.875em]">Mô phỏng Cỡ chữ Công dân & Focus GOV.UK</div>
             <div className="flex gap-1">
               {(["sm", "md", "lg"] as const).map((s) => (
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={previewScale === s}
                   onClick={() => setPreviewScale(s)}
                   className={cn(
-                    "px-2.5 py-1 text-[12px] font-medium border border-[var(--gov-border)] cursor-pointer",
+                    "px-2.5 py-1 text-[0.75em] font-medium border border-[var(--gov-border)] cursor-pointer",
                     previewScale === s
                       ? "bg-[var(--gov-text)] text-[var(--gov-bg)]"
                       : "bg-[var(--gov-surface)] text-[var(--gov-text)]",
@@ -162,8 +163,8 @@ export function WcagAuditStudio({ className }: WcagAuditStudioProps) {
             </div>
           </div>
 
-          <p className="text-[13px] leading-relaxed">
-            Thử nhấn phím <kbd className="border border-[var(--gov-border)] px-1 font-mono text-[12px]">Tab</kbd> hoặc bật mô phỏng bên dưới để xem vòng lấy nét màu vàng <span className="font-semibold">#FFDD00</span> kèm gạch chân đen <span className="font-semibold">3px</span> chuẩn GOV.UK.
+          <p className="text-[0.8125em] leading-relaxed">
+            Thử nhấn phím <kbd className="border border-[var(--gov-border)] px-1 font-mono text-[0.75em]">Tab</kbd> hoặc bật mô phỏng bên dưới để xem vòng lấy nét màu vàng <span className="font-semibold">#FFDD00</span> kèm gạch chân đen <span className="font-semibold">3px</span> chuẩn GOV.UK.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -179,7 +180,7 @@ export function WcagAuditStudio({ className }: WcagAuditStudioProps) {
                     }
                   : undefined
               }
-              className="px-3.5 py-1.5 font-medium text-[13px] border border-[var(--gov-border)] cursor-pointer"
+              className="px-3.5 py-1.5 font-medium text-[0.8125em] border border-[var(--gov-border)] cursor-pointer"
             >
               {simulateFocus ? "Đang mô phỏng Focus #FFDD00" : "Bật mô phỏng Focus"}
             </button>

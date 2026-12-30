@@ -1,7 +1,7 @@
-# `@trungtien-org/gov-ui-cli` (v2.3.0)
+# `@trungtien-org/gov-ui-cli` (v2.3.1)
 
 Self-contained CLI and built-in stdio **MCP Server (8 tools)** for `@trungtien-org/gov-ui`.
-Bundles all **120 registry JSON items** and **8 modular `gov-*` AI skills** into `dist/assets/` so it runs standalone from any directory without requiring the monorepo checkout at runtime.
+Bundles all **123 registry JSON items** and **8 modular `gov-*` AI skills** into `dist/assets/` so it runs standalone from any directory without requiring the monorepo checkout at runtime.
 
 > **Package status:** `@trungtien-org/gov-ui-cli` is not yet published to `npmjs.org`. Use the live `shadcn` Registry JSON channel directly, or build from the repository workspace.
 

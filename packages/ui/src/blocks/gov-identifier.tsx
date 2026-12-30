@@ -44,19 +44,19 @@ export function GovIdentifier({
             <GovBuildingIcon size={18} />
           </div>
           <div>
-            <div className="text-[14px] font-semibold tracking-tight">{agencyName}</div>
-            <div className="text-[12px] text-[var(--gov-muted)] mt-0.5">{parentAuthority}</div>
-            <div className="text-[12px] font-mono text-[var(--gov-muted)] mt-1">{domain}</div>
+            <div className="text-sm font-semibold tracking-tight">{agencyName}</div>
+            <div className="text-xs text-[var(--gov-muted)] mt-0.5">{parentAuthority}</div>
+            <div className="text-xs font-mono text-[var(--gov-muted)] mt-1">{domain}</div>
           </div>
         </div>
-        <div className="inline-flex items-center gap-2 px-3 h-8 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/60 text-[12px] font-medium">
+        <div className="inline-flex items-center gap-2 px-3 h-8 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/60 text-xs font-medium">
           <HotlinePhoneIcon size={14} className="text-[var(--gov-primary)]" />
           <span className="text-[var(--gov-muted)]">Tổng đài:</span>
           <span className="font-semibold text-[var(--gov-text)] gov-tabular">{hotline}</span>
         </div>
       </div>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-4 pt-3.5 border-t border-[var(--gov-border)] text-[12px]">
+      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-4 pt-3.5 border-t border-[var(--gov-border)] text-xs">
         {links.map((label) => (
           <li key={label}>
             <a
@@ -71,7 +71,7 @@ export function GovIdentifier({
       </ul>
 
       {disclaimer && (
-        <p className="pt-3 border-t border-[var(--gov-border)] text-[11px] text-[var(--gov-muted)] leading-relaxed">
+        <p className="pt-3 border-t border-[var(--gov-border)] text-[0.6875rem] text-[var(--gov-muted)] leading-relaxed">
           {disclaimer}
         </p>
       )}

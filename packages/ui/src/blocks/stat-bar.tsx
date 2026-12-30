@@ -31,12 +31,12 @@ export function StatBar({ items = DEFAULT_ITEMS, className }: StatBarProps) {
     >
       {items.map((item) => (
         <div key={item.label} className="px-5 py-4">
-          <div className="text-[12px] font-medium text-[var(--gov-muted)]">{item.label}</div>
-          <div className="text-[22px] font-semibold tracking-tight text-[var(--gov-text)] mt-1 gov-tabular leading-tight">
+          <div className="text-xs font-medium text-[var(--gov-muted)]">{item.label}</div>
+          <div className="text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)] mt-1 gov-tabular leading-tight">
             {item.value}
           </div>
           {item.note && (
-            <div className="text-[11px] text-[var(--gov-muted)] mt-1">{item.note}</div>
+            <div className="text-[0.6875rem] text-[var(--gov-muted)] mt-1">{item.note}</div>
           )}
         </div>
       ))}

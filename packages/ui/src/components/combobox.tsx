@@ -61,7 +61,7 @@ export function Combobox({
           setQuery(e.target.value);
           setOpen(true);
         }}
-        className="gov-input-surface flex h-8 w-full px-3 py-1 text-[13px]"
+        className="gov-input-surface flex h-8 w-full px-3 py-1 text-[0.8125rem]"
       />
       {open && (
         <ul

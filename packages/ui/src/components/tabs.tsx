@@ -40,7 +40,7 @@ export function Tabs({
           <BaseTabs.Tab
             key={item.value}
             value={item.value}
-            className="px-3 py-2 text-[13px] font-medium text-[var(--gov-muted)] cursor-pointer border-b-2 -mb-px border-transparent transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] hover:text-[var(--gov-text)] data-[selected]:border-[var(--gov-primary)] data-[selected]:text-[var(--gov-text)]"
+            className="px-3 py-2 text-[0.8125rem] font-medium text-[var(--gov-muted)] cursor-pointer border-b-2 -mb-px border-transparent transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] hover:text-[var(--gov-text)] data-[selected]:border-[var(--gov-primary)] data-[selected]:text-[var(--gov-text)]"
           >
             {item.label}
           </BaseTabs.Tab>

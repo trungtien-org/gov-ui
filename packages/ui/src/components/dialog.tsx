@@ -33,21 +33,21 @@ export function Dialog({
         <BaseDialog.Trigger render={<span className="inline-flex">{trigger}</span>} />
       )}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
+        <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] transition-opacity duration-[var(--gov-dur)] ease-[var(--gov-ease-out)] data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 data-[ending-style]:duration-[var(--gov-dur-fast)] motion-reduce:transition-none" />
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
           <BaseDialog.Popup
             className={cn(
-              "gov-card pointer-events-auto w-full max-w-[640px] max-h-[86vh] overflow-y-auto shadow-[var(--gov-shadow-lg)]",
+              "gov-card pointer-events-auto w-full max-w-[640px] max-h-[86vh] max-h-[86dvh] overflow-y-auto shadow-[var(--gov-shadow-lg)] transition-[opacity,transform] duration-[var(--gov-dur)] ease-[var(--gov-ease-out)] data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.96] data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.96] data-[ending-style]:duration-[var(--gov-dur-fast)] motion-reduce:transition-none",
               className,
             )}
           >
             <div className="px-5 py-3.5 border-b border-[var(--gov-border)] flex items-start justify-between gap-3">
               <div>
-                <BaseDialog.Title className="text-[15px] font-semibold tracking-tight text-[var(--gov-text)]">
+                <BaseDialog.Title className="text-[0.9375rem] font-semibold tracking-tight text-[var(--gov-text)]">
                   {title}
                 </BaseDialog.Title>
                 {description && (
-                  <BaseDialog.Description className="text-[12px] text-[var(--gov-muted)] mt-0.5">
+                  <BaseDialog.Description className="text-xs text-[var(--gov-muted)] mt-0.5">
                     {description}
                   </BaseDialog.Description>
                 )}

@@ -43,7 +43,7 @@ export function WeatherAdvisoryCard({
           <div className="text-2xl font-mono font-semibold text-[var(--gov-primary)] gov-tabular">
             {temperature}
           </div>
-          <div className="text-[11px] text-[var(--gov-muted)]">Cập nhật 09:00</div>
+          <div className="text-[0.6875rem] text-[var(--gov-muted)]">Cập nhật 09:00</div>
         </div>
       </CardContent>
     </Card>

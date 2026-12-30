@@ -14,6 +14,8 @@ export interface NumberStepperProps {
   label?: string;
   unit?: string;
   ariaLabel?: string;
+  decrementLabel?: string;
+  incrementLabel?: string;
   disabled?: boolean;
   className?: string;
 }
@@ -28,6 +30,8 @@ export function NumberStepper({
   label,
   unit,
   ariaLabel,
+  decrementLabel = "Giảm",
+  incrementLabel = "Tăng",
   disabled = false,
   className,
 }: NumberStepperProps) {
@@ -63,22 +67,22 @@ export function NumberStepper({
   };
 
   return (
-    <div className={cn("inline-flex flex-col gap-1.5", className)}>
+    <div className={cn("inline-flex flex-col items-start gap-1.5", className)}>
       {label && (
-        <span className="text-[12px] font-medium text-[var(--gov-text)]">{label}</span>
+        <span className="text-xs font-medium text-[var(--gov-text)]">{label}</span>
       )}
       <div
         className={cn(
-          "inline-flex items-center rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-0.5 select-none",
+          "self-start inline-flex items-center divide-x divide-[var(--gov-border)] rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden select-none",
           disabled && "opacity-55",
         )}
       >
         <button
           type="button"
           disabled={atMin}
-          aria-label={`Giảm ${accessibleName}`}
+          aria-label={`${decrementLabel} ${accessibleName}`}
           onClick={() => commit(current - step)}
-          className="inline-flex h-7 w-7 items-center justify-center gov-concentric-control text-[14px] font-semibold text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] active:scale-[0.94] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-[background-color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] motion-reduce:transition-none"
+          className="gov-touch-target inline-flex h-[var(--gov-ctrl-h-md)] w-8 items-center justify-center bg-[var(--gov-surface-alt)]/50 text-sm font-semibold text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] active:scale-[0.94] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-[background-color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] motion-reduce:transition-none"
         >
           −
         </button>
@@ -92,11 +96,11 @@ export function NumberStepper({
           aria-valuenow={current}
           aria-valuetext={unit ? `${current} ${unit}` : String(current)}
           onKeyDown={onSpinKeyDown}
-          className="min-w-12 px-2.5 text-center text-[13px] font-semibold text-[var(--gov-text)] gov-tabular leading-none"
+          className="min-w-14 px-3 h-[var(--gov-ctrl-h-md)] inline-flex items-center justify-center text-[0.8125rem] font-semibold text-[var(--gov-text)] gov-tabular leading-none"
         >
           <span>{current}</span>
           {unit && (
-            <span className="ml-1 text-[11px] font-normal text-[var(--gov-muted)]">
+            <span className="ml-1 text-[0.6875rem] font-normal text-[var(--gov-muted)]">
               {unit}
             </span>
           )}
@@ -105,9 +109,9 @@ export function NumberStepper({
         <button
           type="button"
           disabled={atMax}
-          aria-label={`Tăng ${accessibleName}`}
+          aria-label={`${incrementLabel} ${accessibleName}`}
           onClick={() => commit(current + step)}
-          className="inline-flex h-7 w-7 items-center justify-center gov-concentric-control text-[14px] font-semibold text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] active:scale-[0.94] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-[background-color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] motion-reduce:transition-none"
+          className="gov-touch-target inline-flex h-[var(--gov-ctrl-h-md)] w-8 items-center justify-center bg-[var(--gov-surface-alt)]/50 text-sm font-semibold text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] active:scale-[0.94] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-[background-color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] motion-reduce:transition-none"
         >
           +
         </button>

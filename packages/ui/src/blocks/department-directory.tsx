@@ -110,7 +110,7 @@ export function DepartmentDirectory({
               <div className="text-xs font-mono text-[var(--gov-primary)] gov-tabular">
                 {dept.hotline} · {dept.email}
               </div>
-              <div className="text-[11px] text-[var(--gov-muted)]">Giờ tiếp: {dept.hours}</div>
+              <div className="text-[0.6875rem] text-[var(--gov-muted)]">Giờ tiếp: {dept.hours}</div>
             </div>
           ))}
         </div>

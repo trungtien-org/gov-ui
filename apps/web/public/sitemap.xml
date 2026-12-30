@@ -106,6 +106,9 @@
     <loc>https://trungtien-org.github.io/gov-ui/docs/date-picker</loc>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/gov-ui/docs/description-list</loc>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/gov-ui/docs/dialog</loc>
   </url>
   <url>
@@ -121,7 +124,13 @@
     <loc>https://trungtien-org.github.io/gov-ui/docs/error-summary</loc>
   </url>
   <url>
+    <loc>https://trungtien-org.github.io/gov-ui/docs/file-attachment</loc>
+  </url>
+  <url>
     <loc>https://trungtien-org.github.io/gov-ui/docs/file-dropzone</loc>
+  </url>
+  <url>
+    <loc>https://trungtien-org.github.io/gov-ui/docs/filter-chip-bar</loc>
   </url>
   <url>
     <loc>https://trungtien-org.github.io/gov-ui/docs/form-field</loc>

@@ -32,7 +32,7 @@ export function DatePicker({ value, onChange, label, className }: DatePickerProp
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="gov-input-surface flex h-8 w-full items-center justify-between px-3 text-[13px] gov-tabular cursor-pointer"
+        className="gov-input-surface flex h-8 w-full items-center justify-between px-3 text-[0.8125rem] gov-tabular cursor-pointer"
       >
         <span>{formatViDate(current)}</span>
         <span aria-hidden="true" className="text-[var(--gov-muted)] text-xs">

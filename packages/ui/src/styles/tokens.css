@@ -15,7 +15,7 @@
 
   /* Citizen Font Scale (sm=A-, md=A, lg=A+) */
   --gov-text-scale: 1;
-  --gov-font-size-base: 14px;
+  --gov-font-size-base: 0.875rem;
   --gov-line-height-base: 1.5;
 
   /* 4-Layer Quiet OKLCH Surface Hierarchy (Canvas -> Surface -> Muted -> Hairline) */
@@ -48,6 +48,8 @@
   --gov-warning-soft: color-mix(in oklch, var(--gov-warning) 12%, transparent);
   --gov-warning-fg: oklch(0.42 0.11 68);
   --gov-danger: oklch(0.50 0.18 25);
+  --gov-danger-fill: oklch(0.50 0.18 25);
+  --gov-danger-fg-on-fill: oklch(0.99 0 0);
   --gov-danger-soft: color-mix(in oklch, var(--gov-danger) 11%, transparent);
   --gov-danger-fg: oklch(0.40 0.15 25);
   --gov-info: oklch(0.50 0.13 242);
@@ -130,7 +132,7 @@
 
 /* Font Scale Modifiers (A- / A / A+) */
 [data-gov-scale="sm"] {
-  --gov-text-scale: 0.93;
+  --gov-text-scale: 0.875;
   font-size: 14px;
 }
 
@@ -142,6 +144,44 @@
 [data-gov-scale="lg"] {
   --gov-text-scale: 1.125;
   font-size: 18px;
+}
+
+.gov-scoped-stage[data-gov-scale="sm"],
+.gov-scoped-stage[data-gov-scale="md"],
+.gov-scoped-stage[data-gov-scale="lg"] {
+  font-size: calc(1rem * var(--gov-text-scale));
+}
+
+/* Finite pulse helper (max 3 cycles per WCAG / knu-accessibility) */
+@keyframes gov-pulse-finite {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.gov-pulse-once-3 {
+  animation: gov-pulse-finite 1.6s var(--gov-ease-out) 3;
+}
+
+/* Layout-shift-free skeleton swap slot */
+.gov-skeleton-slot {
+  display: grid;
+  grid-template-areas: "slot";
+}
+
+.gov-skeleton-slot > * {
+  grid-area: slot;
+}
+
+/* Horizontal mobile nav right fade cue */
+.gov-nav-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
 }
 
 /* High Contrast Overlay */

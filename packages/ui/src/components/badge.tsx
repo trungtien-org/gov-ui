@@ -28,8 +28,8 @@ export const badgeVariants = cva(
           "bg-transparent text-[var(--gov-muted)] border-[var(--gov-border)]",
       },
       size: {
-        sm: "px-2 py-1 text-[11px]",
-        md: "px-2.5 py-1 text-[12px]",
+        sm: "px-2 py-1 text-[0.6875rem]",
+        md: "px-2.5 py-1 text-xs",
       },
     },
     defaultVariants: {

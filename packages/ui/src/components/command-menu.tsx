@@ -48,9 +48,9 @@ export function CommandMenu({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          className="w-full bg-transparent text-[13px] text-[var(--gov-text)] placeholder:text-[var(--gov-muted)] focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] focus-visible:outline-offset-2 rounded-[var(--gov-radius-sm)]"
+          className="w-full bg-transparent text-[0.8125rem] text-[var(--gov-text)] placeholder:text-[var(--gov-muted)] focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] focus-visible:outline-offset-2 rounded-[var(--gov-radius-sm)]"
         />
-        <kbd className="text-[11px] font-mono px-1.5 py-0.5 rounded border border-[var(--gov-border)] text-[var(--gov-muted)]">
+        <kbd className="text-[0.6875rem] font-mono px-1.5 py-0.5 rounded border border-[var(--gov-border)] text-[var(--gov-muted)]">
           Ctrl+K
         </kbd>
       </div>
@@ -62,7 +62,7 @@ export function CommandMenu({
         ) : (
           groups.map((group) => (
             <div key={group}>
-              <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--gov-muted)]">
+              <div className="px-2 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-[var(--gov-muted)]">
                 {group}
               </div>
               <div className="space-y-0.5">
@@ -84,7 +84,7 @@ export function CommandMenu({
                     >
                       <span>{item.label}</span>
                       {item.shortcut && (
-                        <span className="text-[11px] font-mono text-[var(--gov-muted)]">
+                        <span className="text-[0.6875rem] font-mono text-[var(--gov-muted)]">
                           {item.shortcut}
                         </span>
                       )}

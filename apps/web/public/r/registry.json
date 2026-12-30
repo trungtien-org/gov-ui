@@ -529,6 +529,24 @@
       ]
     },
     {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "DescriptionList",
+      "description": "Accessible key-value metadata summary list (<dl>/<dt>/<dd>) for dossiers, decrees, and student records with tabular numerals, responsive columns, and optional one-click copy.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/description-list.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/description-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -623,6 +641,24 @@
       ]
     },
     {
+      "name": "file-attachment",
+      "type": "registry:ui",
+      "title": "FileAttachment",
+      "description": "Compact single-row document attachment item displaying file format badge, tabular byte size, CA digital signature verification status, and touch-safe preview/download/remove actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/file-attachment.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/file-attachment.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-dropzone",
       "type": "registry:ui",
       "title": "File Dropzone",
@@ -636,6 +672,23 @@
           "path": "gov-ui/components/file-dropzone.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/file-dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-chip-bar",
+      "type": "registry:ui",
+      "title": "FilterChipBar",
+      "description": "Accessible single- or multi-select filter chip bar with aria-pressed states, tabular item counts, tactile press response, optional mobile horizontal scroll fade, and quick reset.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/filter-chip-bar.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/filter-chip-bar.tsx"
         }
       ]
     },
@@ -2104,7 +2157,6 @@
       "dependencies": [],
       "registryDependencies": [
         "https://trungtien-org.github.io/gov-ui/r/button.json",
-        "https://trungtien-org.github.io/gov-ui/r/card.json",
         "https://trungtien-org.github.io/gov-ui/r/form-field.json",
         "https://trungtien-org.github.io/gov-ui/r/gov-provider.json",
         "https://trungtien-org.github.io/gov-ui/r/input.json",

@@ -31,7 +31,7 @@ export function DigitalSignatureBadge({
       aria-label={`Chữ ký số ${valid ? "hợp lệ" : "không hợp lệ"} bởi ${organization}`}
       className={cn(
         "border border-[var(--gov-danger)]/60 bg-[var(--gov-danger-soft)] text-[var(--gov-danger-fg)] rounded-[var(--gov-radius-sm)] text-left font-sans",
-        compact ? "p-2.5 text-[11px]" : "p-3.5 text-[12px]",
+        compact ? "p-2.5 text-[0.6875rem]" : "p-3.5 text-xs",
         className,
       )}
     >
@@ -44,9 +44,9 @@ export function DigitalSignatureBadge({
           </div>
           <div className="font-semibold text-[var(--gov-danger-fg)] truncate">Ký bởi: {organization}</div>
           <div>Người ký: {signer}</div>
-          <div className="font-mono gov-tabular text-[11px]">Ngày ký: {signedAt}</div>
+          <div className="font-mono gov-tabular text-[0.6875rem]">Ngày ký: {signedAt}</div>
           {!compact && (
-            <div className="text-[11px] text-[var(--gov-danger-fg)] pt-1 border-t border-[var(--gov-danger)]/20 mt-1">
+            <div className="text-[0.6875rem] text-[var(--gov-danger-fg)] pt-1 border-t border-[var(--gov-danger)]/20 mt-1">
               Tổ chức chứng thực: <span className="font-semibold">{caProvider}</span> · Serial:{" "}
               <span className="font-mono">{certificateId}</span>
             </div>

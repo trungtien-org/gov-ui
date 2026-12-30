@@ -29,7 +29,7 @@ export function DropdownMenu({ trigger, items }: DropdownMenuProps) {
                 key={item.id}
                 onClick={item.onSelect}
                 className={cn(
-                  "flex w-full items-center px-3 py-1.5 text-[13px] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] data-[highlighted]:bg-[var(--gov-surface-alt)]",
+                  "flex w-full items-center px-3 py-1.5 text-[0.8125rem] rounded-[var(--gov-radius-sm)] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--gov-primary)] data-[highlighted]:bg-[var(--gov-surface-alt)]",
                   item.danger ? "text-[var(--gov-danger)] font-medium" : "text-[var(--gov-text)]",
                 )}
               >

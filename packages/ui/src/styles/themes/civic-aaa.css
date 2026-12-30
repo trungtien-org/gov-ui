@@ -79,10 +79,10 @@
   --gov-border: #D4D7DA;
   --gov-border-strong: #FFFFFF;
 
-  --gov-primary: #008A4B;
-  --gov-primary-hover: #00A859;
-  --gov-primary-fg: #FFFFFF;
-  --gov-primary-soft: color-mix(in srgb, #00A859 18%, #141617);
+  --gov-primary: #2FD181;
+  --gov-primary-hover: #4CE095;
+  --gov-primary-fg: #0B0C0C;
+  --gov-primary-soft: color-mix(in srgb, #2FD181 18%, #141617);
   --gov-secondary: #7CC4FF;
   --gov-accent: #FFDD00;
   --gov-accent-soft: #3D3300;
@@ -97,13 +97,15 @@
   --gov-warning-soft: #3D3300;
   --gov-warning-fg: #FFDD00;
   --gov-danger: #FF6B57;
+  --gov-danger-fill: #FF8A7A;
+  --gov-danger-fg-on-fill: #0B0C0C;
   --gov-danger-soft: #4A1109;
   --gov-danger-fg: #FFD6D0;
   --gov-info: #7CC4FF;
   --gov-info-soft: #0B2D4A;
   --gov-info-fg: #D6ECFF;
 
-  --gov-btn-ledge: 0 2px 0 #003D20;
+  --gov-btn-ledge: 0 2px 0 #187A4A;
   --gov-card-border-top: 2px solid #D4D7DA;
   --gov-card-border-left: 2px solid #D4D7DA;
 }
@@ -123,9 +125,23 @@
   text-decoration: none !important;
 }
 
+[data-gov-theme="civic-aaa"] :is(button, a, input, select, textarea, [tabindex]):focus-visible * {
+  color: #0B0C0C !important;
+}
+
+/* Solid opaque header in civic-aaa (zero translucent blur) */
+[data-gov-theme="civic-aaa"] .gov-sticky-header {
+  background-color: var(--gov-surface);
+  backdrop-filter: none;
+}
+
 [data-gov-theme="civic-aaa"] .gov-btn-primary {
   border-color: #002D18;
   font-weight: 600;
+}
+
+[data-gov-theme="civic-aaa"][data-gov-mode="dark"] .gov-btn-primary {
+  border-color: #4CE095;
 }
 
 /* GOV.UK Error Summary — high-visibility solid crimson frame in civic-aaa */
@@ -137,4 +153,26 @@
 [data-gov-theme="civic-aaa"] .gov-phase-banner {
   border-bottom: 2px solid var(--gov-border);
   background-color: var(--gov-surface);
+}
+
+/* civic-aaa crisp 2px outlines on segmented indicator, callout & selected rating */
+[data-gov-theme="civic-aaa"] .gov-segmented-indicator {
+  border: 2px solid var(--gov-border);
+}
+
+[data-gov-theme="civic-aaa"] .gov-callout {
+  border-top: 2px solid var(--gov-border);
+  border-right: 2px solid var(--gov-border);
+  border-bottom: 2px solid var(--gov-border);
+  background-color: var(--gov-surface);
+}
+
+[data-gov-theme="civic-aaa"] .gov-rating-selected {
+  background-color: var(--gov-primary);
+  color: var(--gov-primary-fg);
+  border-color: var(--gov-border);
+}
+
+[data-gov-theme="civic-aaa"] .gov-rating-selected svg {
+  color: var(--gov-primary-fg);
 }

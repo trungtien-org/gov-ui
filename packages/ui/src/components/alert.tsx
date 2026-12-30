@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 const alertVariants = cva(
-  "relative w-full px-4 py-3 border rounded-[var(--gov-radius-control)] text-[13px]",
+  "relative w-full px-4 py-3 border rounded-[var(--gov-radius-control)] text-[0.8125rem]",
   {
     variants: {
       variant: {

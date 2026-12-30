@@ -123,7 +123,7 @@ export function AcademicScheduleGrid({
                   <span className="text-xs font-semibold uppercase text-[var(--gov-primary)]">
                     Thứ {day.slice(1)}
                   </span>
-                  <span className="text-[11px] font-mono text-[var(--gov-muted)]">
+                  <span className="text-[0.6875rem] font-mono text-[var(--gov-muted)]">
                     {items.length} ca
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export function AcademicScheduleGrid({
                       className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface)] p-2.5 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="font-mono text-[11px] font-semibold text-[var(--gov-primary)]">
+                        <span className="font-mono text-[0.6875rem] font-semibold text-[var(--gov-primary)]">
                           {item.courseCode}
                         </span>
                         <Badge
@@ -161,10 +161,10 @@ export function AcademicScheduleGrid({
                       <div className="text-xs font-semibold text-[var(--gov-text)] leading-snug">
                         {item.courseName}
                       </div>
-                      <div className="text-[11px] text-[var(--gov-muted)] gov-tabular">
+                      <div className="text-[0.6875rem] text-[var(--gov-muted)] gov-tabular">
                         {item.period} · Phòng <strong>{item.room}</strong>
                       </div>
-                      <div className="text-[11px] text-[var(--gov-muted)]">
+                      <div className="text-[0.6875rem] text-[var(--gov-muted)]">
                         GV: {item.lecturer}
                       </div>
                     </div>

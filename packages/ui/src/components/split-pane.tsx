@@ -13,6 +13,14 @@ export interface SplitPaneProps {
   minSplit?: number;
   maxSplit?: number;
   ariaLabel?: string;
+  handleTooltip?: string;
+  mobileViewAriaLabel?: string;
+  mobileLabels?: {
+    both?: string;
+    left?: string;
+    right?: string;
+  };
+  variant?: "card" | "flush";
   className?: string;
 }
 
@@ -25,6 +33,10 @@ export function SplitPane({
   minSplit = 25,
   maxSplit = 75,
   ariaLabel = "Điều chỉnh tỷ lệ chia hai khung",
+  handleTooltip = "Kéo hoặc dùng phím mũi tên trái/phải để điều chỉnh; nhấp đúp để đặt lại",
+  mobileViewAriaLabel = "Chế độ xem khung trên di động",
+  mobileLabels,
+  variant = "card",
   className,
 }: SplitPaneProps) {
   const clamp = React.useCallback(
@@ -81,7 +93,10 @@ export function SplitPane({
   return (
     <div
       className={cn(
-        "w-full min-w-0 rounded-[var(--gov-radius)] border border-[var(--gov-border)] bg-[var(--gov-surface)] overflow-hidden",
+        "w-full min-w-0 overflow-hidden",
+        variant === "card"
+          ? "rounded-[var(--gov-radius)] border border-[var(--gov-border)] bg-[var(--gov-surface)]"
+          : "rounded-[var(--gov-radius-control)] bg-[var(--gov-surface)]",
         className,
       )}
     >
@@ -89,14 +104,14 @@ export function SplitPane({
       <div className="md:hidden px-3 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/55">
         <div
           role="group"
-          aria-label="Chế độ xem khung trên di động"
-          className="flex items-center gap-1 overflow-x-auto min-w-0"
+          aria-label={mobileViewAriaLabel}
+          className="flex flex-wrap items-center gap-1 min-w-0"
         >
           {(
             [
-              { id: "both", label: "Xếp dọc" },
-              { id: "left", label: leftTitle },
-              { id: "right", label: rightTitle },
+              { id: "both", label: mobileLabels?.both ?? "Xếp dọc" },
+              { id: "left", label: mobileLabels?.left ?? leftTitle },
+              { id: "right", label: mobileLabels?.right ?? rightTitle },
             ] as const
           ).map((tab) => (
             <button
@@ -106,7 +121,7 @@ export function SplitPane({
               aria-pressed={mobilePane === tab.id}
               onClick={() => setMobilePane(tab.id)}
               className={cn(
-                "h-7 px-2.5 text-[12px] font-medium whitespace-nowrap shrink-0 max-w-[160px] truncate gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)]",
+                "gov-touch-target h-7 px-2.5 text-xs font-medium whitespace-nowrap shrink-0 max-w-full truncate gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)]",
                 mobilePane === tab.id
                   ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
                   : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]",
@@ -135,10 +150,10 @@ export function SplitPane({
           )}
         >
           <div className="px-4 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-header-bg)] flex items-center justify-between gap-2">
-            <span className="text-[12px] font-semibold text-[var(--gov-text)] truncate">
+            <span className="text-xs font-semibold text-[var(--gov-text)] truncate">
               {leftTitle}
             </span>
-            <span className="hidden md:inline font-mono text-[11px] text-[var(--gov-muted)] gov-tabular">
+            <span className="hidden md:inline font-mono text-[0.6875rem] text-[var(--gov-muted)] gov-tabular">
               {split}%
             </span>
           </div>
@@ -156,9 +171,9 @@ export function SplitPane({
           onPointerDown={onPointerDown}
           onDoubleClick={() => setSplit(clamp(defaultSplit))}
           onKeyDown={onSeparatorKeyDown}
-          title="Kéo hoặc dùng phím mũi tên trái/phải để điều chỉnh; nhấp đúp để đặt lại"
+          title={handleTooltip}
           className={cn(
-            "hidden md:flex w-2.5 shrink-0 cursor-col-resize items-center justify-center border-x border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/70 hover:bg-[var(--gov-primary-soft)] transition-colors duration-[var(--gov-dur-fast)]",
+            "relative hidden md:flex w-2.5 shrink-0 cursor-col-resize items-center justify-center border-x border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/70 hover:bg-[var(--gov-primary-soft)] transition-colors duration-[var(--gov-dur-fast)] before:content-[''] before:absolute before:-inset-x-2 before:inset-y-0",
             dragging && "bg-[var(--gov-primary-soft)]",
           )}
         >
@@ -180,10 +195,10 @@ export function SplitPane({
           )}
         >
           <div className="px-4 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-header-bg)] flex items-center justify-between gap-2">
-            <span className="text-[12px] font-semibold text-[var(--gov-text)] truncate">
+            <span className="text-xs font-semibold text-[var(--gov-text)] truncate">
               {rightTitle}
             </span>
-            <span className="hidden md:inline font-mono text-[11px] text-[var(--gov-muted)] gov-tabular">
+            <span className="hidden md:inline font-mono text-[0.6875rem] text-[var(--gov-muted)] gov-tabular">
               {100 - split}%
             </span>
           </div>

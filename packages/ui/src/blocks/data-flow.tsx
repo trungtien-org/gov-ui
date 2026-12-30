@@ -53,7 +53,7 @@ export function DataFlow({ stages = DEFAULT_STAGES, className }: DataFlowProps) 
                 <Badge size="sm" variant={st.id === active.id ? "primary" : "default"}>
                   B{idx + 1}
                 </Badge>
-                <span className="text-[11px] font-mono text-[var(--gov-muted)]">{st.sla}</span>
+                <span className="text-[0.6875rem] font-mono text-[var(--gov-muted)]">{st.sla}</span>
               </div>
               <div className="text-sm font-semibold text-[var(--gov-text)]">{st.step}</div>
               <div className="text-xs text-[var(--gov-muted)] mt-0.5">{st.role}</div>

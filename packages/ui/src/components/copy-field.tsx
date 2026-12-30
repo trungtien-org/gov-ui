@@ -48,10 +48,10 @@ export function CopyField({
   return (
     <div className={cn("w-full space-y-1.5 min-w-0", className)}>
       {label && (
-        <div className="text-[12px] font-medium text-[var(--gov-text)]">{label}</div>
+        <div className="text-xs font-medium text-[var(--gov-text)]">{label}</div>
       )}
       <div className="flex items-center justify-between gap-2 min-w-0 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/55 pl-3 pr-1 py-1">
-        <code className="min-w-0 flex-1 truncate font-mono text-[13px] font-medium text-[var(--gov-text)] gov-tabular select-all">
+        <code className="min-w-0 flex-1 truncate font-mono text-[0.8125rem] font-medium text-[var(--gov-text)] gov-tabular select-all">
           {value}
         </code>
         <button
@@ -59,10 +59,10 @@ export function CopyField({
           onClick={handleCopy}
           aria-label={`${copyLabel} ${label ?? value}`}
           className={cn(
-            "inline-flex h-7 shrink-0 items-center gap-1.5 px-2.5 gov-concentric-control border text-[12px] font-medium cursor-pointer transition-[background-color,border-color,color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] active:scale-[0.97] motion-reduce:transition-none",
+            "gov-touch-target inline-flex h-[var(--gov-ctrl-h-sm)] min-w-[5.5rem] shrink-0 items-center justify-center gap-1.5 px-2.5 gov-concentric-control text-xs font-medium shadow-xs cursor-pointer transition-[background-color,color,transform] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] active:scale-[0.97] motion-reduce:transition-none",
             copied
-              ? "border-[var(--gov-success)]/45 bg-[var(--gov-success-soft)] text-[var(--gov-success-fg)]"
-              : "border-[var(--gov-border)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:border-[var(--gov-border-strong)]",
+              ? "bg-[var(--gov-success-soft)] text-[var(--gov-success-fg)]"
+              : "bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)]",
           )}
         >
           {copied ? (
@@ -76,7 +76,7 @@ export function CopyField({
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? `${copiedLabel}: ${value}` : ""}
       </span>
-      {hint && <p className="text-[11px] text-[var(--gov-muted)]">{hint}</p>}
+      {hint && <p className="text-[0.6875rem] text-[var(--gov-muted)]">{hint}</p>}
     </div>
   );
 }

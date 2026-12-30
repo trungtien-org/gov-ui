@@ -71,7 +71,7 @@ export function CitizenFeedbackCard({ className }: CitizenFeedbackCardProps) {
                     )}
                   >
                     <div className="text-base font-mono gov-tabular">{lvl.score}</div>
-                    <div className="text-[10px] leading-tight mt-0.5 hidden sm:block">
+                    <div className="text-[0.625rem] leading-tight mt-0.5 hidden sm:block">
                       {lvl.label}
                     </div>
                   </button>

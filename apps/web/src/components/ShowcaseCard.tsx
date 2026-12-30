@@ -41,28 +41,26 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
       }`}
     >
       <div>
-        {/* Quiet, uncluttered Knowns-style card header */}
+        {/* Quiet, uncluttered Knowns-style card header with consistent slug line */}
         <div className="px-5 pt-4 pb-3 border-b border-[var(--gov-border)] flex items-start justify-between gap-3">
-          <div className="min-w-0 space-y-0.5">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <h3 className="text-[14px] font-semibold tracking-tight text-[var(--gov-text)]">
-                <a
-                  href={buildHref(docPath)}
-                  onClick={handleDocLink}
-                  className="hover:underline underline-offset-4"
-                >
-                  {locale === "vi" ? entry.titleVi : entry.titleEn}
-                </a>
-              </h3>
-              <span className="font-mono text-[11px] text-[var(--gov-muted)]">
-                {entry.slug}
-              </span>
+          <div className="min-w-0 space-y-1">
+            <h3 className="text-sm font-semibold tracking-tight text-[var(--gov-text)] leading-snug">
+              <a
+                href={buildHref(docPath)}
+                onClick={handleDocLink}
+                className="hover:underline underline-offset-4"
+              >
+                {locale === "vi" ? entry.titleVi : entry.titleEn}
+              </a>
+            </h3>
+            <div className="font-mono text-[0.6875rem] text-[var(--gov-muted)]">
+              {entry.slug}
             </div>
-            <p className="text-[12px] text-[var(--gov-muted)] leading-relaxed">
+            <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
               {locale === "vi" ? entry.descriptionVi : entry.descriptionEn}
             </p>
           </div>
-          <span className="text-[11px] font-medium text-[var(--gov-muted)] shrink-0 pt-0.5">
+          <span className="text-[0.6875rem] font-medium text-[var(--gov-muted)] shrink-0 pt-0.5">
             {locale === "vi" ? entry.groupVi : entry.groupEn}
           </span>
         </div>
@@ -73,7 +71,7 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
 
       {/* Single-row hairline footer */}
       <div className="px-4 py-2 border-t border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/45 flex items-center justify-between gap-2">
-        <code className="text-[11px] font-mono text-[var(--gov-muted)] truncate min-w-0">
+        <code className="text-[0.6875rem] font-mono text-[var(--gov-muted)] truncate min-w-0">
           {installCommand}
         </code>
         <div className="flex items-center gap-1 shrink-0">
@@ -83,7 +81,7 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
           <a
             href={buildHref(docPath)}
             onClick={handleDocLink}
-            className="inline-flex items-center justify-center h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-control)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+            className="inline-flex items-center justify-center h-[var(--gov-ctrl-h-sm)] px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
           >
             {t.viewDocs}
           </a>
