@@ -48,8 +48,8 @@ export function IconsSection({ locale }: { locale: Locale }) {
             </h1>
             <p className="text-[13px] text-[var(--gov-muted)] max-w-[65ch]">
               {locale === "vi"
-                ? "Nét 1.75px chuẩn mực, đồng nhất quang học — nhấp vào bất kỳ biểu tượng nào để sao chép thẻ JSX."
-                : "Crisp 1.75px stroke institutional SVG icons — click any icon to copy its JSX snippet."}
+                ? "Nét mảnh chuẩn mực, đồng nhất quang học — nhấp vào bất kỳ biểu tượng nào để sao chép thẻ JSX."
+                : "Crisp optically balanced institutional SVG icons — click any icon to copy its JSX snippet."}
             </p>
           </div>
           <Badge variant="default" size="sm" className="gov-tabular font-mono">

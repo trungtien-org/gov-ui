@@ -109,10 +109,10 @@ export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProp
             }
             title={locale === "vi" ? entry.titleVi : entry.titleEn}
             description={locale === "vi" ? entry.descriptionVi : entry.descriptionEn}
-            className="max-w-[920px]"
+            className="w-full max-w-full sm:max-w-[920px]"
           >
             <div className="space-y-4">
-              <div className="p-4 rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-bg)]">
+              <div className="p-4 gov-concentric-inner bg-[var(--gov-bg)]">
                 {entry.render()}
               </div>
               <CodeBlock title="JSX" language="tsx" code={entry.code} />

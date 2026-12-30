@@ -343,7 +343,7 @@ function generateLlmsTxt(items) {
       )
       .join("\n");
 
-  return `# Gov UI (@trungtien-org/gov-ui v2.2.0)
+  return `# Gov UI (@trungtien-org/gov-ui v2.3.0)
 
 > Authoritative, WCAG 2.2 AA/AAA React 19 & Tailwind CSS v4 component library built for Universities, Research Institutes, Public Service Portals, and Government Agencies. Standard crisp typography (Be Vietnam Pro, Inter, Source Serif 4, IBM Plex Mono) with 5 distinct institutional themes (\`gov-portal\`, \`university\`, \`admin-ops\`, \`civic-aaa\`, \`decree-doc\`) × Light/Dark × Citizen Font Scale (\`A- / A / A+\`), Vietnamese Decree 30/2020/ND-CP A4 document formatting, GOV.UK ErrorSummary & #FFDD00 focus states, and ${GOV_ICON_COUNT} custom civic & academic SVG icons.
 > Note: All live demo domains (\`*.example.vn\`), agencies, certificates (\`Demo-CA\`), and hotlines (\`1800 0000\`) are fictional examples and do not represent any real government agency or university.

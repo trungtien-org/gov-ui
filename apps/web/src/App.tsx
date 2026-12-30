@@ -132,7 +132,7 @@ function DocsShell({
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[var(--gov-bg)] text-[var(--gov-text)] flex flex-col">
+    <div id="top" className="min-h-screen min-h-[100dvh] overflow-x-clip bg-[var(--gov-bg)] text-[var(--gov-text)] flex flex-col">
       <div className="gov-no-print">
         <OfficialBanner
           locale={locale}
@@ -160,7 +160,7 @@ function DocsShell({
                   gov-ui
                 </span>
                 <span className="hidden xl:inline-flex text-[11px] font-mono text-[var(--gov-muted)] px-1.5 py-0.5 rounded-[var(--gov-radius-sm)] bg-[var(--gov-surface-alt)]">
-                  v2.2
+                  v2.3
                 </span>
               </a>
 
@@ -222,7 +222,7 @@ function DocsShell({
                     aria-label={s.aria}
                     aria-pressed={scale === s.id}
                     onClick={() => setScale(s.id)}
-                    className={`px-1.5 h-full text-[11px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                    className={`px-1.5 h-full text-[11px] font-medium gov-concentric-control cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                       scale === s.id
                         ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
                         : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
@@ -296,7 +296,7 @@ function DocsShell({
         </header>
       </div>
 
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-8 sm:py-10 flex-1">
+      <main className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6 py-8 sm:py-10 flex-1">
         {route.kind === "section" && route.section === "overview" && (
           <OverviewSection locale={locale} onNavigate={navigateSection} />
         )}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "Restrained legal notice or academic guidance callout with a semantic left accent rule and quiet neutral surface (no loud background fills).",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+  ],
+  "files": [
+    {
+      "path": "gov-ui/components/callout.tsx",
+      "type": "registry:ui",
+      "target": "src/components/ui/gov/callout.tsx",
+      "content": "/**\n * @registry name=\"callout\" type=\"ui\" title=\"Callout\" description=\"Restrained legal notice or academic guidance callout with a semantic left accent rule and quiet neutral surface (no loud background fills).\" dependencies=\"class-variance-authority\"\n */\nimport * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/gov/cn\";\n\nconst calloutVariants = cva(\n  \"relative w-full rounded-r-[var(--gov-radius-control)] border-y border-r border-[var(--gov-border)] border-l-[3px] bg-[var(--gov-surface-alt)]/55 px-4 py-3 text-[13px] text-[var(--gov-text)]\",\n  {\n    variants: {\n      variant: {\n        note: \"border-l-[var(--gov-border-strong)]\",\n        legal: \"border-l-[var(--gov-primary)]\",\n        academic: \"border-l-[var(--gov-info)]\",\n        warning: \"border-l-[var(--gov-warning)]\",\n        danger: \"border-l-[var(--gov-danger)]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"legal\",\n    },\n  },\n);\n\nexport interface CalloutProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof calloutVariants> {\n  title?: string;\n  citation?: string;\n  icon?: React.ReactNode;\n  action?: React.ReactNode;\n}\n\nexport function Callout({\n  className,\n  variant = \"legal\",\n  title,\n  citation,\n  icon,\n  action,\n  children,\n  ...props\n}: CalloutProps) {\n  const isUrgent = variant === \"danger\" || variant === \"warning\";\n\n  return (\n    <div\n      role={isUrgent ? \"alert\" : \"note\"}\n      className={cn(calloutVariants({ variant }), className)}\n      {...props}\n    >\n      <div className=\"flex items-start justify-between gap-3\">\n        <div className=\"flex items-start gap-2.5 min-w-0\">\n          {icon && (\n            <span\n              aria-hidden=\"true\"\n              className=\"mt-0.5 shrink-0 text-[var(--gov-muted)]\"\n            >\n              {icon}\n            </span>\n          )}\n          <div className=\"min-w-0 space-y-1\">\n            {title && (\n              <div className=\"text-[13px] font-semibold leading-snug text-[var(--gov-text)]\">\n                {title}\n              </div>\n            )}\n            <div className=\"text-[13px] leading-relaxed text-[var(--gov-muted)]\">\n              {children}\n            </div>\n            {citation && (\n              <div className=\"pt-0.5 text-[11px] font-medium text-[var(--gov-muted)] gov-tabular\">\n                {citation}\n              </div>\n            )}\n          </div>\n        </div>\n        {action && <div className=\"shrink-0\">{action}</div>}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

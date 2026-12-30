@@ -1,7 +1,7 @@
 {
   "name": "gov-ui-monorepo",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Gov UI — Authoritative, WCAG 2.2 AA/AAA React 19 & Tailwind CSS v4 component library for Universities, Public Services & Government Portals",
   "engines": {
     "node": ">=22"

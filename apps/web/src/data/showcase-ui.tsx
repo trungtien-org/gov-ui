@@ -7,10 +7,12 @@ import {
   AnimatedNumber,
   AnnouncementBar,
   Avatar,
+  AvatarGroup,
   Badge,
   Breadcrumb,
   Button,
   Calendar,
+  Callout,
   Card,
   CardContent,
   CardDescription,
@@ -24,11 +26,13 @@ import {
   Combobox,
   CommandMenu,
   ContextMenu,
+  CopyField,
   Countdown,
   DatePicker,
   Dialog,
   Drawer,
   DropdownMenu,
+  EmptyState,
   ErrorSummary,
   FileDropzone,
   FormField,
@@ -38,25 +42,33 @@ import {
   HoldButton,
   HoverCard,
   IconButton,
+  InlineEdit,
   Input,
   InputGroup,
   Kbd,
   Label,
+  NumberStepper,
   OfficialSealIcon,
   OtpInput,
   Pagination,
   Popover,
   Progress,
+  ProgressMeter,
   RadioGroup,
   Resizable,
   ScrollArea,
   SecretField,
+  SegmentedControl,
   Select,
   Separator,
+  ServiceRating,
   Sheet,
   Skeleton,
   Slider,
+  Sparkline,
   Spinner,
+  SplitPane,
+  StatusDot,
   Switch,
   Table,
   TableBody,
@@ -124,8 +136,8 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "68 Civic & Academic SVG Icons",
     groupVi: "Nền tảng",
     groupEn: "Foundation",
-    descriptionVi: "Bộ 68 icon SVG nét 1.75px nghiêm túc: Quốc huy, Con dấu, Văn bằng, Định danh SSO, Chữ ký số, In A4.",
-    descriptionEn: "68 crisp 1.75px stroke civic, legal Decree 30, and university SVG icons.",
+    descriptionVi: "Bộ 68 icon SVG nét mảnh đồng nhất: Quốc huy, Con dấu, Văn bằng, Định danh SSO, Chữ ký số, In A4.",
+    descriptionEn: "68 crisp optically balanced civic, legal Decree 30, and university SVG icons.",
     kind: "ui",
     code: `import { GovEmblemIcon, OfficialSealIcon, UniversityIcon } from "@trungtien-org/gov-ui/icons";`,
     render: () => (
@@ -1128,6 +1140,324 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
       <Tooltip content="Tổ chức Chứng thực Số Mẫu (Demo-CA — Minh họa UI)">
         <Button variant="outline" size="sm">Di chuột hoặc Focus: Demo-CA</Button>
       </Tooltip>
+    ),
+  },
+
+  /* Institutional & Academic Micro-Components v2.3 (12) */
+  {
+    slug: "segmented-control",
+    titleVi: "SegmentedControl (Chuyển Chế độ Trượt)",
+    titleEn: "SegmentedControl",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Chuyển đổi chế độ xem hồ sơ hoặc học kỳ với thanh chọn trượt mượt bằng transform và điều hướng bàn phím mũi tên.",
+    descriptionEn: "Tactile segmented switcher for dossier views or academic terms with transform-sliding indicator and roving arrow keys.",
+    kind: "ui",
+    code: `<SegmentedControl\n  defaultValue="all"\n  options={[\n    { value: "all", label: "Tất cả", count: 12 },\n    { value: "processing", label: "Đang xử lý", count: 5 },\n    { value: "done", label: "Hoàn tất", count: 7 },\n  ]}\n/>`,
+    render: () => (
+      <div className="space-y-3">
+        <SegmentedControl
+          ariaLabel="Bộ lọc hồ sơ một cửa mẫu"
+          defaultValue="processing"
+          options={[
+            { value: "all", label: "Tất cả", count: 12 },
+            { value: "processing", label: "Đang xử lý", count: 5 },
+            { value: "done", label: "Hoàn tất", count: 7 },
+          ]}
+        />
+        <SegmentedControl
+          size="sm"
+          ariaLabel="Chọn học kỳ mẫu"
+          defaultValue="hk1"
+          options={[
+            { value: "hk1", label: "HK1 2026–2027" },
+            { value: "hk2", label: "HK2 2026–2027" },
+            { value: "he", label: "Học kỳ Hè" },
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "number-stepper",
+    titleVi: "NumberStepper (Tăng giảm Bản sao / Tín chỉ)",
+    titleEn: "NumberStepper",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Bộ chọn số lượng bản sao văn bằng hoặc số tín chỉ đăng ký với chữ số thẳng cột tabular-nums và giới hạn min/max.",
+    descriptionEn: "Numeric stepper for certified copy counts or course credits with tabular numerals and min/max keyboard bounds.",
+    kind: "ui",
+    code: `<NumberStepper label="Số bản sao trích lục" defaultValue={3} min={1} max={10} unit="bản" />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-4">
+        <NumberStepper
+          label="Số bản sao bằng tốt nghiệp"
+          defaultValue={3}
+          min={1}
+          max={10}
+          unit="bản"
+        />
+        <NumberStepper
+          label="Tín chỉ đăng ký bổ sung"
+          defaultValue={6}
+          min={2}
+          max={24}
+          step={2}
+          unit="TC"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "status-dot",
+    titleVi: "StatusDot (Chấm Trạng thái Hồ sơ)",
+    titleEn: "StatusDot",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Chỉ báo 5 trạng thái chuẩn quy trình Một cửa: tiếp nhận, đang xử lý, chờ bổ sung, hoàn tất và từ chối.",
+    descriptionEn: "Compact semantic status dots for public-service dossier stages (received, processing, supplement, completed, rejected).",
+    kind: "ui",
+    code: `<StatusDot status="processing" pulse />\n<StatusDot status="completed" />`,
+    render: () => (
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+        <StatusDot status="received" />
+        <StatusDot status="processing" pulse />
+        <StatusDot status="supplement" />
+        <StatusDot status="completed" />
+        <StatusDot status="rejected" />
+      </div>
+    ),
+  },
+  {
+    slug: "callout",
+    titleVi: "Callout (Lưu ý Pháp lý & Học vụ)",
+    titleEn: "Callout",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Khung lưu ý pháp lý hoặc hướng dẫn học vụ trang nghiêm với viền trái ngữ nghĩa, bề mặt tĩnh lặng không chói.",
+    descriptionEn: "Restrained legal or academic guidance callout with semantic left rule and calm neutral fill.",
+    kind: "ui",
+    code: `<Callout variant="legal" title="Lưu ý thể thức văn bản" citation="Nghị định 30/2020/NĐ-CP · Minh họa">\n  Bản sao điện tử từ sổ gốc chỉ có giá trị pháp lý khi kèm chữ ký số CA hợp lệ.\n</Callout>`,
+    render: () => (
+      <div className="space-y-3">
+        <Callout
+          variant="legal"
+          title="Lưu ý pháp lý về bản sao điện tử"
+          citation="Tham chiếu Nghị định 30/2020/NĐ-CP · Dữ liệu minh họa"
+        >
+          Bản sao điện tử cấp trên dvc-mau.example.vn có chữ ký số Demo-CA mang giá trị đối chiếu tương đương bản giấy.
+        </Callout>
+        <Callout
+          variant="academic"
+          title="Ghi chú học vụ — Trường ĐH Minh họa (MHU)"
+          citation="Phòng Đào tạo · daotao-mau.example.vn"
+        >
+          Sinh viên hoàn tất tối thiểu 12 tín chỉ/học kỳ để đủ điều kiện xét học bổng khuyến khích học tập mẫu.
+        </Callout>
+      </div>
+    ),
+  },
+  {
+    slug: "copy-field",
+    titleVi: "CopyField (Sao chép Mã Hồ sơ / Mã SV)",
+    titleEn: "CopyField",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Trường hiển thị mã hồ sơ mẫu (HS-2026-000123) hoặc mã sinh viên (MHU-2026-001) kèm nút sao chép 1 chạm có thông báo aria-live.",
+    descriptionEn: "One-click copyable identifier field for sample dossier codes and student IDs with live status feedback.",
+    kind: "ui",
+    code: `<CopyField label="Mã hồ sơ mẫu" value="HS-2026-000123" />\n<CopyField label="Mã sinh viên mẫu" value="MHU-2026-001" />`,
+    render: () => (
+      <div className="space-y-3">
+        <CopyField
+          label="Mã hồ sơ Một cửa mẫu"
+          value="HS-2026-000123"
+          hint="Dùng mã này để tra cứu tiến độ trên dvc-mau.example.vn"
+        />
+        <CopyField
+          label="Mã sinh viên Trường ĐH Minh họa (MHU)"
+          value="MHU-2026-001"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "inline-edit",
+    titleVi: "InlineEdit (Chỉnh sửa Nhanh Tại chỗ)",
+    titleEn: "InlineEdit",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Chỉnh sửa trực tiếp tên hồ sơ, trích yếu hoặc ghi chú xử lý ngay trên dòng — hỗ trợ Enter để lưu và Esc để hủy.",
+    descriptionEn: "In-place editable dossier title or administrative note with Enter-to-save and Escape-to-cancel.",
+    kind: "ui",
+    code: `<InlineEdit label="Tiêu đề ghi chú hồ sơ" defaultValue="Bổ sung bản scan giấy xác nhận sinh viên (MHU-2026-001)" />`,
+    render: () => (
+      <div className="space-y-2">
+        <InlineEdit
+          label="Tên hồ sơ mẫu (nhấp để sửa, Enter lưu, Esc hủy)"
+          defaultValue="Đề nghị cấp 03 bản sao bảng điểm tiếng Việt — MHU-2026-001"
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "avatar-group",
+    titleVi: "AvatarGroup (Hội đồng & Nhóm Giảng viên)",
+    titleEn: "AvatarGroup",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Hiển thị danh sách hội đồng thẩm định hoặc nhóm giảng viên mẫu kèm huy hiệu +N mở rộng và chú giải thành viên.",
+    descriptionEn: "Overlapping committee or faculty avatar stack with +N overflow drawer and member role tooltip.",
+    kind: "ui",
+    code: `<AvatarGroup max={3} members={[{ id: "1", name: "GS.TS. Nguyễn Văn Mẫu", role: "Chủ tịch" }]} />`,
+    render: () => (
+      <AvatarGroup
+        ariaLabel="Hội đồng thẩm định đề tài mẫu (MHU)"
+        max={4}
+        members={[
+          { id: "1", name: "GS.TS. Nguyễn Văn Mẫu", role: "Chủ tịch Hội đồng" },
+          { id: "2", name: "PGS.TS. Trần Thị Minh", role: "Phản biện 1" },
+          { id: "3", name: "TS. Lê Quang An", role: "Phản biện 2" },
+          { id: "4", name: "ThS. Phạm Thu Hà", role: "Thư ký khoa học" },
+          { id: "5", name: "TS. Vũ Hoàng Nam", role: "Ủy viên" },
+          { id: "6", name: "ThS. Đỗ Bảo Ngọc", role: "Ủy viên" },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "rating",
+    titleVi: "ServiceRating (Đánh giá Hài lòng Dịch vụ công)",
+    titleEn: "ServiceRating",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Khảo sát mức độ hài lòng 1–5 mức chuẩn WCAG 2.2 AAA, hỗ trợ bàn phím mũi tên, phím số 1–5 và nhãn mô tả rõ ràng.",
+    descriptionEn: "WCAG AAA 1-5 public-service satisfaction rating with keyboard arrows, number keys, and explicit text levels.",
+    kind: "ui",
+    code: `<ServiceRating defaultValue={5} label="Đánh giá thủ tục cấp bản sao văn bằng (Mẫu)" />`,
+    render: () => (
+      <ServiceRating
+        defaultValue={4}
+        label="Mức độ hài lòng với Cổng dvc-mau.example.vn"
+        helperText="Dữ liệu khảo sát minh họa — dùng mũi tên Trái/Phải hoặc phím 1–5 để chọn mức đánh giá."
+      />
+    ),
+  },
+  {
+    slug: "sparkline",
+    titleVi: "Sparkline (Biểu đồ Mini Tiến độ Hồ sơ)",
+    titleEn: "Sparkline",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Biểu đồ đường thu gọn 0 thư viện ngoài theo dõi sản lượng giải quyết hồ sơ theo tuần/tháng với số liệu tabular-nums.",
+    descriptionEn: "Zero-dependency SVG mini trend chart for weekly/monthly dossier throughput with tabular-nums readout.",
+    kind: "ui",
+    code: `<Sparkline title="Hồ sơ giải quyết theo tuần" data={[{ label: "Tuần 1", value: 118 }, { label: "Tuần 2", value: 142 }]} />`,
+    render: () => (
+      <Sparkline
+        title="Hồ sơ hoàn tất đúng hạn theo tuần (dvc-mau.example.vn)"
+        unit="hồ sơ"
+        tone="primary"
+        data={[
+          { label: "Tuần 1", value: 118 },
+          { label: "Tuần 2", value: 134 },
+          { label: "Tuần 3", value: 129 },
+          { label: "Tuần 4", value: 156 },
+          { label: "Tuần 5", value: 168 },
+          { label: "Tuần 6", value: 184 },
+        ]}
+      />
+    ),
+  },
+  {
+    slug: "meter",
+    titleVi: "ProgressMeter (Thanh đo 3 Ngưỡng Tín chỉ / SLA)",
+    titleEn: "ProgressMeter",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Thanh đo ngữ nghĩa role='meter' hiển thị tỉ lệ tích lũy tín chỉ hoặc SLA xử lý hồ sơ theo 3 vùng ngưỡng rõ ràng.",
+    descriptionEn: "Semantic role='meter' progress bar with 3 threshold zones for credit completion and SLA compliance.",
+    kind: "ui",
+    code: `<ProgressMeter label="Tín chỉ tích lũy (MHU-2026-001)" value={109} max={130} lowThreshold={60} highThreshold={104} unit="TC" />`,
+    render: () => (
+      <div className="space-y-4">
+        <ProgressMeter
+          label="Tín chỉ tích lũy (MHU-2026-001)"
+          value={109}
+          max={130}
+          lowThreshold={60}
+          highThreshold={104}
+          unit="TC"
+          zoneLabels={{ low: "Chậm tiến độ", medium: "Đúng lộ trình", high: "Đủ điều kiện tốt nghiệp" }}
+        />
+        <ProgressMeter
+          label="Tỷ lệ SLA xử lý đúng hạn quý IV"
+          value={74}
+          max={100}
+          lowThreshold={60}
+          highThreshold={90}
+          unit="%"
+          zoneLabels={{ low: "Cảnh báo SLA", medium: "Cần tăng tốc", high: "Đạt chuẩn SLA" }}
+        />
+      </div>
+    ),
+  },
+  {
+    slug: "empty-state",
+    titleVi: "EmptyState (Trạng thái Trống Chuẩn)",
+    titleEn: "EmptyState",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Khung thông báo trạng thái trống có role='status' khi chưa có hồ sơ nộp hoặc không tìm thấy học phần phù hợp.",
+    descriptionEn: "Standard institutional empty state with role='status' for zero-dossier queues or empty course searches.",
+    kind: "ui",
+    code: `<EmptyState title="Chưa có hồ sơ trực tuyến nào" description="Nộp hồ sơ mới trên dvc-mau.example.vn để theo dõi tiến độ." />`,
+    render: () => (
+      <EmptyState
+        compact
+        title="Chưa có hồ sơ nào trong học kỳ này"
+        description="Khi sinh viên MHU-2026-001 gửi đề nghị xác nhận hoặc bản sao bảng điểm, hồ sơ sẽ hiển thị ngay tại đây."
+        action={<Button size="sm">Tạo hồ sơ mẫu</Button>}
+        secondaryAction={<Button size="sm" variant="outline">Xem hướng dẫn</Button>}
+      />
+    ),
+  },
+  {
+    slug: "split-pane",
+    titleVi: "SplitPane (Chia 2 Khung Đối chiếu Văn bản)",
+    titleEn: "SplitPane",
+    groupVi: "Vi thành phần Công vụ",
+    groupEn: "Civic Micro-Components",
+    descriptionVi: "Khung chia đôi kéo giãn bằng chuột/cảm ứng hoặc phím mũi tên để đối chiếu văn bản mẫu và tờ trình; tự thu gọn mượt trên di động.",
+    descriptionEn: "Pointer & keyboard resizable dual pane for comparing sample decrees and routing memos with mobile switcher collapse.",
+    kind: "ui",
+    wide: true,
+    code: `<SplitPane leftTitle="Dự thảo văn bản mẫu" rightTitle="Phiếu tờ trình đối chiếu" left={...} right={...} />`,
+    render: () => (
+      <SplitPane
+        leftTitle="Dự thảo Quyết định (428/QĐ-MHU)"
+        rightTitle="Tờ trình thẩm định (HS-2026-000123)"
+        defaultSplit={52}
+        left={
+          <div className="space-y-2 text-[13px] leading-relaxed">
+            <div className="font-semibold text-[var(--gov-text)]">Điều 1. Phạm vi áp dụng mẫu</div>
+            <p className="text-[var(--gov-muted)]">
+              Ban hành bộ tiêu chuẩn giao diện web cho cổng dịch vụ công dvc-mau.example.vn và cổng đào tạo daotao-mau.example.vn theo WCAG 2.2 AA/AAA.
+            </p>
+          </div>
+        }
+        right={
+          <div className="space-y-2 text-[13px] leading-relaxed">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-[var(--gov-text)]">Ý kiến Phòng Pháp chế mẫu</span>
+              <StatusDot status="completed" size="sm" label="Đã đối chiếu" />
+            </div>
+            <p className="text-[var(--gov-muted)]">
+              Thể thức quốc hiệu, tiêu ngữ và khối ký số Demo-CA khớp quy định minh họa. Đề xuất trình ký ban hành.
+            </p>
+          </div>
+        }
+      />
     ),
   },
 ];

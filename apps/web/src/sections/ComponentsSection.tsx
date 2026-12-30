@@ -14,10 +14,10 @@ export function ComponentsSection({
       items={SHOWCASE_UI_ITEMS}
       locale={locale}
       onNavigatePath={onNavigatePath}
-      headingVi="59 Thành phần Nền tảng & Base UI Primitives"
-      headingEn="59 Foundation & Base UI Primitives"
-      subtitleVi="Toàn bộ thành phần cơ bản xây dựng trên @base-ui/react, tương thích hoàn hảo 5 biến thể thể chế, điều hướng bàn phím WCAG 2.2 AA/AAA và dấu tiếng Việt."
-      subtitleEn="Complete @base-ui/react primitive foundation adapting seamlessly across all 5 institutional themes with WCAG 2.2 AA/AAA keyboard support."
+      headingVi="71 Thành phần Nền tảng, Base UI & Vi thành phần Công vụ"
+      headingEn="71 Foundation, Base UI & Civic Micro-Components"
+      subtitleVi="Toàn bộ thành phần cơ bản xây dựng trên @base-ui/react cùng 12 vi thành phần hành chính/đại học, tương thích hoàn hảo 5 biến thể thể chế, WCAG 2.2 AA/AAA và dấu tiếng Việt."
+      subtitleEn="Complete @base-ui/react primitive foundation plus 12 institutional micro-components adapting seamlessly across all 5 institutional themes with WCAG 2.2 AA/AAA keyboard support."
     />
   );
 }

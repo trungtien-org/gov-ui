@@ -209,6 +209,24 @@
       ]
     },
     {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "AvatarGroup",
+      "description": "Overlapping institutional committee or faculty avatar stack with +N overflow counter and accessible member roster tooltip.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/avatar.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/avatar-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -294,6 +312,25 @@
           "path": "gov-ui/components/calendar.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "title": "Callout",
+      "description": "Restrained legal notice or academic guidance callout with a semantic left accent rule and quiet neutral surface (no loud background fills).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/callout.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/callout.tsx"
         }
       ]
     },
@@ -439,6 +476,24 @@
       ]
     },
     {
+      "name": "copy-field",
+      "type": "registry:ui",
+      "title": "CopyField",
+      "description": "One-click copyable identifier field for sample dossier codes (HS-2026-000123), student IDs (MHU-2026-001), or decree numbers with accessible live confirmation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/copy-field.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/copy-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "countdown",
       "type": "registry:ui",
       "title": "Countdown",
@@ -529,6 +584,24 @@
           "path": "gov-ui/components/dropdown-menu.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "EmptyState",
+      "description": "Authoritative institutional empty state with role='status' for zero-dossier queues, missing course matches, or empty document inboxes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-icons.json",
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/empty-state.tsx"
         }
       ]
     },
@@ -639,6 +712,23 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "InlineEdit",
+      "description": "In-place editable heading or dossier note field supporting Enter to save, Escape to cancel, and mobile-safe 16px input ergonomics.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/inline-edit.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input Group",
@@ -703,6 +793,40 @@
           "path": "gov-ui/components/label.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "ProgressMeter",
+      "description": "Semantic three-threshold meter bar for academic credit accumulation and public-service SLA compliance with tabular values and ARIA meter role.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/meter.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:ui",
+      "title": "NumberStepper",
+      "description": "Tactile numeric stepper for dossier copy counts or academic credit quantities with tabular numerals, min/max bounds, and keyboard spinbutton support.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/number-stepper.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/number-stepper.tsx"
         }
       ]
     },
@@ -798,6 +922,23 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "ServiceRating",
+      "description": "WCAG 2.2 AAA accessible 1-5 citizen service satisfaction rating control with full keyboard navigation, explicit text levels, and tabular score readout.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/rating.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -847,6 +988,23 @@
           "path": "gov-ui/components/secret-field.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/secret-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "Tactile segmented control for switching dossier views or academic terms with a transform-sliding indicator and roving arrow-key navigation.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/segmented-control.tsx"
         }
       ]
     },
@@ -943,6 +1101,23 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Zero-dependency SVG mini trend chart for weekly or monthly dossier resolution throughput with tabular numerals and accessible trend summary.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/sparkline.tsx"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -956,6 +1131,40 @@
           "path": "gov-ui/components/spinner.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/gov/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-pane",
+      "type": "registry:ui",
+      "title": "SplitPane",
+      "description": "Accessible pointer-and-keyboard resizable dual-pane layout for comparing sample legal decrees or reviewing dossiers alongside routing memos, collapsing smoothly on mobile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/split-pane.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/split-pane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "StatusDot",
+      "description": "Compact semantic status indicator dot with accessible Vietnamese/English label for public-service dossier lifecycle stages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://trungtien-org.github.io/gov-ui/r/gov-provider.json"
+      ],
+      "files": [
+        {
+          "path": "gov-ui/components/status-dot.tsx",
+          "type": "registry:ui",
+          "target": "src/components/ui/gov/status-dot.tsx"
         }
       ]
     },

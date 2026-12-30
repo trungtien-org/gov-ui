@@ -13,9 +13,28 @@ interface ReleaseNote {
 
 const RELEASES: ReleaseNote[] = [
   {
+    version: "v2.3.0",
+    date: "2026-12-30",
+    tag: "Latest",
+    titleVi: "Tinh chỉnh Thẩm mỹ Kỹ thuật knu-* & 12 Vi thành phần Hành chính / Đại học",
+    titleEn: "knu-* Aesthetic Craft Refinement & 12 Public-Sector / University Micro-Components",
+    highlightsVi: [
+      "Bổ sung 12 vi thành phần công vụ & đại học (100% tự viết, 0 phụ thuộc bên ngoài): SegmentedControl (indicator trượt bằng transform), NumberStepper, StatusDot, Callout, CopyField, InlineEdit, AvatarGroup, ServiceRating (WCAG AAA), Sparkline (0 dep SVG), ProgressMeter (3 ngưỡng), EmptyState (role='status') và SplitPane (kéo giãn + thu gọn mượt di động) — nâng tổng số lên 120/120 mục Registry live.",
+      "Tinh chỉnh sâu UI & Showcase theo kỹ thuật surface-theming, alignment, tactile-controls, view-choreography và responsive: tối đa 2 lớp bề mặt có viền, concentric-radius, overflow-x: clip, min-w-0, input di động >= 16px và touch target >= 44px.",
+      "Tích hợp trực tiếp SegmentedControl & StatusDot vào HeroLivePreview trên Trang chủ và EmptyState vào bộ lọc CatalogExplorer.",
+      "Đạt 0 vi phạm trên 7/7 static checkers (--strict gồm cả check-responsive.mjs), 0 thực thể thật (check-no-real-entities.mjs), và kiểm chứng cài thật npx shadcn@latest add + CLI/MCP độc lập từ /tmp.",
+    ],
+    highlightsEn: [
+      "Added 12 essential institutional micro-components (100% original code): SegmentedControl (transform-sliding indicator), NumberStepper, StatusDot, Callout, CopyField, InlineEdit, AvatarGroup, ServiceRating (WCAG AAA), Sparkline (0-dep SVG), ProgressMeter (3 threshold zones), EmptyState (role='status'), and SplitPane (pointer/keyboard resizable with mobile collapse) — expanding the registry to 120/120 live items.",
+      "Refined showcase and primitive craft across surface-theming, alignment, tactile-controls, view-choreography, and responsive ergonomics: max 2 bordered surface layers, concentric radii, overflow-x: clip, min-w-0, mobile >= 16px inputs, and >= 44px coarse touch targets.",
+      "Wired SegmentedControl & StatusDot into the homepage HeroLivePreview and EmptyState into CatalogExplorer filtering.",
+      "Verified 0 issues across all 7 strict static checkers, 0 real entities, real npx shadcn@latest add smoke test, and standalone CLI/MCP execution from /tmp.",
+    ],
+  },
+  {
     version: "v2.2.0",
     date: "2026-12-29",
-    tag: "Latest",
+    tag: "Benchmarks",
     titleVi: "Đối chiếu trực tiếp GOV.UK / USWDS / Nigeria / GGDS, Nâng cấp Pattern Công vụ & README Hoàn chỉnh",
     titleEn: "Direct Public-Sector Competitor Study, Civic Form Pattern Polish & Comprehensive README",
     highlightsVi: [
@@ -103,7 +122,7 @@ export function ReleasesSection({ locale }: { locale: Locale }) {
           </p>
         </div>
         <Badge variant="primary" size="sm" className="font-mono">
-          v2.2.0
+          v2.3.0
         </Badge>
       </div>
 
