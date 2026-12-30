@@ -1,6 +1,5 @@
 import * as React from "react";
 import {
-  AppointmentBooking,
   Button,
   CodeBlock,
   DescriptionList,
@@ -14,7 +13,6 @@ import {
   Progress,
   StatusDot,
   useGov,
-  type AppointmentBookingState,
   type GovTheme,
 } from "@trungtien-org/gov-ui";
 import { ALL_SHOWCASE_ITEMS } from "../data/showcase-catalog";
@@ -28,6 +26,8 @@ interface SampleProcedure {
   domainEn: string;
   titleVi: string;
   titleEn: string;
+  shortTitleVi: string;
+  shortTitleEn: string;
   summaryVi: string;
   summaryEn: string;
   officeVi: string;
@@ -40,7 +40,6 @@ interface SampleProcedure {
   feeEn: string;
   dateLabel: string;
   progress: number;
-  statusVariant: "info" | "success" | "warning";
   dotStatus: "processing" | "completed" | "supplement";
   statusLabelVi: string;
   statusLabelEn: string;
@@ -52,6 +51,18 @@ interface SampleProcedure {
   keywords: string;
 }
 
+interface ProcedureBookingState {
+  time: string;
+  confirmed: boolean;
+}
+
+interface ProcedureIntakeState {
+  code: string;
+  note: string;
+  submitted: boolean;
+  verified: boolean;
+}
+
 const SAMPLE_PROCEDURES: SampleProcedure[] = [
   {
     id: "diploma-copy",
@@ -60,6 +71,8 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     domainEn: "University records",
     titleVi: "Hẹn nhận bản sao văn bằng",
     titleEn: "Collect a diploma copy",
+    shortTitleVi: "Bản sao văn bằng",
+    shortTitleEn: "Diploma copy",
     summaryVi: "Cấp bản sao bằng tốt nghiệp từ sổ gốc và đặt khung giờ đối chiếu trực tiếp tại quầy đào tạo.",
     summaryEn: "Request a certified diploma copy from the master register and pick a counter collection slot.",
     officeVi: "Phòng Đào tạo — ĐH Minh họa MHU",
@@ -72,12 +85,11 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     feeEn: "20,000 VND / copy (sample)",
     dateLabel: "12/05/2027",
     progress: 75,
-    statusVariant: "info",
     dotStatus: "processing",
     statusLabelVi: "Đang chờ nhận tại quầy",
     statusLabelEn: "Ready for counter pickup",
-    stepHintVi: "Hồ sơ mẫu HS-042 đã đối chiếu sổ gốc, sẵn sàng trả kết quả trong khung giờ đặt lịch.",
-    stepHintEn: "Sample case HS-042 has been verified against the ledger and is ready at the counter.",
+    stepHintVi: "Hồ sơ mẫu HS-042 đã đối chiếu sổ gốc (mốc mẫu 75%), sẵn sàng trả kết quả tại quầy.",
+    stepHintEn: "Sample case HS-042 is verified against the ledger (75% sample milestone) and ready at the desk.",
     docsVi: [
       "Tờ khai đề nghị cấp bản sao mẫu (không nhập thông tin cá nhân trên bản demo)",
       "Mã sinh viên hoặc năm tốt nghiệp để tra sổ gốc",
@@ -98,6 +110,8 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     domainEn: "Public service",
     titleVi: "Xác nhận thông tin cư trú mẫu",
     titleEn: "Sample residence confirmation",
+    shortTitleVi: "Xác nhận cư trú CT07",
+    shortTitleEn: "Residence CT07",
     summaryVi: "Kiểm tra thành phần hồ sơ CT07 mẫu, theo dõi trạng thái ký số Demo-CA và hẹn nhận bản giấy khi cần.",
     summaryEn: "Review sample CT07 checklist, inspect Demo-CA signed status, and reserve an optional paper pickup slot.",
     officeVi: "Bộ phận Một cửa — Phường Mẫu 04",
@@ -110,12 +124,11 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     feeEn: "Free (sample)",
     dateLabel: "14/05/2027",
     progress: 100,
-    statusVariant: "success",
     dotStatus: "completed",
     statusLabelVi: "Đã có kết quả ký số Demo-CA",
     statusLabelEn: "Signed with Demo-CA",
-    stepHintVi: "Hồ sơ mẫu HS-108 đã hoàn tất ký số điện tử; có thể đặt giờ nếu cần nhận thêm bản dấu đỏ.",
-    stepHintEn: "Sample case HS-108 is digitally signed; reserve a counter slot only if a printed copy is needed.",
+    stepHintVi: "Hồ sơ mẫu HS-108 đã hoàn tất ký số điện tử (mốc mẫu 100%); chỉ cần đặt hẹn nếu nhận thêm bản giấy.",
+    stepHintEn: "Sample case HS-108 is digitally signed (100% sample milestone); book a desk slot only for a paper copy.",
     docsVi: [
       "Phiếu đề nghị xác nhận thông tin cư trú mẫu (mã biểu mẫu CT07-M)",
       "Tài khoản định danh điện tử mẫu mức 2",
@@ -136,6 +149,8 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     domainEn: "Student services",
     titleVi: "Cấp lại thẻ sinh viên & xác nhận đang học",
     titleEn: "Student ID replacement & enrollment letter",
+    shortTitleVi: "Cấp lại thẻ sinh viên",
+    shortTitleEn: "Student ID card",
     summaryVi: "Đăng ký in lại phôi thẻ sinh viên mẫu kèm giấy xác nhận đang theo học để nộp vay vốn hoặc miễn giảm.",
     summaryEn: "Request a sample replacement student ID card together with an official enrollment verification letter.",
     officeVi: "Trung tâm Hỗ trợ Sinh viên MHU",
@@ -148,12 +163,11 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     feeEn: "35,000 VND (sample)",
     dateLabel: "15/05/2027",
     progress: 60,
-    statusVariant: "warning",
     dotStatus: "supplement",
     statusLabelVi: "Đang in phôi thẻ mẫu",
     statusLabelEn: "Printing sample card",
-    stepHintVi: "Hồ sơ mẫu SV-215 đang ở công đoạn in phôi; dự kiến trả thẻ từ sáng 15/05/2027.",
-    stepHintEn: "Sample request SV-215 is in card production; counter collection opens on 15/05/2027.",
+    stepHintVi: "Hồ sơ mẫu SV-215 đang ở công đoạn in phôi (mốc mẫu 60%); dự kiến trả thẻ từ sáng 15/05/2027.",
+    stepHintEn: "Sample request SV-215 is in card production (60% sample milestone); desk pickup opens on 15/05/2027.",
     docsVi: [
       "Đơn đề nghị cấp lại thẻ và chọn mục đích xác nhận (mẫu trực tuyến)",
       "Mã lớp hành chính và khoa quản lý mẫu",
@@ -174,6 +188,8 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     domainEn: "Records & Archives",
     titleVi: "Trích lục văn bản lưu trữ Nghị định 30",
     titleEn: "Decree 30 archival document extract",
+    shortTitleVi: "Trích lục lưu trữ NĐ30",
+    shortTitleEn: "Decree 30 extract",
     summaryVi: "Tra cứu số hiệu quyết định lưu trữ theo thể thức Nghị định 30/2020/NĐ-CP và hẹn nhận bản trích lục A4.",
     summaryEn: "Locate an archived Decree 30 administrative decision by number and schedule A4 extract collection.",
     officeVi: "Phòng Văn thư & Lưu trữ Mẫu",
@@ -186,12 +202,11 @@ const SAMPLE_PROCEDURES: SampleProcedure[] = [
     feeEn: "15,000 VND / page (sample)",
     dateLabel: "18/05/2027",
     progress: 40,
-    statusVariant: "info",
     dotStatus: "processing",
     statusLabelVi: "Đang đối chiếu sổ đăng ký",
     statusLabelEn: "Checking archival ledger",
-    stepHintVi: "Yêu cầu mẫu LT-089 đang được cán bộ văn thư kiểm tra bản gốc số 428/QĐ-MẪU.",
-    stepHintEn: "Sample request LT-089 is being matched against archived decision 428/QD-MAU.",
+    stepHintVi: "Yêu cầu mẫu LT-089 đang được cán bộ văn thư kiểm tra bản gốc số 428/QĐ-MẪU (mốc mẫu 40%).",
+    stepHintEn: "Sample request LT-089 is being matched against archived decision 428/QD-MAU (40% sample milestone).",
     docsVi: [
       "Phiếu yêu cầu trích lục ghi rõ số hiệu văn bản (VD: 428/QĐ-MẪU)",
       "Giấy giới thiệu mẫu nếu đại diện cho đơn vị tổ chức",
@@ -295,8 +310,134 @@ function normalizeText(value: string) {
     .replaceAll("đ", "d");
 }
 
+function prefersReducedMotion() {
+  return (
+    document.documentElement.getAttribute("data-gov-reduced-motion") === "true" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 const count = (kind: string) => ALL_SHOWCASE_ITEMS.filter((item) => item.kind === kind).length;
 const foundations = ALL_SHOWCASE_ITEMS.filter((item) => item.groupEn === "Foundation").length;
+
+/**
+ * Demo-layer counter scheduler keeping AppointmentBooking's public API untouched.
+ * Preserves per-procedure state (A -> B -> A without leakage), civic-aaa contrast
+ * class (.gov-appointment-action), and keyboard focus restoration on change & cancel.
+ */
+function ProcedureCounterBooking({
+  locale,
+  procedure,
+  state,
+  onSelectSlot,
+  onToggleConfirm,
+  onCancel,
+}: {
+  locale: Locale;
+  procedure: SampleProcedure;
+  state: ProcedureBookingState | "cancelled" | undefined;
+  onSelectSlot: (time: string) => void;
+  onToggleConfirm: () => void;
+  onCancel: () => void;
+}) {
+  const vi = locale === "vi";
+  const group = React.useId();
+  const booking = state && state !== "cancelled" ? state : undefined;
+  const cancelled = state === "cancelled";
+  const firstAvailableTime = procedure.slots.find((slot) => !slot.full)?.time;
+  const chosenSlot = React.useRef<HTMLInputElement | null>(null);
+  const firstSlot = React.useRef<HTMLInputElement | null>(null);
+  const focusTarget = React.useRef<"chosen" | "first" | null>(null);
+
+  React.useLayoutEffect(() => {
+    if (focusTarget.current === "chosen") chosenSlot.current?.focus();
+    if (focusTarget.current === "first") firstSlot.current?.focus();
+    focusTarget.current = null;
+  }, [state]);
+
+  return (
+    <div className="space-y-3.5 text-sm">
+      <div>
+        <h4 className="text-base font-semibold text-[var(--gov-text)]">
+          {vi ? "Đặt giờ hẹn tại quầy" : "Book a counter visit"}
+        </h4>
+        <p className="mt-0.5 text-xs text-[var(--gov-muted)]">
+          {vi ? procedure.counterVi : procedure.counterEn} · {procedure.dateLabel}
+        </p>
+      </div>
+
+      <fieldset className="min-w-0" disabled={booking?.confirmed}>
+        <legend className="mb-2 font-medium">{vi ? "Chọn giờ đến" : "Choose a time"}</legend>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {procedure.slots.map(({ time, full }) => (
+            <label
+              key={time}
+              className="flex flex-wrap justify-center items-center gap-1 min-h-[44px] px-1 py-2 rounded-[var(--gov-radius-control)] border border-[var(--gov-border-strong)] has-checked:border-[var(--gov-primary)] has-checked:bg-[var(--gov-primary-soft)] has-checked:text-[var(--gov-primary-soft-fg)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--gov-text)] has-disabled:cursor-default cursor-pointer"
+            >
+              <input
+                ref={(el) => {
+                  if (booking?.time === time) chosenSlot.current = el;
+                  if (firstAvailableTime === time) firstSlot.current = el;
+                }}
+                type="radio"
+                name={group}
+                value={time}
+                disabled={full}
+                checked={booking?.time === time}
+                onChange={() => onSelectSlot(time)}
+              />
+              <span className="gov-tabular">{time}</span>
+              {booking?.time === time && (
+                <span aria-hidden="true" className="font-bold">
+                  ✓
+                </span>
+              )}
+              {full && <span className="text-xs font-semibold">({vi ? "Đầy" : "Full"})</span>}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <p role="status" aria-atomic="true" className="text-xs text-[var(--gov-muted)] leading-relaxed">
+        {booking?.confirmed
+          ? `${vi ? "Đã xác nhận. Lịch mẫu" : "Confirmed. Sample appointment"}: ${booking.time} · ${procedure.dateLabel}`
+          : cancelled
+            ? vi
+              ? "Đã hủy lịch mẫu. Chọn khung giờ khác nếu cần."
+              : "Sample appointment cancelled. Choose another time if needed."
+            : vi
+              ? "Chỉ minh họa cục bộ, không gửi yêu cầu đặt lịch."
+              : "Local demo only. No booking will be sent."}
+      </p>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          className="gov-appointment-action min-h-[44px] max-w-full h-auto whitespace-normal py-1"
+          disabled={!booking}
+          onClick={() => {
+            if (!booking) return;
+            focusTarget.current = booking.confirmed ? "chosen" : null;
+            onToggleConfirm();
+          }}
+        >
+          {booking?.confirmed ? (vi ? "Đổi giờ" : "Change time") : vi ? "Xác nhận giờ hẹn" : "Confirm time"}
+        </Button>
+        {booking?.confirmed && (
+          <Button
+            variant="outline"
+            className="min-h-[44px] max-w-full h-auto whitespace-normal py-1"
+            onClick={() => {
+              focusTarget.current = "first";
+              onCancel();
+            }}
+          >
+            {vi ? "Hủy lịch mẫu" : "Cancel booking"}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function OverviewSection({
   locale,
@@ -311,8 +452,11 @@ export function OverviewSection({
   const [query, setQuery] = React.useState("");
   const [selectedId, setSelectedId] = React.useState<string>(SAMPLE_PROCEDURES[0].id);
   const [bookingByProc, setBookingByProc] = React.useState<
-    Record<string, AppointmentBookingState | "cancelled" | null>
+    Record<string, ProcedureBookingState | "cancelled" | undefined>
   >({});
+  const [intakeByProc, setIntakeByProc] = React.useState<Record<string, ProcedureIntakeState>>({});
+  const detailPanelRef = React.useRef<HTMLDivElement>(null);
+  const detailHeadingRef = React.useRef<HTMLHeadingElement>(null);
   const vi = locale === "vi";
   const t = COPY[locale];
 
@@ -331,21 +475,31 @@ export function OverviewSection({
     filteredProcedures.find((p) => p.id === selectedId) ?? filteredProcedures[0] ?? SAMPLE_PROCEDURES[0];
 
   const defaultNote = vi ? "Nhận 01 bản sao mẫu" : "Collect 1 sample copy";
-  const [sampleCode, setSampleCode] = React.useState(activeProc.code);
-  const [sampleNote, setSampleNote] = React.useState(defaultNote);
-  const [intakeSubmitted, setIntakeSubmitted] = React.useState(false);
-  const [intakeVerified, setIntakeVerified] = React.useState(false);
+  const currentIntake: ProcedureIntakeState = intakeByProc[activeProc.id] ?? {
+    code: activeProc.code,
+    note: defaultNote,
+    submitted: false,
+    verified: false,
+  };
 
-  React.useEffect(() => {
-    setSampleCode(activeProc.code);
-    setSampleNote(vi ? "Nhận 01 bản sao mẫu" : "Collect 1 sample copy");
-    setIntakeSubmitted(false);
-    setIntakeVerified(false);
-  }, [activeProc.id, activeProc.code, vi]);
+  const updateIntake = (patch: Partial<ProcedureIntakeState>) => {
+    setIntakeByProc((prev) => ({
+      ...prev,
+      [activeProc.id]: {
+        ...(prev[activeProc.id] ?? {
+          code: activeProc.code,
+          note: defaultNote,
+          submitted: false,
+          verified: false,
+        }),
+        ...patch,
+      },
+    }));
+  };
 
-  const codeValid = /^[A-Z]{2}-\d{3}$/.test(sampleCode.trim().toUpperCase());
-  const noteValid = sampleNote.trim().length >= 4;
-  const intakeErrors = intakeSubmitted
+  const codeValid = /^[A-Z]{2}-\d{3}$/.test(currentIntake.code.trim().toUpperCase());
+  const noteValid = currentIntake.note.trim().length >= 4;
+  const intakeErrors = currentIntake.submitted
     ? [
         ...(!codeValid
           ? [
@@ -372,62 +526,72 @@ export function OverviewSection({
 
   const handleValidateIntake = (event: React.FormEvent) => {
     event.preventDefault();
-    setIntakeSubmitted(true);
-    setIntakeVerified(codeValid && noteValid);
+    updateIntake({ submitted: true, verified: codeValid && noteValid });
   };
 
   const resetIntake = () => {
-    setSampleCode(activeProc.code);
-    setSampleNote(defaultNote);
-    setIntakeSubmitted(false);
-    setIntakeVerified(false);
+    setIntakeByProc((prev) => {
+      const next = { ...prev };
+      delete next[activeProc.id];
+      return next;
+    });
   };
 
-  const bookingState = bookingByProc[activeProc.id] ?? null;
-  const isConfirmedBooking = Boolean(bookingState && bookingState !== "cancelled" && bookingState.confirmed);
-  const isChangingBooking = Boolean(bookingState && bookingState !== "cancelled" && !bookingState.confirmed);
-  const isCancelledBooking = bookingState === "cancelled";
+  /**
+   * Explicit user click on a procedure row (even if already selected):
+   * brings the detail pane into view & moves keyboard focus on narrow screens
+   * while respecting reduced motion. Never triggered while typing search query.
+   */
+  const handleExplicitSelect = (procId: string) => {
+    setSelectedId(procId);
+    if (window.innerWidth < 1024 && detailPanelRef.current) {
+      detailPanelRef.current.scrollIntoView({
+        block: "start",
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+    }
+    detailHeadingRef.current?.focus({ preventScroll: true });
+  };
 
-  const liveProgress = isConfirmedBooking ? 100 : intakeVerified ? Math.min(90, activeProc.progress + 10) : activeProc.progress;
-  const liveDotStatus = isConfirmedBooking
+  const handleBackToDirectory = () => {
+    const target = document.getElementById(`proc-row-${activeProc.id}`);
+    if (!target) return;
+    target.scrollIntoView({
+      block: "nearest",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+    target.focus({ preventScroll: true });
+  };
+
+  const activeBooking = bookingByProc[activeProc.id];
+  const isConfirmedBooking = Boolean(activeBooking && activeBooking !== "cancelled" && activeBooking.confirmed);
+  const isSelectingBooking = Boolean(activeBooking && activeBooking !== "cancelled" && !activeBooking.confirmed);
+  const isCancelledBooking = activeBooking === "cancelled";
+
+  const bookingStatusDot: "completed" | "processing" | "supplement" | "neutral" = isConfirmedBooking
     ? "completed"
-    : isCancelledBooking
-      ? "supplement"
-      : activeProc.dotStatus;
-  const liveStatusLabel = isConfirmedBooking && bookingState && bookingState !== "cancelled"
-    ? vi
-      ? `Đã giữ lịch mẫu ${bookingState.time}`
-      : `Sample slot held: ${bookingState.time}`
-    : isChangingBooking && bookingState && bookingState !== "cancelled"
-      ? vi
-        ? `Đang chọn giờ ${bookingState.time} (chưa xác nhận)`
-        : `Selecting ${bookingState.time} (unconfirmed)`
+    : isSelectingBooking
+      ? "processing"
       : isCancelledBooking
-        ? vi
-          ? "Đã hủy lịch hẹn mẫu"
-          : "Sample booking cancelled"
-        : intakeVerified
-          ? vi
-            ? `Phiếu mẫu ${sampleCode.trim().toUpperCase()} hợp lệ`
-            : `Sample slip ${sampleCode.trim().toUpperCase()} valid`
-          : vi
-            ? activeProc.statusLabelVi
-            : activeProc.statusLabelEn;
-  const liveStepHint = isConfirmedBooking && bookingState && bookingState !== "cancelled"
-    ? vi
-      ? `Đã cập nhật trạng thái cục bộ: giữ lịch mẫu ${bookingState.time} · ${bookingState.date} tại ${activeProc.counterVi} cho mã ${sampleCode.trim().toUpperCase()}.`
-      : `Local status updated: sample visit reserved at ${bookingState.time} · ${bookingState.date} (${activeProc.counterEn}) for ${sampleCode.trim().toUpperCase()}.`
-    : isCancelledBooking
+        ? "supplement"
+        : "neutral";
+
+  const bookingStatusLabel =
+    isConfirmedBooking && activeBooking && activeBooking !== "cancelled"
       ? vi
-        ? "Lịch hẹn mẫu đã hủy ở trạng thái cục bộ; bạn có thể chọn lại khung giờ mới bên cạnh."
-        : "Sample appointment cancelled locally; pick a new slot beside to reschedule."
-      : intakeVerified
+        ? `Đã giữ lịch mẫu ${activeBooking.time} · ${activeProc.dateLabel}`
+        : `Sample slot held: ${activeBooking.time} · ${activeProc.dateLabel}`
+      : isSelectingBooking && activeBooking && activeBooking !== "cancelled"
         ? vi
-          ? `Phiếu đối chiếu mẫu ${sampleCode.trim().toUpperCase()} đã hợp lệ (“${sampleNote.trim()}”). Chọn giờ bên cạnh để giữ lịch mẫu.`
-          : `Sample slip ${sampleCode.trim().toUpperCase()} validated (“${sampleNote.trim()}”). Pick a time slot beside to confirm.`
-        : vi
-          ? activeProc.stepHintVi
-          : activeProc.stepHintEn;
+          ? `Đang chọn giờ ${activeBooking.time} (chưa xác nhận)`
+          : `Choosing ${activeBooking.time} (unconfirmed)`
+        : isCancelledBooking
+          ? vi
+            ? "Đã hủy lịch hẹn mẫu"
+            : "Sample booking cancelled"
+          : vi
+            ? "Chưa đặt lịch hẹn mẫu"
+            : "No sample appointment yet";
 
   const docLink = (path: string, label: string) => (
     <a
@@ -445,7 +609,7 @@ export function OverviewSection({
 
   return (
     <div className="space-y-9 sm:space-y-11">
-      {/* 1. Authoritative Typographic Header Band (Compact so full Service Desk + Booking lands above the fold) */}
+      {/* 1. Authoritative Typographic Header Band */}
       <section className="gov-page-rule pb-4 sm:pb-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5 max-w-[64ch]">
@@ -478,7 +642,7 @@ export function OverviewSection({
         </div>
       </section>
 
-      {/* 2. Live Interactive Service Desk — Search -> Need -> Checklist + Status + Integrated AppointmentBooking */}
+      {/* 2. Live Interactive Service Desk — Search -> Explicit Select -> Separate Dossier Progress & Booking Flow */}
       <section aria-labelledby="service-desk-heading" className="space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           <h2 id="service-desk-heading" className="text-base sm:text-lg font-semibold tracking-tight text-[var(--gov-text)]">
@@ -521,48 +685,71 @@ export function OverviewSection({
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
-              {/* Left Column: Searchable Need Directory */}
+              {/* Left Column / Compact Mobile 2x2 Directory */}
               <div
                 role="region"
                 aria-label={vi ? "Danh mục thủ tục mẫu" : "Sample procedure directory"}
-                className="border-b lg:border-b-0 lg:border-r border-[var(--gov-border)] divide-y divide-[var(--gov-border)]"
+                className="border-b lg:border-b-0 lg:border-r border-[var(--gov-border)]"
               >
-                <div className="px-4 py-2 bg-[var(--gov-header-bg)] text-xs font-semibold uppercase tracking-[0.06em] text-[var(--gov-muted)] flex items-center justify-between">
+                <div className="px-4 py-2 bg-[var(--gov-header-bg)] border-b border-[var(--gov-border)] text-xs font-semibold uppercase tracking-[0.06em] text-[var(--gov-muted)] flex items-center justify-between">
                   <span>{vi ? "Chọn nhu cầu" : "Choose a need"}</span>
                   <span className="gov-tabular">
                     {filteredProcedures.length} / {SAMPLE_PROCEDURES.length}
                   </span>
                 </div>
-                {filteredProcedures.map((proc) => {
-                  const isSelected = proc.id === activeProc.id;
-                  return (
-                    <button
-                      key={proc.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedId(proc.id)}
-                      className="gov-proc-row w-full text-left px-4 py-3 min-h-[44px] cursor-pointer flex flex-col gap-0.5"
-                    >
-                      <div className="flex items-center justify-between gap-2 text-xs text-[var(--gov-muted)]">
-                        <span className="font-mono gov-tabular font-semibold text-[var(--gov-text)]">
-                          {proc.code}
+                <div className="gov-proc-grid">
+                  {filteredProcedures.map((proc) => {
+                    const isSelected = proc.id === activeProc.id;
+                    const procBooking = bookingByProc[proc.id];
+                    const hasConfirmed = Boolean(
+                      procBooking && procBooking !== "cancelled" && procBooking.confirmed,
+                    );
+                    return (
+                      <button
+                        key={proc.id}
+                        id={`proc-row-${proc.id}`}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => handleExplicitSelect(proc.id)}
+                        className="gov-proc-row w-full text-left px-3.5 lg:px-4 py-2.5 lg:py-3 min-h-[44px] cursor-pointer flex flex-col gap-0.5"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs text-[var(--gov-muted)]">
+                          <span className="font-mono gov-tabular font-semibold text-[var(--gov-text)] whitespace-nowrap">
+                            {proc.code}
+                          </span>
+                          <span className="hidden lg:inline truncate">{vi ? proc.slaVi : proc.slaEn}</span>
+                        </div>
+                        <span className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
+                          <span className="lg:hidden">{vi ? proc.shortTitleVi : proc.shortTitleEn}</span>
+                          <span className="hidden lg:inline">{vi ? proc.titleVi : proc.titleEn}</span>
                         </span>
-                        <span>{vi ? proc.slaVi : proc.slaEn}</span>
-                      </div>
-                      <span className="text-sm font-semibold text-[var(--gov-text)] leading-snug">
-                        {vi ? proc.titleVi : proc.titleEn}
-                      </span>
-                      <span className="text-xs text-[var(--gov-muted)]">
-                        {vi ? proc.domainVi : proc.domainEn} · {vi ? proc.counterVi : proc.counterEn}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="text-xs text-[var(--gov-muted)] truncate">
+                          {hasConfirmed && procBooking && procBooking !== "cancelled" ? (
+                            vi ? (
+                              `Đã giữ ${procBooking.time}`
+                            ) : (
+                              `Held ${procBooking.time}`
+                            )
+                          ) : (
+                            <>
+                              <span className="hidden lg:inline">{vi ? proc.domainVi : proc.domainEn} · </span>
+                              {vi ? proc.counterVi : proc.counterEn}
+                            </>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Right Column: Integrated Procedure Details + Status + AppointmentBooking (all visible above fold on 1440x900) */}
-              <div className="min-w-0 p-4 sm:p-6 space-y-5">
-                {/* Active procedure heading & single authoritative status */}
+              {/* Right Column: Active Procedure Detail + Separated Dossier Progress vs Dynamic Booking Status */}
+              <div
+                id="procedure-detail-panel"
+                ref={detailPanelRef}
+                className="min-w-0 p-4 sm:p-6 space-y-5 scroll-mt-4"
+              >
+                {/* Procedure header + back-to-directory link for mobile/keyboard */}
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1 min-w-0">
@@ -572,8 +759,20 @@ export function OverviewSection({
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{vi ? activeProc.domainVi : activeProc.domainEn}</span>
+                        <button
+                          type="button"
+                          onClick={handleBackToDirectory}
+                          className="lg:hidden ml-auto inline-flex items-center min-h-[36px] text-xs font-medium text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
+                        >
+                          ← {vi ? "Quay lại danh sách" : "Back to list"}
+                        </button>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--gov-text)]">
+                      <h3
+                        id="procedure-detail-heading"
+                        ref={detailHeadingRef}
+                        tabIndex={-1}
+                        className="text-lg sm:text-xl font-semibold tracking-tight text-[var(--gov-text)] focus:outline-none"
+                      >
                         {vi ? activeProc.titleVi : activeProc.titleEn}
                       </h3>
                       <p className="text-sm text-[var(--gov-muted)] leading-relaxed max-w-[64ch]">
@@ -581,8 +780,8 @@ export function OverviewSection({
                       </p>
                     </div>
                     <StatusDot
-                      status={liveDotStatus}
-                      label={liveStatusLabel}
+                      status={bookingStatusDot}
+                      label={bookingStatusLabel}
                       className="shrink-0 mt-0.5"
                     />
                   </div>
@@ -611,7 +810,7 @@ export function OverviewSection({
                   </div>
                 </div>
 
-                {/* Operational 2-column split: Checklist + Sample Status | Integrated AppointmentBooking */}
+                {/* Operational 2-column split: Checklist + Static Sample Dossier Progress | Dynamic Counter Booking */}
                 <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-6 border-t border-[var(--gov-border)] pt-5">
                   <div className="space-y-4 min-w-0">
                     <div className="space-y-2">
@@ -630,37 +829,86 @@ export function OverviewSection({
                       </ol>
                     </div>
 
+                    {/* Strictly separated: Static Sample Dossier Progress (never faked by booking) */}
                     <div className="border-t border-[var(--gov-border)] pt-3.5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-[var(--gov-text)]">
+                          {vi ? `Tiến độ xử lý hồ sơ mẫu (${activeProc.code})` : `Sample dossier progress (${activeProc.code})`}
+                        </span>
+                        <StatusDot
+                          status={activeProc.dotStatus}
+                          size="sm"
+                          label={vi ? activeProc.statusLabelVi : activeProc.statusLabelEn}
+                        />
+                      </div>
                       <Progress
-                        value={liveProgress}
-                        label={vi ? `Trạng thái hồ sơ mẫu ${sampleCode.trim().toUpperCase() || activeProc.code}` : `Sample dossier ${sampleCode.trim().toUpperCase() || activeProc.code}`}
+                        value={activeProc.progress}
+                        label={vi ? `Mốc xử lý hồ sơ mẫu ${activeProc.code}` : `Sample processing milestone ${activeProc.code}`}
                       />
-                      <p role="status" aria-live="polite" className="text-xs text-[var(--gov-muted)] leading-relaxed">
-                        {liveStepHint}
+                      <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
+                        {vi ? activeProc.stepHintVi : activeProc.stepHintEn}
                       </p>
+                    </div>
+
+                    {/* Dynamic booking & sample slip readout (separate from dossier processing progress) */}
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="border-t border-[var(--gov-border)] pt-3 text-xs space-y-1 text-[var(--gov-muted)]"
+                    >
+                      <div>
+                        <strong className="text-[var(--gov-text)]">
+                          {vi ? "Trạng thái lịch hẹn động:" : "Live booking status:"}
+                        </strong>{" "}
+                        {bookingStatusLabel}
+                      </div>
+                      {currentIntake.verified && (
+                        <div>
+                          <strong className="text-[var(--gov-text)]">
+                            {vi ? "Phiếu đối chiếu mẫu:" : "Sample intake slip:"}
+                          </strong>{" "}
+                          {vi
+                            ? `Phiếu mẫu ${currentIntake.code.trim().toUpperCase()} hợp lệ (“${currentIntake.note.trim()}”)`
+                            : `Sample slip ${currentIntake.code.trim().toUpperCase()} valid (“${currentIntake.note.trim()}”)`}
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* Integrated real AppointmentBooking right in the operational flow */}
+                  {/* Integrated counter booking in demo layer (zero public API change on AppointmentBooking) */}
                   <div className="gov-desk-booking min-w-0 border-t xl:border-t-0 xl:border-l border-[var(--gov-border)] pt-4 xl:pt-0 xl:pl-6 space-y-3">
-                    <AppointmentBooking
+                    <ProcedureCounterBooking
                       key={activeProc.id}
                       locale={locale}
-                      title={vi ? "Đặt giờ hẹn tại quầy" : "Book a counter visit"}
-                      counterLabel={vi ? activeProc.counterVi : activeProc.counterEn}
-                      dateLabel={activeProc.dateLabel}
-                      slots={activeProc.slots}
-                      onStateChange={(next) =>
+                      procedure={activeProc}
+                      state={activeBooking}
+                      onSelectSlot={(time) =>
                         setBookingByProc((prev) => ({
                           ...prev,
-                          [activeProc.id]: next === null ? "cancelled" : next,
+                          [activeProc.id]: { time, confirmed: false },
+                        }))
+                      }
+                      onToggleConfirm={() =>
+                        setBookingByProc((prev) => {
+                          const cur = prev[activeProc.id];
+                          if (!cur || cur === "cancelled") return prev;
+                          return {
+                            ...prev,
+                            [activeProc.id]: { ...cur, confirmed: !cur.confirmed },
+                          };
+                        })
+                      }
+                      onCancel={() =>
+                        setBookingByProc((prev) => ({
+                          ...prev,
+                          [activeProc.id]: "cancelled",
                         }))
                       }
                     />
                   </div>
                 </div>
 
-                {/* Fictional Sample Intake Validation (Validate -> ErrorSummary focus -> Fix -> Update status) */}
+                {/* Fictional Sample Intake Validation (Validate -> ErrorSummary focus -> Fix -> Isolated per procedure) */}
                 <form
                   id="sample-intake-form"
                   onSubmit={handleValidateIntake}
@@ -692,12 +940,9 @@ export function OverviewSection({
                       </label>
                       <Input
                         id="sample-case-code"
-                        value={sampleCode}
-                        aria-invalid={intakeSubmitted && !codeValid}
-                        onChange={(e) => {
-                          setSampleCode(e.target.value);
-                          setIntakeVerified(false);
-                        }}
+                        value={currentIntake.code}
+                        aria-invalid={currentIntake.submitted && !codeValid}
+                        onChange={(e) => updateIntake({ code: e.target.value, verified: false })}
                         placeholder={activeProc.code}
                         className="font-mono gov-tabular min-h-[44px]"
                       />
@@ -709,12 +954,9 @@ export function OverviewSection({
                       </label>
                       <Input
                         id="sample-case-note"
-                        value={sampleNote}
-                        aria-invalid={intakeSubmitted && !noteValid}
-                        onChange={(e) => {
-                          setSampleNote(e.target.value);
-                          setIntakeVerified(false);
-                        }}
+                        value={currentIntake.note}
+                        aria-invalid={currentIntake.submitted && !noteValid}
+                        onChange={(e) => updateIntake({ note: e.target.value, verified: false })}
                         placeholder={defaultNote}
                         className="min-h-[44px]"
                       />
@@ -724,7 +966,9 @@ export function OverviewSection({
                       <Button type="submit" variant="outline" className="min-h-[44px]">
                         {vi ? "Kiểm tra phiếu mẫu" : "Validate slip"}
                       </Button>
-                      {(intakeSubmitted || sampleCode !== activeProc.code || sampleNote !== defaultNote) && (
+                      {(currentIntake.submitted ||
+                        currentIntake.code !== activeProc.code ||
+                        currentIntake.note !== defaultNote) && (
                         <Button type="button" variant="ghost" className="min-h-[44px]" onClick={resetIntake}>
                           {vi ? "Đặt lại" : "Reset"}
                         </Button>
@@ -733,7 +977,7 @@ export function OverviewSection({
                   </div>
                 </form>
 
-                {/* Direct documentation links for the live components shown above */}
+                {/* Direct documentation links */}
                 <div className="pt-2 border-t border-[var(--gov-border)] flex flex-wrap items-center gap-x-5 gap-y-1">
                   {docLink(
                     "/docs/appointment-booking",
@@ -744,6 +988,13 @@ export function OverviewSection({
                     vi ? "Tra cứu tiến độ hồ sơ →" : "Dossier status tracker →",
                   )}
                   {docLink("/docs/step-by-step", vi ? "Quy trình từng bước →" : "Step-by-step guide →")}
+                  <button
+                    type="button"
+                    onClick={handleBackToDirectory}
+                    className="hidden lg:inline-flex items-center min-h-[44px] text-sm font-medium text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:underline underline-offset-4 cursor-pointer ml-auto"
+                  >
+                    ↑ {vi ? "Về dòng thủ tục đang chọn" : "Focus selected procedure"}
+                  </button>
                 </div>
               </div>
             </div>
@@ -751,7 +1002,7 @@ export function OverviewSection({
         </div>
       </section>
 
-      {/* 3. Five Institutional Themes — Editorial Specimen Ledger (Replaces 5 standing vertical cards) */}
+      {/* 3. Five Institutional Themes — Editorial Specimen Ledger */}
       <section id="five-themes-cards" aria-labelledby="themes-ledger-heading" className="space-y-4">
         <div className="space-y-1">
           <h2 id="themes-ledger-heading" className="text-lg font-semibold tracking-tight text-[var(--gov-text)]">
@@ -811,7 +1062,7 @@ export function OverviewSection({
         </div>
       </section>
 
-      {/* 4. Popular Institutional Specimens — Rule-Divided Directory (Not Card Wall) */}
+      {/* 4. Popular Institutional Specimens — Rule-Divided Directory */}
       <section aria-labelledby="featured-specimens-heading" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="featured-specimens-heading" className="text-lg font-semibold tracking-tight text-[var(--gov-text)]">

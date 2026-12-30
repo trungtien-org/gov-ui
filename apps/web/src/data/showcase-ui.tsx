@@ -89,28 +89,41 @@ import {
 } from "@trungtien-org/gov-ui";
 import type { ShowcaseEntry } from "./types";
 
+function downloadSampleFile(filename: string, content: string) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function AlertDialogDemo() {
   const [revoked, setRevoked] = React.useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-3 text-xs">
-      {revoked ? (
-        <>
-          <span role="status" className="font-semibold text-[var(--gov-danger-fg)]">
-            Đã thu hồi văn bản mẫu 428/QĐ-MHU (trạng thái cục bộ).
-          </span>
+    <div className="space-y-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] px-3 py-2">
+        <span className="font-mono font-semibold text-[var(--gov-text)]">428/QĐ-MHU</span>
+        <Badge size="sm" variant={revoked ? "danger" : "success"}>
+          {revoked ? "Đã thu hồi" : "Đang hiệu lực"}
+        </Badge>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {revoked ? (
           <Button variant="outline" size="sm" onClick={() => setRevoked(false)}>
-            Khôi phục mẫu
+            Khôi phục hiệu lực mẫu
           </Button>
-        </>
-      ) : (
-        <AlertDialog
-          trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
-          title="Xác nhận thu hồi văn bản 428/QĐ-MHU?"
-          description="Thao tác này sẽ ghi nhận vào Nhật ký Văn thư mẫu (chỉ lưu cục bộ)."
-          confirmLabel="Xác nhận thu hồi"
-          onConfirm={() => setRevoked(true)}
-        />
-      )}
+        ) : (
+          <AlertDialog
+            trigger={<Button variant="danger" size="sm">Thu hồi văn bản mẫu</Button>}
+            title="Xác nhận thu hồi văn bản 428/QĐ-MHU?"
+            description="Trạng thái văn bản mẫu sẽ chuyển từ Đang hiệu lực sang Đã thu hồi (cục bộ)."
+            confirmLabel="Xác nhận thu hồi"
+            onConfirm={() => setRevoked(true)}
+          />
+        )}
+      </div>
     </div>
   );
 }
@@ -173,54 +186,88 @@ function BreadcrumbDemo() {
 }
 
 function ButtonCatalogDemo() {
-  const [last, setLast] = React.useState<string>("");
+  const [status, setStatus] = React.useState<"draft" | "submitted" | "cancelled">("draft");
+  const [draftRev, setDraftRev] = React.useState(1);
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] px-3 py-2 text-xs">
+        <span className="font-mono font-semibold text-[var(--gov-text)] gov-tabular">
+          HS-042 · Bản nháp #{draftRev}
+        </span>
+        <Badge
+          size="sm"
+          variant={status === "submitted" ? "success" : status === "cancelled" ? "danger" : "default"}
+        >
+          {status === "submitted" ? "Đã nộp mẫu" : status === "cancelled" ? "Đã hủy" : "Đang soạn nháp"}
+        </Badge>
+      </div>
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" size="sm" onClick={() => setLast("Đã gửi hồ sơ mẫu (cục bộ)")}>
+        <Button
+          variant="primary"
+          size="sm"
+          disabled={status === "submitted"}
+          onClick={() => setStatus("submitted")}
+        >
           Nộp hồ sơ
         </Button>
-        <Button variant="secondary" size="sm" onClick={() => setLast("Đã lưu bản nháp mẫu")}>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => {
+            setStatus("draft");
+            setDraftRev((r) => r + 1);
+          }}
+        >
           Lưu nháp
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setLast("Đã mở biểu mẫu hướng dẫn")}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() =>
+            downloadSampleFile(
+              "bieu-mau-HS-042.txt",
+              "TO KHAI DE NGHI CAP BAN SAO VAN BANG (MAU)\nMa ho so mau: HS-042\nDon vi mau: Truong DH Minh hoa MHU\n",
+            )
+          }
+        >
           Tải biểu mẫu
         </Button>
-        <Button variant="danger" size="sm" onClick={() => setLast("Đã hủy thao tác mẫu")}>
+        <Button variant="danger" size="sm" onClick={() => setStatus("cancelled")}>
           Hủy bỏ
         </Button>
       </div>
-      {last && (
-        <div role="status" className="flex items-center gap-3 text-xs text-[var(--gov-muted)]">
-          <span>{last}</span>
-          <button
-            type="button"
-            className="text-[var(--gov-link)] underline underline-offset-4 cursor-pointer"
-            onClick={() => setLast("")}
-          >
-            Đặt lại
-          </button>
-        </div>
-      )}
     </div>
   );
 }
 
 function CommandMenuDemo() {
-  const [picked, setPicked] = React.useState<string | null>(null);
+  const [activeId, setActiveId] = React.useState<"1" | "2" | "3" | null>(null);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <CommandMenu
         items={[
-          { id: "1", group: "Dịch vụ công", label: "Cấp bản sao bằng tốt nghiệp", shortcut: "DVC4", onSelect: () => setPicked("Cấp bản sao bằng tốt nghiệp (DVC4)") },
-          { id: "2", group: "Đào tạo", label: "Xem bảng điểm tích lũy GPA", shortcut: "SV", onSelect: () => setPicked("Xem bảng điểm tích lũy GPA (SV)") },
-          { id: "3", group: "Văn bản", label: "Soạn Quyết định Nghị định 30", shortcut: "NĐ30", onSelect: () => setPicked("Soạn Quyết định Nghị định 30 (NĐ30)") },
+          { id: "1", group: "Dịch vụ công", label: "Cấp bản sao bằng tốt nghiệp", shortcut: "DVC4", onSelect: () => setActiveId("1") },
+          { id: "2", group: "Đào tạo", label: "Xem bảng điểm tích lũy GPA", shortcut: "SV", onSelect: () => setActiveId("2") },
+          { id: "3", group: "Văn bản", label: "Soạn Quyết định Nghị định 30", shortcut: "NĐ30", onSelect: () => setActiveId("3") },
         ]}
       />
-      {picked && (
-        <p role="status" className="text-xs text-[var(--gov-muted)]">
-          Đã mở lệnh mẫu: <strong className="text-[var(--gov-text)]">{picked}</strong>
-        </p>
+      {activeId === "1" && (
+        <dl className="grid grid-cols-2 gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3 text-xs">
+          <div><dt className="text-[var(--gov-muted)]">Thủ tục</dt><dd className="font-semibold">Cấp bản sao văn bằng (HS-042)</dd></div>
+          <div><dt className="text-[var(--gov-muted)]">Thời hạn / Lệ phí</dt><dd className="font-mono gov-tabular">02 ngày · 20.000 đ</dd></div>
+        </dl>
+      )}
+      {activeId === "2" && (
+        <dl className="grid grid-cols-2 gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3 text-xs">
+          <div><dt className="text-[var(--gov-muted)]">Tín chỉ tích lũy (MHU-2026-001)</dt><dd className="font-mono font-semibold gov-tabular">109 / 130 TC</dd></div>
+          <div><dt className="text-[var(--gov-muted)]">GPA hệ 4.0</dt><dd className="font-mono font-semibold gov-tabular">3.74 · Giỏi</dd></div>
+        </dl>
+      )}
+      {activeId === "3" && (
+        <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 p-3 text-xs space-y-1">
+          <div className="font-mono font-semibold">428/QĐ-MHU · Nghị định 30/2020/NĐ-CP</div>
+          <div className="text-[var(--gov-muted)]">Cơ quan mẫu: Trường ĐH Minh họa (MHU) · Ký số: Demo-CA</div>
+        </div>
       )}
     </div>
   );
@@ -245,42 +292,74 @@ function CountdownDemo() {
 }
 
 function DropdownMenuDemo() {
-  const [chosen, setChosen] = React.useState<string | null>(null);
+  const [priority, setPriority] = React.useState(false);
+  const [withdrawn, setWithdrawn] = React.useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <DropdownMenu
-        trigger={<Button variant="outline" size="sm">Thao tác hồ sơ ▾</Button>}
-        items={[
-          { id: "print", label: "In phiếu hẹn A4", onSelect: () => setChosen("In phiếu hẹn A4") },
-          { id: "download", label: "Tải bản PDF ký số", onSelect: () => setChosen("Tải bản PDF ký số") },
-          { id: "cancel", label: "Rút hồ sơ", danger: true, onSelect: () => setChosen("Rút hồ sơ mẫu") },
-        ]}
-      />
-      {chosen && (
-        <span role="status" className="text-xs text-[var(--gov-muted)]">
-          Đã chọn: <strong className="text-[var(--gov-text)]">{chosen}</strong>
-        </span>
-      )}
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] px-3 py-2 text-xs">
+        <span className="font-mono font-semibold text-[var(--gov-text)]">H29.26-004821</span>
+        <div className="flex items-center gap-1.5">
+          {priority && <Badge size="sm" variant="warning">Ưu tiên</Badge>}
+          <Badge size="sm" variant={withdrawn ? "danger" : "info"}>
+            {withdrawn ? "Đã rút" : "Đang thụ lý"}
+          </Badge>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <DropdownMenu
+          trigger={<Button variant="outline" size="sm">Thao tác hồ sơ ▾</Button>}
+          items={[
+            {
+              id: "download",
+              label: "Tải phiếu hẹn (.txt)",
+              onSelect: () =>
+                downloadSampleFile(
+                  "phieu-hen-H29-26-004821.txt",
+                  "PHIEU HEN MAU\nMa ho so: H29.26-004821\nQuay mau 02 · 12/05/2027\n",
+                ),
+            },
+            {
+              id: "priority",
+              label: priority ? "Bỏ đánh dấu ưu tiên" : "Đánh dấu ưu tiên",
+              onSelect: () => setPriority((p) => !p),
+            },
+            {
+              id: "cancel",
+              label: "Rút hồ sơ",
+              danger: true,
+              onSelect: () => setWithdrawn(true),
+            },
+          ]}
+        />
+        {withdrawn && (
+          <Button size="sm" variant="ghost" onClick={() => setWithdrawn(false)}>
+            Khôi phục hồ sơ
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
 
 function HoldButtonDemo() {
-  const [confirmed, setConfirmed] = React.useState(false);
+  const [cancelled, setCancelled] = React.useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-3 text-xs">
-      {confirmed ? (
-        <>
-          <span role="status" className="font-semibold text-[var(--gov-danger-fg)]">
-            Đã xác nhận hủy hồ sơ mẫu sau khi giữ đủ 1,2 giây.
-          </span>
-          <Button size="sm" variant="outline" onClick={() => setConfirmed(false)}>
-            Đặt lại
+    <div className="space-y-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] px-3 py-2">
+        <span className="font-mono font-semibold text-[var(--gov-text)]">HS-042</span>
+        <Badge size="sm" variant={cancelled ? "danger" : "info"}>
+          {cancelled ? "Đã hủy mẫu" : "Đang tiếp nhận"}
+        </Badge>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {cancelled ? (
+          <Button size="sm" variant="outline" onClick={() => setCancelled(false)}>
+            Đặt lại hồ sơ mẫu
           </Button>
-        </>
-      ) : (
-        <HoldButton onConfirm={() => setConfirmed(true)}>Giữ 1,2 giây để hủy hồ sơ</HoldButton>
-      )}
+        ) : (
+          <HoldButton onConfirm={() => setCancelled(true)}>Giữ 1,2 giây để hủy hồ sơ</HoldButton>
+        )}
+      </div>
     </div>
   );
 }
@@ -1772,25 +1851,45 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
 ];
 
 function FileAttachmentDemo() {
-  const [notice, setNotice] = React.useState("");
+  const initialFiles = [
+    {
+      id: "decree",
+      name: "428-QD-MHU-Mau.txt",
+      sizeBytes: 430080,
+      fileType: "PDF",
+      signedBy: "Demo-CA",
+      body: "QUYET DINH MAU 428/QD-MHU — Truong DH Minh hoa (MHU). Ky so mau boi Demo-CA.",
+    },
+    {
+      id: "transcript",
+      name: "Bang-diem-MHU-2026-001.txt",
+      sizeBytes: 189440,
+      fileType: "PDF",
+      signedBy: "daotao-mau.example.vn",
+      body: "BANG DIEM HOC PHAN MAU — MHU-2026-001 — Tin chi tich luy: 109/130 — GPA: 3.74.",
+    },
+  ];
+  const [files, setFiles] = React.useState(initialFiles);
+  const [previewId, setPreviewId] = React.useState<string | null>(null);
+  const previewFile = files.find((f) => f.id === previewId) ?? null;
+
   return (
     <div className="space-y-2.5 min-w-0">
-      <FileAttachment
-        name="428-QD-MHU-Mau.pdf"
-        sizeBytes={430080}
-        fileType="PDF"
-        signedBy="Demo-CA"
-        onPreview={() => setNotice("Đang xem trước 428-QD-MHU-Mau.pdf")}
-        onDownload={() => setNotice("Đã mô phỏng tải 428-QD-MHU-Mau.pdf")}
-      />
-      <FileAttachment
-        name="Bang-diem-MHU-2026-001.pdf"
-        sizeBytes={189440}
-        fileType="PDF"
-        signedBy="daotao-mau.example.vn"
-        onPreview={() => setNotice("Đang xem trước Bang-diem-MHU-2026-001.pdf")}
-        onDownload={() => setNotice("Đã mô phỏng tải Bang-diem-MHU-2026-001.pdf")}
-      />
+      {files.map((file) => (
+        <FileAttachment
+          key={file.id}
+          name={file.name}
+          sizeBytes={file.sizeBytes}
+          fileType={file.fileType}
+          signedBy={file.signedBy}
+          onPreview={() => setPreviewId((cur) => (cur === file.id ? null : file.id))}
+          onDownload={() => downloadSampleFile(file.name, file.body)}
+          onRemove={() => {
+            setFiles((prev) => prev.filter((item) => item.id !== file.id));
+            if (previewId === file.id) setPreviewId(null);
+          }}
+        />
+      ))}
       <FileAttachment
         name="To-trinh-du-thao.docx"
         sizeBytes={94208}
@@ -1798,10 +1897,16 @@ function FileAttachmentDemo() {
         status="uploading"
         progress={68}
       />
-      {notice && (
-        <p role="status" aria-live="polite" className="text-xs text-[var(--gov-muted)]">
-          {notice}
-        </p>
+      {files.length < initialFiles.length && (
+        <Button size="sm" variant="outline" onClick={() => setFiles(initialFiles)}>
+          Khôi phục tệp mẫu
+        </Button>
+      )}
+      {previewFile && (
+        <div className="rounded-[var(--gov-radius-sm)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/60 p-3 text-xs space-y-1">
+          <div className="font-mono font-semibold text-[var(--gov-text)]">{previewFile.name}</div>
+          <p className="text-[var(--gov-muted)]">{previewFile.body}</p>
+        </div>
       )}
     </div>
   );

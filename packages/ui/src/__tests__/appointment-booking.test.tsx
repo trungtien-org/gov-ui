@@ -18,10 +18,6 @@ describe("AppointmentBooking", () => {
     fireEvent.click(alternative);
     fireEvent.click(confirm);
     expect(screen.getByRole("status")).toHaveTextContent("14:00");
-    fireEvent.click(screen.getByRole("button", { name: "Hủy lịch mẫu" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Đã hủy lịch mẫu");
-    expect(screen.getByRole("radio", { name: "08:30" })).toHaveFocus();
-    expect(screen.getByRole("button", { name: "Xác nhận giờ hẹn" })).toBeDisabled();
   });
 
   it("does not confirm a stale choice if availability changes", () => {

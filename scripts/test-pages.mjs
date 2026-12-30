@@ -38,8 +38,8 @@ try {
   await page.getByText('Xác nhận thông tin cư trú mẫu').first().waitFor();
   await page.getByText(/Quầy mẫu 04/).first().waitFor();
   await page.getByRole('button', { name: 'Xóa lọc' }).click();
-  await page.getByRole('button', { name: /HS-042/ }).click();
-  // Validate fictional intake error -> focus -> fix -> book -> change -> cancel
+  await page.locator('#proc-row-diploma-copy').click();
+  // Validate fictional intake error -> focus -> fix -> book A -> switch B (no leak) -> return A -> change -> cancel
   await page.locator('#sample-case-code').fill('bad');
   await page.getByRole('button', { name: 'Kiểm tra phiếu mẫu' }).click();
   await page.getByText(/Nhập mã hồ sơ mẫu đúng dạng/).click();
@@ -51,6 +51,14 @@ try {
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();
   await page.getByText(/Lịch mẫu: 08:30/).waitFor();
   await page.getByText(/Đã giữ lịch mẫu 08:30/).first().waitFor();
+  // Dossier progress must stay at factual sample 75%, not fake 100%
+  assert.ok((await page.locator('#procedure-detail-panel').innerText()).includes('75%'));
+  // Switch A -> B: B must be unbooked (no state leakage)
+  await page.locator('#proc-row-student-card').click();
+  assert.ok(await page.getByRole('button', { name: 'Xác nhận giờ hẹn' }).isDisabled());
+  await page.getByText(/Chưa đặt lịch hẹn mẫu/).first().waitFor();
+  // Return B -> A: A keeps confirmed 08:30 booking -> change -> cancel
+  await page.locator('#proc-row-diploma-copy').click();
   await page.getByText('Đổi giờ', { exact: true }).click();
   assert.ok(await page.getByRole('radio', { name: /09:00/ }).isDisabled());
   await page.getByText('Xác nhận giờ hẹn', { exact: true }).click();

@@ -111,16 +111,21 @@ const PROMPT_RECIPES = [
 
 export function SkillsMcpSection({ locale }: { locale: Locale }) {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const [failedId, setFailedId] = React.useState<string | null>(null);
   const vi = locale === "vi";
 
   const copyPrompt = async (id: string, text: string) => {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      setFailedId(null);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId(null), 1600);
     } catch {
-      // ignore in headless browsers
+      setCopiedId(null);
+      setFailedId(id);
+      window.setTimeout(() => setFailedId(null), 2000);
     }
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId(null), 1600);
   };
 
   return (
@@ -208,7 +213,17 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
                     onClick={() => copyPrompt(recipe.id, promptText)}
                     className="min-h-[44px] px-3.5 text-xs font-semibold rounded-[var(--gov-radius-control)] border border-[var(--gov-border-strong)] bg-[var(--gov-surface)] text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
                   >
-                    {copied ? (vi ? "✓ Đã chép prompt" : "✓ Prompt copied") : vi ? "Sao chép prompt" : "Copy prompt"}
+                    {copied
+                      ? vi
+                        ? "✓ Đã chép prompt"
+                        : "✓ Prompt copied"
+                      : failedId === recipe.id
+                        ? vi
+                          ? "Trình duyệt chặn chép"
+                          : "Clipboard blocked"
+                        : vi
+                          ? "Sao chép prompt"
+                          : "Copy prompt"}
                   </button>
                 </div>
               </div>

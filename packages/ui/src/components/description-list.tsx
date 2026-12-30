@@ -41,6 +41,7 @@ export function DescriptionList({
   ...props
 }: DescriptionListProps) {
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+  const [copyError, setCopyError] = React.useState(false);
   const timerRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
@@ -51,13 +52,19 @@ export function DescriptionList({
 
   const handleCopy = async (key: string, text: string) => {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      setCopyError(false);
+      setCopiedKey(key);
     } catch {
-      // ignore when clipboard permissions are restricted
+      setCopiedKey(null);
+      setCopyError(true);
     }
-    setCopiedKey(key);
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setCopiedKey(null), 1600);
+    timerRef.current = window.setTimeout(() => {
+      setCopiedKey(null);
+      setCopyError(false);
+    }, 1800);
   };
 
   return (
@@ -126,7 +133,7 @@ export function DescriptionList({
         })}
       </dl>
       <span role="status" aria-live="polite" className="sr-only">
-        {copiedKey ? copiedLabel : ""}
+        {copiedKey ? copiedLabel : copyError ? "Không thể sao chép vào bộ nhớ tạm" : ""}
       </span>
     </>
   );

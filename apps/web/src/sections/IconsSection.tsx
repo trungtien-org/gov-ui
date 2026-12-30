@@ -25,6 +25,7 @@ export function IconsSection({ locale }: { locale: Locale }) {
   const [query, setQuery] = React.useState("");
   const [cat, setCat] = React.useState<"all" | GovIconCategory>("all");
   const [copied, setCopied] = React.useState<string | null>(null);
+  const [copyError, setCopyError] = React.useState<string | null>(null);
   const vi = locale === "vi";
 
   const filtered = GOV_ICON_NAMES.filter((name) => {
@@ -97,7 +98,15 @@ export function IconsSection({ locale }: { locale: Locale }) {
       </div>
 
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? (vi ? `Đã sao chép <${copied} size={20} />` : `Copied <${copied} size={20} />`) : ""}
+        {copied
+          ? vi
+            ? `Đã sao chép <${copied} size={20} />`
+            : `Copied <${copied} size={20} />`
+          : copyError
+            ? vi
+              ? `Không thể sao chép tự động <${copyError} size={20} />`
+              : `Clipboard unavailable for <${copyError} size={20} />`
+            : ""}
       </span>
 
       {filtered.length === 0 ? (
@@ -137,18 +146,32 @@ export function IconsSection({ locale }: { locale: Locale }) {
                 type="button"
                 onClick={async () => {
                   try {
+                    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
                     await navigator.clipboard.writeText(`<${name} size={20} />`);
+                    setCopyError(null);
+                    setCopied(name);
+                    window.setTimeout(() => setCopied(null), 1500);
                   } catch {
-                    // ignore
+                    setCopied(null);
+                    setCopyError(name);
+                    window.setTimeout(() => setCopyError(null), 1800);
                   }
-                  setCopied(name);
-                  window.setTimeout(() => setCopied(null), 1500);
                 }}
                 className="min-h-[92px] p-3.5 border-r border-b border-[var(--gov-border)] flex flex-col items-center justify-center gap-2 text-center hover:bg-[var(--gov-surface-alt)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
               >
                 <Icon size={22} className="text-[var(--gov-text)]" />
                 <div className="text-xs font-medium text-[var(--gov-text)] leading-tight">
-                  {isCopied ? (vi ? "✓ Đã chép" : "✓ Copied") : vi ? meta.labelVi : meta.labelEn}
+                  {isCopied
+                    ? vi
+                      ? "✓ Đã chép"
+                      : "✓ Copied"
+                    : copyError === name
+                      ? vi
+                        ? "Lỗi chép"
+                        : "Copy failed"
+                      : vi
+                        ? meta.labelVi
+                        : meta.labelEn}
                 </div>
                 <div className="font-mono text-[0.6875rem] text-[var(--gov-muted)] truncate max-w-full">
                   {name}
