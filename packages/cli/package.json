@@ -1,6 +1,6 @@
 {
   "name": "@trungtien-org/gov-ui-cli",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "CLI and stdio MCP server for scaffolding and installing Gov UI components, skills, and registry items",
   "license": "MIT",
   "author": "trungtien-org",

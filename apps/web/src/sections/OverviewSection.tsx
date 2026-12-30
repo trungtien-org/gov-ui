@@ -7,7 +7,9 @@ import {
   GovIdentifier,
   GovProvider,
   OfficialSealIcon,
+  SegmentedControl,
   StatBar,
+  StatusDot,
   UniversityIcon,
   useGov,
   type GovTheme,
@@ -23,31 +25,34 @@ type PreviewTab = "dvc" | "uni" | "decree";
 
 const HERO_DOSSIERS = [
   {
-    code: "H29.26-004821",
+    code: "HS-2026-000123",
     titleVi: "Cấp bản sao bằng đại học từ sổ gốc",
     titleEn: "Certified university diploma copy",
-    sla: "2 giờ còn lại",
-    status: "success" as const,
-    statusVi: "Hoàn thành",
+    slaVi: "2 giờ còn lại",
+    slaEn: "2h remaining",
+    dotStatus: "completed" as const,
+    statusVi: "Hoàn tất",
     statusEn: "Completed",
   },
   {
-    code: "H29.26-004839",
+    code: "HS-2026-000139",
     titleVi: "Xác nhận sinh viên vay vốn ưu đãi",
     titleEn: "Student loan enrollment certificate",
-    sla: "Trong ngày",
-    status: "info" as const,
+    slaVi: "Trong ngày",
+    slaEn: "Same day",
+    dotStatus: "processing" as const,
     statusVi: "Đang xử lý",
-    statusEn: "In review",
+    statusEn: "Processing",
   },
   {
-    code: "H29.26-004905",
+    code: "HS-2026-000185",
     titleVi: "Chứng thực bản sao điện tử (SSO Mẫu)",
     titleEn: "E-certified document copy (SSO Demo)",
-    sla: "Ưu tiên 4h",
-    status: "danger" as const,
-    statusVi: "Hỏa tốc",
-    statusEn: "Urgent",
+    slaVi: "Ưu tiên 4h",
+    slaEn: "Priority 4h",
+    dotStatus: "supplement" as const,
+    statusVi: "Chờ bổ sung",
+    statusEn: "Needs info",
   },
 ];
 
@@ -68,69 +73,62 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
 
   return (
     <div className="gov-card overflow-hidden">
-      {/* Quiet workspace preview bar */}
-      <div className="px-3.5 h-10 border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 flex items-center justify-between gap-2">
-        <div role="tablist" aria-label={locale === "vi" ? "Xem trước giao diện" : "Live preview tabs"} className="flex items-center gap-1">
-          {tabs.map((item) => {
-            const active = previewTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setPreviewTab(item.id)}
-                className={`h-7 px-2.5 text-[12px] font-medium rounded-[var(--gov-radius-sm)] cursor-pointer transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
-                  active
-                    ? "bg-[var(--gov-surface)] text-[var(--gov-text)] shadow-xs"
-                    : "text-[var(--gov-muted)] hover:text-[var(--gov-text)]"
-                }`}
-              >
-                {locale === "vi" ? item.labelVi : item.labelEn}
-              </button>
-            );
-          })}
-        </div>
+      {/* Quiet workspace preview bar with tactile SegmentedControl */}
+      <div className="px-3.5 py-2 border-b border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/50 flex flex-wrap items-center justify-between gap-2">
+        <SegmentedControl
+          size="sm"
+          ariaLabel={locale === "vi" ? "Xem trước giao diện" : "Live preview modes"}
+          value={previewTab}
+          onValueChange={(next) => setPreviewTab(next as PreviewTab)}
+          options={tabs.map((item) => ({
+            value: item.id,
+            label: locale === "vi" ? item.labelVi : item.labelEn,
+          }))}
+        />
         <span className="text-[11px] font-mono text-[var(--gov-muted)] gov-tabular hidden sm:inline">
           {previewTab === "dvc" ? "SLA 99,4%" : previewTab === "uni" ? "HK1 2026–2027" : "NĐ30/2020"}
         </span>
       </div>
 
-      {/* Preview Body */}
+      {/* Preview Body — max 2 bordered surface layers (outer card + tonal inner rows) */}
       <div className="p-4 min-h-[244px] flex flex-col justify-between gap-3 bg-[var(--gov-surface)]">
         {previewTab === "dvc" && (
           <>
             <div className="flex items-center justify-between gap-2">
-              <div>
+              <div className="min-w-0">
                 <div className="text-[13px] font-semibold text-[var(--gov-text)]">
                   {locale === "vi" ? "Hàng đợi tiếp nhận Một cửa" : "One-Stop Dossier Queue"}
                 </div>
-                <div className="text-[11px] text-[var(--gov-muted)]">
+                <div className="text-[11px] text-[var(--gov-muted)] truncate">
                   {locale === "vi" ? "Cổng Dịch vụ công Minh họa · dvc-mau.example.vn" : "Example Public Service Portal · dvc-mau.example.vn"}
                 </div>
               </div>
-              <Badge size="sm" variant="primary">
+              <Badge size="sm" variant="primary" className="shrink-0">
                 {locale === "vi" ? "3 hồ sơ" : "3 dossiers"}
               </Badge>
             </div>
 
-            <div className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-control)] overflow-hidden">
+            <div className="divide-y divide-[var(--gov-border)]/70 gov-concentric-inner bg-[var(--gov-surface-alt)]/45 overflow-hidden">
               {HERO_DOSSIERS.map((row) => (
                 <div
                   key={row.code}
-                  className="px-3 py-2.5 flex items-center justify-between gap-3 text-[12px] hover:bg-[var(--gov-surface-alt)]/45 transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
+                  className="px-3 py-2.5 flex items-center justify-between gap-3 text-[12px] hover:bg-[var(--gov-surface-alt)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
                 >
                   <div className="min-w-0">
                     <div className="font-medium text-[var(--gov-text)] truncate">
                       {locale === "vi" ? row.titleVi : row.titleEn}
                     </div>
                     <div className="text-[11px] font-mono text-[var(--gov-muted)] gov-tabular mt-0.5">
-                      {row.code} · {row.sla}
+                      {row.code} · {locale === "vi" ? row.slaVi : row.slaEn}
                     </div>
                   </div>
-                  <Badge size="sm" variant={row.status} className="shrink-0">
-                    {locale === "vi" ? row.statusVi : row.statusEn}
-                  </Badge>
+                  <StatusDot
+                    size="sm"
+                    status={row.dotStatus}
+                    pulse={row.dotStatus === "processing"}
+                    label={locale === "vi" ? row.statusVi : row.statusEn}
+                    className="shrink-0"
+                  />
                 </div>
               ))}
             </div>
@@ -140,15 +138,15 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
         {previewTab === "uni" && (
           <>
             <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="text-[13px] font-semibold text-[var(--gov-text)]">
-                  Lê Hoàng Minh Anh · 22028145
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold text-[var(--gov-text)] truncate">
+                  Lê Hoàng Minh Anh · MHU-2026-001
                 </div>
                 <div className="text-[11px] text-[var(--gov-muted)]">
                   {locale === "vi" ? "Khoa Công nghệ Thông tin · K67" : "Faculty of Information Technology · K67"}
                 </div>
               </div>
-              <div className="text-right">
+              <div className="text-right shrink-0">
                 <div className="text-[15px] font-semibold font-mono text-[var(--gov-text)] gov-tabular leading-none">
                   3.63
                 </div>
@@ -166,10 +164,10 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className="divide-y divide-[var(--gov-border)] border border-[var(--gov-border)] rounded-[var(--gov-radius-control)] overflow-hidden">
+            <div className="divide-y divide-[var(--gov-border)]/70 gov-concentric-inner bg-[var(--gov-surface-alt)]/45 overflow-hidden">
               {HERO_COURSES.map((c) => (
                 <div key={c.code} className="px-3 py-2 flex items-center justify-between gap-2 text-[12px]">
-                  <div className="min-w-0">
+                  <div className="min-w-0 truncate">
                     <span className="font-mono text-[11px] text-[var(--gov-muted)] mr-2">{c.code}</span>
                     <span className="font-medium text-[var(--gov-text)]">
                       {locale === "vi" ? c.nameVi : c.nameEn}
@@ -186,7 +184,7 @@ function HeroLivePreview({ locale }: { locale: Locale }) {
 
         {previewTab === "decree" && (
           <div className="flex-1 flex flex-col justify-between gap-3">
-            <div className="rounded-[var(--gov-radius-control)] border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/35 p-3.5 space-y-2.5">
+            <div className="gov-concentric-inner bg-[var(--gov-surface-alt)]/55 p-3.5 space-y-2.5">
               <div className="grid grid-cols-2 gap-3 text-center pb-2.5 border-b border-[var(--gov-border)]">
                 <div>
                   <div className="text-[10px] uppercase tracking-wide text-[var(--gov-muted)]">
@@ -381,22 +379,15 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                 mode={mode}
                 className="rounded-[var(--gov-radius)] p-2 flex"
               >
-                <div
-                  role="button"
-                  tabIndex={0}
+                <button
+                  type="button"
                   aria-pressed={active}
                   onClick={() => setTheme(card.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setTheme(card.id);
-                    }
-                  }}
-                  className={`gov-card w-full flex flex-col justify-between overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
+                  className={`gov-card w-full text-left flex flex-col justify-between overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)] ${
                     active ? "ring-2 ring-[var(--gov-primary)] ring-offset-1 ring-offset-[var(--gov-bg)]" : ""
                   }`}
                 >
-                  <div>
+                  <div className="w-full">
                     {/* Quiet specimen header */}
                     <div
                       className={`px-3.5 py-2.5 border-b border-[var(--gov-border)] flex items-center justify-between gap-2 ${
@@ -426,12 +417,12 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                         {locale === "vi" ? card.descVi : card.descEn}
                       </p>
 
-                      {/* Authentic miniature specimen unique to each theme */}
+                      {/* Authentic miniature specimen unique to each theme (tonal, no nested borders) */}
                       {card.id === "gov-portal" && (
-                        <div className="rounded-[var(--gov-radius-control)] bg-[var(--gov-surface-alt)] px-2.5 py-2 text-[11px] space-y-1 gov-tabular">
+                        <div className="gov-concentric-inner bg-[var(--gov-surface-alt)] px-2.5 py-2 text-[11px] space-y-1 gov-tabular">
                           <div className="flex justify-between gap-2">
                             <span className="text-[var(--gov-muted)]">Hồ sơ</span>
-                            <span className="font-mono font-medium text-[var(--gov-text)]">H29-0048</span>
+                            <span className="font-mono font-medium text-[var(--gov-text)]">HS-000123</span>
                           </div>
                           <div className="flex justify-between gap-2">
                             <span className="text-[var(--gov-muted)]">Đúng hạn</span>
@@ -441,7 +432,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                       )}
 
                       {card.id === "university" && (
-                        <div className="rounded-[var(--gov-radius-control)] bg-[var(--gov-surface-alt)] px-2.5 py-2 space-y-1.5 text-[11px] gov-tabular">
+                        <div className="gov-concentric-inner bg-[var(--gov-surface-alt)] px-2.5 py-2 space-y-1.5 text-[11px] gov-tabular">
                           <div className="flex justify-between gap-2">
                             <span className="text-[var(--gov-muted)]">109/130 TC</span>
                             <span className="font-mono font-medium text-[var(--gov-primary)]">GPA 3.63</span>
@@ -453,7 +444,7 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                       )}
 
                       {card.id === "admin-ops" && (
-                        <div className="border border-[var(--gov-border)] rounded-[var(--gov-radius-sm)] text-[11px] divide-y divide-[var(--gov-border)] gov-tabular">
+                        <div className="gov-concentric-inner bg-[var(--gov-surface-alt)] text-[11px] divide-y divide-[var(--gov-border)]/70 gov-tabular overflow-hidden">
                           <div className="px-2 py-1 flex justify-between">
                             <span className="font-mono text-[var(--gov-muted)]">VB-041</span>
                             <span className="font-medium text-[var(--gov-danger-fg)]">Hỏa tốc</span>
@@ -466,13 +457,13 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                       )}
 
                       {card.id === "civic-aaa" && (
-                        <div className="border border-[var(--gov-border)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--gov-text)] bg-[var(--gov-surface-alt)]">
+                        <div className="px-2.5 py-1.5 text-[11px] font-medium text-[var(--gov-text)] bg-[var(--gov-surface-alt)]">
                           19.6:1 · Focus #FFDD00
                         </div>
                       )}
 
                       {card.id === "decree-doc" && (
-                        <div className="border border-[var(--gov-danger)]/50 bg-[var(--gov-danger-soft)] px-2.5 py-1.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium text-[var(--gov-danger-fg)] flex items-center gap-1.5">
+                        <div className="bg-[var(--gov-danger-soft)] px-2.5 py-1.5 rounded-[var(--gov-radius-sm)] text-[11px] font-medium text-[var(--gov-danger-fg)] flex items-center gap-1.5">
                           <OfficialSealIcon size={12} className="text-[var(--gov-danger)] shrink-0" />
                           <span className="truncate">CA · 428/QĐ-MHU</span>
                         </div>
@@ -480,18 +471,18 @@ export function OverviewSection({ locale, onNavigate }: OverviewSectionProps) {
                     </div>
                   </div>
 
-                  <div className="px-3.5 pb-3.5 pt-1">
+                  <div className="w-full px-3.5 pb-3.5 pt-1">
                     <span
                       className={`flex items-center justify-center h-7 w-full text-[12px] font-medium rounded-[var(--gov-radius-control)] ${
                         active
                           ? "gov-btn-primary"
-                          : "border border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/60 text-[var(--gov-text)]"
+                          : "bg-[var(--gov-surface-alt)] text-[var(--gov-text)]"
                       }`}
                     >
                       {active ? `✓ ${t.applyTheme}` : t.selectTheme}
                     </span>
                   </div>
-                </div>
+                </button>
               </GovProvider>
             );
           })}

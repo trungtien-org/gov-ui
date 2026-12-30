@@ -1,7 +1,7 @@
-# `@trungtien-org/gov-ui-cli` (v2.2.0)
+# `@trungtien-org/gov-ui-cli` (v2.3.0)
 
 Self-contained CLI and built-in stdio **MCP Server (8 tools)** for `@trungtien-org/gov-ui`.
-Bundles all **108 registry JSON items** and **8 modular `gov-*` AI skills** into `dist/assets/` so it runs standalone from any directory without requiring the monorepo checkout at runtime.
+Bundles all **120 registry JSON items** and **8 modular `gov-*` AI skills** into `dist/assets/` so it runs standalone from any directory without requiring the monorepo checkout at runtime.
 
 > **Package status:** `@trungtien-org/gov-ui-cli` is not yet published to `npmjs.org`. Use the live `shadcn` Registry JSON channel directly, or build from the repository workspace.
 
@@ -16,7 +16,7 @@ npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json
 ```bash
 node packages/cli/dist/index.js init
 node packages/cli/dist/index.js list
-node packages/cli/dist/index.js add gov-provider phase-banner step-by-step official-document-viewer
+node packages/cli/dist/index.js add gov-provider segmented-control copy-field split-pane official-document-viewer
 node packages/cli/dist/index.js skill list
 node packages/cli/dist/index.js skill add all
 node packages/cli/dist/index.js mcp

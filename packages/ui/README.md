@@ -1,11 +1,11 @@
-# `@trungtien-org/gov-ui` (v2.2.0)
+# `@trungtien-org/gov-ui` (v2.3.0)
 
 Authoritative, WCAG 2.2 AA/AAA React 19 & Tailwind CSS v4 component library built for **Universities, Research Institutes, Public Service Portals, and Government Agencies**.
 
 - **5 Institutional Themes:** `gov-portal`, `university`, `admin-ops`, `civic-aaa`, `decree-doc` × Light/Dark × Citizen Font Scale (`A- / A / A+`) + `@media print` A4 rules
-- **108 Registry Items** (`3` foundation, `56` `@base-ui/react` primitives, `19` public-sector & university blocks, `24` data/AI/workspace blocks, `3` studios, `3` templates) + **68 Civic & Academic SVG Icons** (`@trungtien-org/gov-ui/icons`)
-- **Standards-Aligned:** GOV.UK `ErrorSummary`, `CheckAnswers`, `PhaseBanner`, `StepByStep` & `#FFDD00` focus; USWDS `OfficialBanner` & `GovIdentifier`; Vietnamese Decree 30/2020/NĐ-CP A4 `OfficialDocumentViewer` & `DigitalSignatureBadge`
-- **Benchmarks:** `7/7 knu-* --strict` (`0` issues) · `108/108` live showcase coverage · `0` real entities
+- **120 Registry Items** (`3` foundation, `68` `@base-ui/react` primitives & civic micro-components, `19` public-sector & university blocks, `24` data/AI/workspace blocks, `3` studios, `3` templates) + **68 Civic & Academic SVG Icons** (`@trungtien-org/gov-ui/icons`)
+- **Standards-Aligned:** GOV.UK `ErrorSummary`, `CheckAnswers`, `PhaseBanner`, `StepByStep` & `#FFDD00` focus; USWDS `OfficialBanner` & `GovIdentifier`; Vietnamese Decree 30/2020/NĐ-CP A4 `OfficialDocumentViewer` & `DigitalSignatureBadge`; 12 civic micro-components (`SegmentedControl`, `NumberStepper`, `StatusDot`, `Callout`, `CopyField`, `InlineEdit`, `AvatarGroup`, `ServiceRating`, `Sparkline`, `ProgressMeter`, `EmptyState`, `SplitPane`)
+- **Benchmarks:** `7/7 knu-* --strict` (`0` issues) · `120/120` live showcase coverage · `0` real entities
 
 ## Quick Install via `shadcn` Registry (Works Immediately)
 

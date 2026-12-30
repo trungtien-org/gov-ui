@@ -2,6 +2,28 @@
 
 All notable changes to **`@trungtien-org/gov-ui`** (`gov-ui`) are documented in this file.
 
+## [2.3.0] - 2026-12-30
+
+### 12 Institutional & University Micro-Components (`108` → `120` Registry Items)
+- Added **`SegmentedControl`** (`segmented-control`) — tactile mode switcher for dossier filters and academic terms with a `transform`-sliding indicator (no first-paint slide) and roving arrow-key navigation.
+- Added **`NumberStepper`** (`number-stepper`) — numeric stepper for certified copy counts and course credits with `gov-tabular` numerals, tactile `active:scale-[0.94]` buttons, min/max/step clamping, and `role="spinbutton"` keyboard support.
+- Added **`StatusDot`** (`status-dot`) — compact semantic status dots for public-service dossier stages (`received`, `processing`, `supplement`, `completed`, `rejected`) with accessible text labels.
+- Added **`Callout`** (`callout`) — restrained legal notice and academic guidance callout with semantic left rule, quiet neutral surface (zero garish fills), and optional decree citation.
+- Added **`CopyField`** (`copy-field`) — one-click copyable monospace field for sample dossier codes (`HS-2026-000123`) and student IDs (`MHU-2026-001`) with `aria-live="polite"` confirmation.
+- Added **`InlineEdit`** (`inline-edit`) — in-place editable dossier title or note with `Enter` to save, `Escape` to cancel, and mobile-safe `16px` input sizing.
+- Added **`AvatarGroup`** (`avatar-group`) — overlapping committee/faculty avatar stack with `+N` overflow toggle and accessible role tooltip.
+- Added **`ServiceRating`** (`rating`) — WCAG 2.2 AAA 1–5 public-service satisfaction rating with `role="radiogroup"`, arrow & `1–5` keys, and explicit Vietnamese/English level descriptions.
+- Added **`Sparkline`** (`sparkline`) — zero-dependency SVG mini trend chart for weekly/monthly dossier throughput with `gov-tabular` readouts and delta badge.
+- Added **`ProgressMeter`** (`meter`) — semantic `role="meter"` bar with 3 threshold zones (`low`, `medium`, `high`) for credit accumulation and SLA compliance.
+- Added **`EmptyState`** (`empty-state`) — standard institutional empty state with `role="status"` for empty dossier queues and course searches.
+- Added **`SplitPane`** (`split-pane`) — pointer-and-keyboard resizable dual pane for comparing sample decrees alongside routing memos, collapsing smoothly with a pane switcher on mobile viewports.
+
+### `knu-*` Craft Polish & Responsive Ergonomics
+- Reduced nested bordered surfaces across Hero preview, 5 theme specimen cards, and enlarged dialog previews to at most 2 bordered layers using quiet tonal separation and `.gov-concentric-inner` / `.gov-concentric-control` radii.
+- Added `overflow-x: clip` + `min-h-[100dvh]` on root layout shell, `min-w-0` on main container, `text-base sm:text-[13px]` on `Input`/`Textarea` (`>= 16px` on mobile), `@media (pointer: coarse)` touch targets (`>= 44px`), and `.gov-fold` height-folding utility in `tokens.css`.
+- Upgraded homepage `HeroLivePreview` with live `SegmentedControl` + `StatusDot`, upgraded `CatalogExplorer` zero-results view with `EmptyState`, and converted the 5 theme cards to semantic `<button type="button">` elements.
+- Verified `7/7 knu-* --strict` checkers (`0` issues across `packages/ui/src` & `apps/web/src`), `0` real entities, and `120/120` live showcase coverage.
+
 ## [2.2.0] - 2026-12-29
 
 ### Direct Public-Sector Benchmark Study & Civic Pattern Upgrades

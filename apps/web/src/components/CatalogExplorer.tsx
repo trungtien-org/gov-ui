@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Input } from "@trungtien-org/gov-ui";
+import { Badge, Button, EmptyState, Input } from "@trungtien-org/gov-ui";
 import { COPY, type Locale } from "../i18n";
 import type { ShowcaseEntry } from "../data/types";
 import { ShowcaseCard } from "./ShowcaseCard";
@@ -108,12 +108,26 @@ export function CatalogExplorer({
       </div>
 
       {filtered.length === 0 ? (
-        <div
-          role="status"
-          className="gov-card p-10 text-center text-[13px] text-[var(--gov-muted)]"
-        >
-          {t.noResults}
-        </div>
+        <EmptyState
+          title={t.noResults}
+          description={
+            locale === "vi"
+              ? "Thử từ khóa khác hoặc đặt lại bộ lọc nhóm thành phần."
+              : "Try another keyword or reset the active category filter."
+          }
+          action={
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setActiveGroup("ALL");
+              }}
+            >
+              {locale === "vi" ? "Đặt lại bộ lọc" : "Reset filters"}
+            </Button>
+          }
+        />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
           {filtered.map((entry) => (

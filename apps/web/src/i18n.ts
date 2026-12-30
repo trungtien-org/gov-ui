@@ -13,10 +13,10 @@ export type SectionId =
 export const COPY = {
   vi: {
     brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Công lập",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Nghị định 30/2020/NĐ-CP · 108/108 thành phần live",
+    heroEyebrow: "WCAG 2.2 AA/AAA · Nghị định 30/2020/NĐ-CP · 120/120 thành phần live",
     heroTitle: "Hệ thống giao diện chuẩn mực cho Đại học & Cơ quan Công lập",
     heroDesc:
-      "Một bộ API React 19 + Tailwind v4 thống nhất với kiểu chữ tiếng Việt sắc nét (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 biến thể thể chế trên nền OKLCH tĩnh lặng và 108 thành phần tương tác thực chiến.",
+      "Một bộ API React 19 + Tailwind v4 thống nhất với kiểu chữ tiếng Việt sắc nét (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 biến thể thể chế trên nền OKLCH tĩnh lặng và 120 thành phần tương tác thực chiến.",
     ctaExploreComponents: "Khám phá thành phần",
     ctaOpenStudio: "Mở Xưởng Văn bản NĐ30",
     fiveThemesHeading: "5 biến thể thể chế trên cùng một hệ API",
@@ -43,14 +43,14 @@ export const COPY = {
     viewDocs: "Tài liệu",
     close: "Đóng",
     noResults: "Không tìm thấy thành phần phù hợp.",
-    liveCoverage: "108/108 mục Registry tương tác thật",
+    liveCoverage: "120/120 mục Registry tương tác thật",
   },
   en: {
     brandSub: "Authoritative UI System for Universities & Public Institutions",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Decree 30/2020/ND-CP · 108/108 live items",
+    heroEyebrow: "WCAG 2.2 AA/AAA · Decree 30/2020/ND-CP · 120/120 live items",
     heroTitle: "Authoritative UI system for universities & government portals",
     heroDesc:
-      "One unified React 19 + Tailwind v4 API with crisp Vietnamese & English typography (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 quiet OKLCH institutional themes, and 108 live interactive components.",
+      "One unified React 19 + Tailwind v4 API with crisp Vietnamese & English typography (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 quiet OKLCH institutional themes, and 120 live interactive components.",
     ctaExploreComponents: "Explore components",
     ctaOpenStudio: "Open Decree 30 Studio",
     fiveThemesHeading: "Five institutional themes on one component API",
@@ -77,6 +77,6 @@ export const COPY = {
     viewDocs: "Docs",
     close: "Close",
     noResults: "No matching registry items found.",
-    liveCoverage: "108/108 live interactive registry items",
+    liveCoverage: "120/120 live interactive registry items",
   },
 } as const;

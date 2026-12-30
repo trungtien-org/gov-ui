@@ -15,7 +15,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       type={type}
       aria-invalid={invalid || undefined}
       className={cn(
-        "gov-input-surface flex h-8 w-full px-3 py-1 text-[13px] placeholder:text-[var(--gov-muted)] disabled:opacity-50 disabled:cursor-not-allowed",
+        "gov-input-surface flex h-8 w-full px-3 py-1 text-base sm:text-[13px] placeholder:text-[var(--gov-muted)] disabled:opacity-50 disabled:cursor-not-allowed",
         invalid && "border-[var(--gov-danger)] ring-1 ring-[var(--gov-danger)]",
         className,
       )}

@@ -9,24 +9,28 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CLI_BIN = path.resolve(__dirname, "../../dist/index.js");
 const TMP_DIR = os.tmpdir();
 
-test("CLI help prints commands and @trungtien-org/gov-ui-cli v2.2.0", () => {
+test("CLI help prints commands and @trungtien-org/gov-ui-cli v2.3.0", () => {
   const out = execFileSync(process.execPath, [CLI_BIN, "help"], {
     cwd: TMP_DIR,
     encoding: "utf8",
   });
-  assert.match(out, /@trungtien-org\/gov-ui-cli v2\.2\.0/);
+  assert.match(out, /@trungtien-org\/gov-ui-cli v2\.3\.0/);
   assert.match(out, /gov-ui mcp/);
 });
 
-test("CLI list runs standalone from /tmp and returns all 108 items", () => {
+test("CLI list runs standalone from /tmp and returns all 120 items", () => {
   const out = execFileSync(process.execPath, [CLI_BIN, "list"], {
     cwd: TMP_DIR,
     encoding: "utf8",
   });
-  assert.match(out, /Gov UI Registry \(108 items\)/);
+  assert.match(out, /Gov UI Registry \(120 items\)/);
   assert.match(out, /official-document-viewer/);
   assert.match(out, /phase-banner/);
   assert.match(out, /step-by-step/);
+  assert.match(out, /segmented-control/);
+  assert.match(out, /number-stepper/);
+  assert.match(out, /copy-field/);
+  assert.match(out, /split-pane/);
   assert.match(out, /gov-provider/);
 });
 
@@ -40,7 +44,7 @@ test("CLI skill list runs standalone from /tmp and outputs all 8 gov-* AI skills
   assert.match(out, /gov-decree-30/);
 });
 
-test("CLI stdio MCP server runs standalone from /tmp with 108 items, 8 skills, and example-only decree template", () => {
+test("CLI stdio MCP server runs standalone from /tmp with 120 items, 8 skills, and example-only decree template", () => {
   const requests = [
     JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
     JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
@@ -74,10 +78,10 @@ test("CLI stdio MCP server runs standalone from /tmp with 108 items, 8 skills, a
   const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
   assert.equal(lines.length, 5);
   assert.equal(lines[0].result.serverInfo.name, "gov-ui-mcp");
-  assert.equal(lines[0].result.serverInfo.version, "2.2.0");
+  assert.equal(lines[0].result.serverInfo.version, "2.3.0");
   assert.equal(lines[1].result.tools.length, 8);
   const componentsPayload = JSON.parse(lines[2].result.content[0].text);
-  assert.equal(componentsPayload.count, 108);
+  assert.equal(componentsPayload.count, 120);
   const skillsPayload = JSON.parse(lines[3].result.content[0].text);
   assert.equal(skillsPayload.count, 8);
   const decreePayload = JSON.parse(lines[4].result.content[0].text);

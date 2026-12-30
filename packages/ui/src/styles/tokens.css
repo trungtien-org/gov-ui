@@ -266,9 +266,50 @@ body {
   }
 }
 
-/* Concentric Inner Surface Helper (outer - inset, floor 2px) */
+/* Concentric Inner Surface Helpers (outer - inset, floor 2px) */
 .gov-concentric-inner {
   border-radius: max(2px, calc(var(--gov-radius) - 4px));
+}
+
+.gov-concentric-control {
+  border-radius: max(2px, calc(var(--gov-radius-control) - 2px));
+}
+
+/* Layout-shift-free height folding (grid-template-rows, zero scrollHeight JS) */
+.gov-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--gov-dur-fast) var(--gov-ease-out),
+    opacity var(--gov-dur-fast) var(--gov-ease-out);
+}
+
+.gov-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--gov-dur-glide) var(--gov-ease-glide),
+    opacity var(--gov-dur) var(--gov-ease-out);
+}
+
+.gov-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Coarse-pointer touch ergonomics: >= 44px targets & >= 16px inputs on touch devices */
+@media (pointer: coarse) {
+  .gov-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  [data-gov-theme] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  [data-gov-theme] textarea,
+  [data-gov-theme] select {
+    font-size: 16px;
+  }
 }
 
 /* Decree 30 A4 Sheet Utilities */
