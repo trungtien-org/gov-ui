@@ -11,5 +11,5 @@ export interface ShowcaseEntry {
   kind: "ui" | "block" | "studio" | "template";
   wide?: boolean;
   code: string;
-  render: () => React.ReactNode;
+  render: (locale?: "vi" | "en") => React.ReactNode;
 }

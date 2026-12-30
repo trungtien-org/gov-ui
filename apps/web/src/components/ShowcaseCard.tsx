@@ -10,113 +10,39 @@ export interface ShowcaseCardProps {
   onNavigatePath?: (path: string) => void;
 }
 
-const REGISTRY_BASE = "https://trungtien-org.github.io/gov-ui/r";
-
 export function ShowcaseCard({ entry, locale, onNavigatePath }: ShowcaseCardProps) {
-  const [copiedCli, setCopiedCli] = React.useState(false);
   const t = COPY[locale];
-  const installCommand = `npx shadcn@latest add ${REGISTRY_BASE}/${entry.slug}.json`;
   const docPath = `/docs/${entry.slug}`;
-
-  const copyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(installCommand);
-    } catch {
-      // ignore in headless browsers without clipboard permissions
-    }
-    setCopiedCli(true);
-    window.setTimeout(() => setCopiedCli(false), 1600);
-  };
-
-  const handleDocLink = (e: React.MouseEvent) => {
-    if (!onNavigatePath || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
+  const title = locale === "vi" ? entry.titleVi : entry.titleEn;
+  const description = locale === "vi" ? entry.descriptionVi : entry.descriptionEn;
+  const handleDocLink = (event: React.MouseEvent) => {
+    if (!onNavigatePath || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     onNavigatePath(docPath);
   };
 
   return (
-    <article
-      className={`gov-card flex flex-col justify-between overflow-hidden ${
-        entry.wide ? "lg:col-span-2" : ""
-      }`}
-    >
-      <div>
-        {/* Quiet, uncluttered Knowns-style card header with consistent slug line */}
-        <div className="px-5 pt-4 pb-3 border-b border-[var(--gov-border)] flex items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1">
-            <h3 className="text-sm font-semibold tracking-tight text-[var(--gov-text)] leading-snug">
-              <a
-                href={buildHref(docPath)}
-                onClick={handleDocLink}
-                className="hover:underline underline-offset-4"
-              >
-                {locale === "vi" ? entry.titleVi : entry.titleEn}
-              </a>
-            </h3>
-            <div className="font-mono text-[0.6875rem] text-[var(--gov-muted)]">
-              {entry.slug}
-            </div>
-            <p className="text-xs text-[var(--gov-muted)] leading-relaxed">
-              {locale === "vi" ? entry.descriptionVi : entry.descriptionEn}
-            </p>
+    <article className={`gov-card min-w-0 p-4 sm:p-5 space-y-4 ${entry.wide ? "lg:col-span-2" : ""}`}>
+      <header className="space-y-1">
+        <h2 className="font-semibold">
+          <a href={buildHref(docPath)} onClick={handleDocLink} className="hover:underline underline-offset-4">{title}</a>
+        </h2>
+        <p className="text-sm text-[var(--gov-muted)] leading-relaxed">{description}</p>
+      </header>
+      <div className="overflow-auto p-1.5">{entry.render(locale)}</div>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <a href={buildHref(docPath)} onClick={handleDocLink} className="underline underline-offset-4 mr-auto">{t.viewDocs} →</a>
+        <Dialog trigger={<Button variant="outline" size="sm">{t.inspectCode}</Button>} title={title} description={entry.slug}>
+          <div className="space-y-4">
+            <CodeBlock title="shadcn" language="bash" wrap copyLabel={t.copyCli} copiedLabel={t.copied}
+              code={`npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/${entry.slug}.json`} />
+            <CodeBlock title="JSX" language="tsx" wrap copyLabel={t.copyCli} copiedLabel={t.copied} code={entry.code} />
           </div>
-          <span className="text-[0.6875rem] font-medium text-[var(--gov-muted)] shrink-0 pt-0.5">
-            {locale === "vi" ? entry.groupVi : entry.groupEn}
-          </span>
-        </div>
-
-        {/* Clean preview stage */}
-        <div className="p-5 bg-[var(--gov-surface)]">{entry.render()}</div>
-      </div>
-
-      {/* Single-row hairline footer */}
-      <div className="px-4 py-2 border-t border-[var(--gov-border)] bg-[var(--gov-surface-alt)]/45 flex items-center justify-between gap-2">
-        <code className="text-[0.6875rem] font-mono text-[var(--gov-muted)] truncate min-w-0">
-          {installCommand}
-        </code>
-        <div className="flex items-center gap-1 shrink-0">
-          <Button variant="ghost" size="sm" onClick={copyCli}>
-            {copiedCli ? `✓ ${t.copied}` : t.copyCli}
-          </Button>
-          <a
-            href={buildHref(docPath)}
-            onClick={handleDocLink}
-            className="inline-flex items-center justify-center h-[var(--gov-ctrl-h-sm)] px-2.5 text-xs font-medium rounded-[var(--gov-radius-control)] text-[var(--gov-muted)] hover:text-[var(--gov-text)] hover:bg-[var(--gov-surface-alt)] transition-colors duration-[var(--gov-dur-fast)] ease-[var(--gov-ease-out)]"
-          >
-            {t.viewDocs}
-          </a>
-          <Dialog
-            trigger={
-              <Button variant="outline" size="sm">
-                {t.inspectCode}
-              </Button>
-            }
-            title={locale === "vi" ? entry.titleVi : entry.titleEn}
-            description={`Registry slug: ${entry.slug}`}
-          >
-            <div className="space-y-4">
-              <CodeBlock title="shadcn Registry" language="bash" code={installCommand} />
-              <CodeBlock title="JSX" language="tsx" code={entry.code} />
-            </div>
-          </Dialog>
-          <Dialog
-            trigger={
-              <Button variant="ghost" size="sm">
-                {t.expandPreview}
-              </Button>
-            }
-            title={locale === "vi" ? entry.titleVi : entry.titleEn}
-            description={locale === "vi" ? entry.descriptionVi : entry.descriptionEn}
-            className="w-full max-w-full sm:max-w-[920px]"
-          >
-            <div className="space-y-4">
-              <div className="p-4 gov-concentric-inner bg-[var(--gov-bg)]">
-                {entry.render()}
-              </div>
-              <CodeBlock title="JSX" language="tsx" code={entry.code} />
-            </div>
-          </Dialog>
-        </div>
+        </Dialog>
+        <Dialog trigger={<Button variant="ghost" size="sm">{t.expandPreview}</Button>} title={title}
+          description={description} className="w-full max-w-full sm:max-w-[920px]">
+          <div className="overflow-auto p-2">{entry.render(locale)}</div>
+        </Dialog>
       </div>
     </article>
   );

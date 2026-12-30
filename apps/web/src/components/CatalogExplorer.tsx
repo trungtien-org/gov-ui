@@ -3,6 +3,7 @@ import { Badge, Button, EmptyState, FilterChipBar, Input } from "@trungtien-org/
 import { COPY, type Locale } from "../i18n";
 import type { ShowcaseEntry } from "../data/types";
 import { ShowcaseCard } from "./ShowcaseCard";
+import { searchCatalog } from "../data/search";
 
 export interface CatalogExplorerProps {
   items: ShowcaseEntry[];
@@ -23,8 +24,11 @@ export function CatalogExplorer({
   subtitleEn,
   onNavigatePath,
 }: CatalogExplorerProps) {
-  const [query, setQuery] = React.useState("");
-  const [activeGroup, setActiveGroup] = React.useState("ALL");
+  const [query, setQuery] = React.useState<string>(() => history.state?.query ?? "");
+  const [activeGroup, setActiveGroup] = React.useState<string>(() => history.state?.group ?? "ALL");
+  React.useEffect(() => {
+    history.replaceState({ ...history.state, query, group: activeGroup }, "");
+  }, [query, activeGroup]);
   const t = COPY[locale];
 
   const groupCounts = React.useMemo(() => {
@@ -43,20 +47,7 @@ export function CatalogExplorer({
     return Array.from(map.entries());
   }, [items, locale]);
 
-  const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return items.filter((item) => {
-      if (activeGroup !== "ALL" && item.groupEn !== activeGroup) return false;
-      if (!q) return true;
-      return (
-        item.slug.toLowerCase().includes(q) ||
-        item.titleVi.toLowerCase().includes(q) ||
-        item.titleEn.toLowerCase().includes(q) ||
-        item.descriptionVi.toLowerCase().includes(q) ||
-        item.descriptionEn.toLowerCase().includes(q)
-      );
-    });
-  }, [items, query, activeGroup]);
+  const filtered = React.useMemo(() => searchCatalog(items, query, activeGroup), [items, query, activeGroup]);
 
   return (
     <section className="space-y-6">
@@ -67,7 +58,7 @@ export function CatalogExplorer({
             <h1 className="text-xl sm:text-[1.375rem] font-semibold tracking-tight text-[var(--gov-text)]">
               {locale === "vi" ? headingVi : headingEn}
             </h1>
-            <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[65ch]">
+            <p className="text-sm leading-relaxed text-[var(--gov-muted)] max-w-[65ch]">
               {locale === "vi" ? subtitleVi : subtitleEn}
             </p>
           </div>

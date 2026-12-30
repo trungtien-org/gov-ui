@@ -82,8 +82,8 @@ const AGENT_PATHS = [
     step: "03",
     titleVi: "Kết nối stdio MCP Server (8 công cụ)",
     titleEn: "Connect stdio MCP Server (8 tools)",
-    descVi: "Cho phép Claude Code, Codex, Cursor hoặc Antigravity tự tra cứu 123 mục, sinh văn bản NĐ30 mẫu và kiểm tra chuẩn truy cập.",
-    descEn: "Let Claude Code, Codex, Cursor, or Antigravity query all 123 items, generate Decree 30 JSON, and verify accessibility rules.",
+    descVi: "Cho phép Claude Code, Codex, Cursor hoặc Antigravity tự tra cứu registry, sinh văn bản NĐ30 mẫu và kiểm tra chuẩn truy cập.",
+    descEn: "Let Claude Code, Codex, Cursor, or Antigravity query the registry, generate Decree 30 JSON, and verify accessibility rules.",
     cmd: "gov-ui mcp",
   },
 ];
@@ -133,11 +133,11 @@ export function SkillsMcpSection({ locale }: { locale: Locale }) {
           </h1>
           <p className="text-[0.8125rem] text-[var(--gov-muted)] max-w-[68ch]">
             {locale === "vi"
-              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu 123 thành phần, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua MCP — lấy cảm hứng từ cách Nigeria Design System nổi bật AI Skills cho khu vực công."
-              : "Enable AI coding agents to query all 123 components, audit WCAG AAA contrast, and scaffold Decree 30 documents via stdio MCP and 8 modular AI skills."}
+              ? "Cho phép tác nhân AI (Claude Code, Codex, Cursor, Antigravity) tra cứu các mục registry, kiểm toán độ tương phản WCAG AAA và sinh mẫu văn bản Nghị định 30 trực tiếp qua MCP — lấy cảm hứng từ cách Nigeria Design System nổi bật AI Skills cho khu vực công."
+              : "Enable AI coding agents to query registry items, audit WCAG AAA contrast, and scaffold Decree 30 documents via stdio MCP and 8 modular AI skills."}
           </p>
         </div>
-        <Badge variant="success" size="sm">8 MCP Tools · 123 Registry JSON</Badge>
+        <Badge variant="success" size="sm">8 MCP Tools · Registry JSON</Badge>
       </div>
 
       {/* Numbered 01 / 02 / 03 Integration Path (Inspired by Nigeria Design System developer guide) */}

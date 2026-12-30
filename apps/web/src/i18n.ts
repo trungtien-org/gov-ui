@@ -13,15 +13,11 @@ export type SectionId =
 export const COPY = {
   vi: {
     brandSub: "Hệ thống Giao diện cho Đại học & Cơ quan Công lập",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Nghị định 30/2020/NĐ-CP · 123/123 thành phần live",
-    heroTitle: "Hệ thống giao diện chuẩn mực cho Đại học & Cơ quan Công lập",
-    heroDesc:
-      "Một bộ API React 19 + Tailwind v4 thống nhất với kiểu chữ tiếng Việt sắc nét (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 biến thể thể chế trên nền OKLCH tĩnh lặng và 123 thành phần tương tác thực chiến.",
-    ctaExploreComponents: "Khám phá thành phần",
-    ctaOpenStudio: "Mở Xưởng Văn bản NĐ30",
-    fiveThemesHeading: "5 biến thể thể chế trên cùng một hệ API",
-    fiveThemesSub:
-      "Phân biệt bằng nhiệt độ bề mặt OKLCH, độ sắc nét đường viền, thang bo góc, mật độ hiển thị và một màu nhấn duy nhất — bấm vào bất kỳ thẻ nào để áp dụng toàn trang.",
+    heroTitle: "Giao diện cho dịch\u00a0vụ công và đại\u00a0học",
+    heroDesc: "Thư viện React cho biểu mẫu, hồ sơ và học vụ. Thử đặt lịch với dữ liệu mẫu hoặc xem cách tích hợp vào ứng dụng.",
+    ctaExploreComponents: "Thành phần UI",
+    ctaBlocks: "Khối nghiệp vụ",
+    fiveThemesHeading: "Chọn giao diện cho toàn trang",
     applyTheme: "Đang dùng",
     selectTheme: "Áp dụng",
     nav: {
@@ -43,19 +39,14 @@ export const COPY = {
     viewDocs: "Tài liệu",
     close: "Đóng",
     noResults: "Không tìm thấy thành phần phù hợp.",
-    liveCoverage: "123/123 mục Registry tương tác thật",
   },
   en: {
     brandSub: "Authoritative UI System for Universities & Public Institutions",
-    heroEyebrow: "WCAG 2.2 AA/AAA · Decree 30/2020/ND-CP · 123/123 live items",
-    heroTitle: "Authoritative UI system for universities & government portals",
-    heroDesc:
-      "One unified React 19 + Tailwind v4 API with crisp Vietnamese & English typography (Be Vietnam Pro, Source Serif 4, IBM Plex Mono), 5 quiet OKLCH institutional themes, and 123 live interactive components.",
-    ctaExploreComponents: "Explore components",
-    ctaOpenStudio: "Open Decree 30 Studio",
-    fiveThemesHeading: "Five institutional themes on one component API",
-    fiveThemesSub:
-      "Distinguished through OKLCH surface temperature, hairline geometry, corner scale, density, and a single calibrated accent — click any card to switch live.",
+    heroTitle: "Public service and university interfaces",
+    heroDesc: "A React library for forms, casework and academic records. Try a sample booking or explore the implementation.",
+    ctaExploreComponents: "UI components",
+    ctaBlocks: "Service blocks",
+    fiveThemesHeading: "Choose a site theme",
     applyTheme: "Active",
     selectTheme: "Apply",
     nav: {
@@ -77,6 +68,5 @@ export const COPY = {
     viewDocs: "Docs",
     close: "Close",
     noResults: "No matching registry items found.",
-    liveCoverage: "123/123 live interactive registry items",
   },
 } as const;

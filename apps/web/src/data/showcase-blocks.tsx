@@ -41,6 +41,7 @@ import {
   Questionnaire,
   ServiceWorkflowStudio,
   StatBar,
+  AppointmentBooking,
   StepByStep,
   StudentTranscriptTable,
   UniversityPortalTemplate,
@@ -52,6 +53,18 @@ import {
 import type { ShowcaseEntry } from "./types";
 
 export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
+  {
+    slug: "appointment-booking",
+    titleVi: "AppointmentBooking · Đặt lịch hẹn",
+    titleEn: "AppointmentBooking",
+    groupVi: "Công lập & Đại học",
+    groupEn: "Public & University",
+    descriptionVi: "Chọn giờ, xác nhận và đổi lịch tại quầy mẫu. Không gửi dữ liệu.",
+    descriptionEn: "Select, confirm and change a sample appointment without sending any data.",
+    kind: "block",
+    code: `<AppointmentBooking dateLabel="12/05/2027" slots={[{ time: "08:30" }, { time: "09:00", full: true }]} />`,
+    render: locale => <AppointmentBooking locale={locale} />,
+  },
   /* 17 Signature Public-Sector & University Blocks */
   {
     slug: "official-banner",
@@ -525,7 +538,7 @@ export const SHOWCASE_BLOCK_ITEMS: ShowcaseEntry[] = [
     titleEn: "Institutional Theme Picker",
     groupVi: "Không gian làm việc",
     groupEn: "Workspace",
-    descriptionVi: "Trình chọn trực quan 5 biến thể thể chế kèm nhãn đạt chuẩn WCAG AA+/AAA.",
+    descriptionVi: "Chọn giao diện để so sánh màu và độ tương phản.",
     descriptionEn: "Visual institutional theme swatch selector with WCAG badges.",
     kind: "block",
     wide: true,

@@ -94,6 +94,21 @@ function PaginationDemo() {
   return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
 }
 
+function SampleError({ vi }: { vi: boolean }) {
+  const id = React.useId();
+  const [value, setValue] = React.useState("");
+  const valid = value.trim().toUpperCase() === "HS-042";
+  return (
+    <div className="space-y-3 text-sm">
+      <ErrorSummary title={vi ? "Kiểm tra mã hồ sơ" : "Check the case number"}
+        errors={valid ? [] : [{ id, message: vi ? "Nhập mã mẫu HS-042" : "Enter sample code HS-042" }]} />
+      <label className="block" htmlFor={id}>{vi ? "Mã hồ sơ mẫu" : "Sample case number"}</label>
+      <Input id={id} value={value} aria-invalid={!valid} onChange={event => setValue(event.target.value)} />
+      <span role="status">{valid && (vi ? "Mã hợp lệ" : "Valid code")}</span>
+    </div>
+  );
+}
+
 export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
   /* Foundation (3) */
   {
@@ -325,12 +340,12 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
   },
   {
     slug: "button",
-    titleVi: "Button (Nút Hành động Chuẩn mực)",
+    titleVi: "Button · Nút hành động",
     titleEn: "Button",
     groupVi: "Hành động",
     groupEn: "Actions",
-    descriptionVi: "Nút đầy đủ biến thể, tự chuyển sang nút xanh lá cạnh 3D GOV.UK trong chế độ civic-aaa.",
-    descriptionEn: "Authoritative button adapting across all 5 themes including GOV.UK 3D ledge.",
+    descriptionVi: "Dùng để gửi biểu mẫu, lưu bản nháp hoặc xác nhận một thao tác.",
+    descriptionEn: "Submit a form, save a draft or confirm an action.",
     kind: "ui",
     code: `<Button variant="primary">Nộp hồ sơ trực tuyến</Button>`,
     render: () => (
@@ -608,18 +623,11 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "Error Summary (GOV.UK)",
     groupVi: "Phản hồi",
     groupEn: "Feedback",
-    descriptionVi: "Hộp tóm tắt lỗi đầu form chuẩn WCAG 2.2 AAA tự động focus và nhảy thẳng tới trường lỗi.",
-    descriptionEn: "GOV.UK WCAG AAA top-of-form error summary with jump-to-field links.",
+    descriptionVi: "Tóm tắt lỗi ở đầu biểu mẫu, kèm liên kết đến từng trường cần sửa.",
+    descriptionEn: "A form error summary with links to the fields that need attention.",
     kind: "ui",
-    code: `<ErrorSummary errors={[{ id: "cccd", message: "Vui lòng nhập đủ 12 số CCCD" }]} />`,
-    render: () => (
-      <ErrorSummary
-        errors={[
-          { id: "demo-cccd", message: "Số CCCD/Định danh cá nhân phải gồm đúng 12 chữ số" },
-          { id: "demo-file", message: "Vui lòng đính kèm Tờ khai đề nghị (PDF)" },
-        ]}
-      />
-    ),
+    code: `<>\n  <ErrorSummary errors={[{ id: "case", message: "Nhập mã mẫu HS-042" }]} />\n  <Input id="case" aria-label="Mã hồ sơ mẫu" aria-invalid />\n</>`,
+    render: locale => <SampleError vi={locale !== "en"} />,
   },
   {
     slug: "file-dropzone",
@@ -1334,8 +1342,8 @@ export const SHOWCASE_UI_ITEMS: ShowcaseEntry[] = [
     titleEn: "ServiceRating",
     groupVi: "Vi thành phần Công vụ",
     groupEn: "Civic Micro-Components",
-    descriptionVi: "Khảo sát mức độ hài lòng 1–5 mức chuẩn WCAG 2.2 AAA, hỗ trợ bàn phím mũi tên, phím số 1–5 và nhãn mô tả rõ ràng.",
-    descriptionEn: "WCAG AAA 1-5 public-service satisfaction rating with keyboard arrows, number keys, and explicit text levels.",
+    descriptionVi: "Khảo sát mức độ hài lòng theo thang điểm 1–5, hỗ trợ bàn phím mũi tên, phím số 1–5 và nhãn mô tả rõ ràng.",
+    descriptionEn: "A 1–5 public-service satisfaction rating with keyboard arrows, number keys, and explicit text levels.",
     kind: "ui",
     code: `<ServiceRating defaultValue={5} label="Đánh giá thủ tục cấp bản sao văn bằng (Mẫu)" />`,
     render: () => (

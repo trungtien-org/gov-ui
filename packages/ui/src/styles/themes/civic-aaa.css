@@ -118,7 +118,9 @@
 [data-gov-theme="civic-aaa"] input:focus-visible,
 [data-gov-theme="civic-aaa"] select:focus-visible,
 [data-gov-theme="civic-aaa"] textarea:focus-visible,
-[data-gov-theme="civic-aaa"] [tabindex]:focus-visible {
+[data-gov-theme="civic-aaa"] [tabindex]:not(main):focus-visible {
+  /* Switch both colors together; interpolating green to yellow briefly hides the text. */
+  transition: none !important;
   background-color: #FFDD00 !important;
   color: #0B0C0C !important;
   outline: 3px solid transparent !important;
@@ -127,7 +129,9 @@
   text-decoration: none !important;
 }
 
-[data-gov-theme="civic-aaa"] :is(button, a, input, select, textarea, [tabindex]):focus-visible * {
+[data-gov-theme="civic-aaa"] :is(button, a, input, select, textarea, [tabindex]):not(main):focus-visible * {
+  transition: none !important;
+  background-color: transparent !important;
   color: #0B0C0C !important;
 }
 

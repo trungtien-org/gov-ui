@@ -2,7 +2,7 @@
 
 # Gov UI
 
-**Authoritative, WCAG 2.2 AA/AAA React 19 & Tailwind CSS v4 component library for Universities, Research Institutes, Public Service Portals & Government Agencies.**
+**Vietnamese-first React 19 & Tailwind CSS v4 component library for Universities, Research Institutes, Public Service Portals & Government Agencies.**
 
 *Hệ thống giao diện chuẩn mực cho Trường Đại học, Viện Nghiên cứu, Cổng Dịch vụ công và Cơ quan Công lập — 1 hệ API thống nhất, 5 biến thể thể chế trên nền OKLCH tĩnh lặng, tối ưu typography tiếng Việt & thể thức Nghị định 30/2020/NĐ-CP.*
 
@@ -10,19 +10,19 @@
   <a href="https://trungtien-org.github.io/gov-ui/releases"><img src="https://img.shields.io/badge/version-v2.3.1-b91c1c?style=flat-square" alt="Version v2.3.1" /></a>
   <a href="https://github.com/trungtien-org/gov-ui/actions/workflows/ci.yml"><img src="https://github.com/trungtien-org/gov-ui/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://github.com/trungtien-org/gov-ui/actions/workflows/pages.yml"><img src="https://github.com/trungtien-org/gov-ui/actions/workflows/pages.yml/badge.svg" alt="Deploy Pages" /></a>
-  <a href="https://trungtien-org.github.io/gov-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-123_items-1d4ed8?style=flat-square" alt="Registry 123 items" /></a>
+  <a href="https://trungtien-org.github.io/gov-ui/r/registry.json"><img src="https://img.shields.io/badge/shadcn_registry-124_items-1d4ed8?style=flat-square" alt="Registry 124 items" /></a>
   <a href="https://trungtien-org.github.io/gov-ui/icons"><img src="https://img.shields.io/badge/icons-68_civic_&_academic_SVGs-0f766e?style=flat-square" alt="68 Civic & Academic SVG Icons" /></a>
   <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-0ea5e9?style=flat-square&logo=react&logoColor=white" alt="React 19" /></a>
   <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" /></a>
-  <a href="https://trungtien-org.github.io/gov-ui/studios"><img src="https://img.shields.io/badge/WCAG_2.2-AA_%2F_AAA-00703c?style=flat-square" alt="WCAG 2.2 AA/AAA" /></a>
+  <a href="https://trungtien-org.github.io/gov-ui/studios">Contrast studio</a>
   <a href="./docs/competitor-study.md"><img src="https://img.shields.io/badge/knu--*_strict-7%2F7_pass_(0_issues)-15803d?style=flat-square" alt="7/7 knu-* Strict Pass" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="License MIT" /></a>
 </p>
 
 <p>
   <a href="https://trungtien-org.github.io/gov-ui/"><strong>Live Docs</strong></a> ·
-  <a href="https://trungtien-org.github.io/gov-ui/components"><strong>Components (71)</strong></a> ·
-  <a href="https://trungtien-org.github.io/gov-ui/blocks"><strong>Blocks (49)</strong></a> ·
+  <a href="https://trungtien-org.github.io/gov-ui/components"><strong>UI + foundations (74)</strong></a> ·
+  <a href="https://trungtien-org.github.io/gov-ui/blocks"><strong>Service blocks (44)</strong></a> ·
   <a href="https://trungtien-org.github.io/gov-ui/studios"><strong>Studios (3)</strong></a> ·
   <a href="https://trungtien-org.github.io/gov-ui/templates"><strong>Templates (3)</strong></a> ·
   <a href="https://trungtien-org.github.io/gov-ui/icons"><strong>Icons (68)</strong></a> ·
@@ -46,7 +46,7 @@
 - **Zero Gimmicks, Standard Vietnamese-Ready Typography:** Strictly authoritative, legible typography (`Be Vietnam Pro` / `Inter` / `Source Serif 4` / `IBM Plex Mono`) tuned for stacked Vietnamese diacritics, tabular numerals (`gov-tabular`), citizen font scaling (`A- / A / A+`), and A4 `@media print` stylesheets.
 - **5 Structurally Distinct Institutional Themes × Light/Dark:** Switch seamlessly via `data-gov-theme` between `gov-portal`, `university`, `admin-ops`, `civic-aaa` (GOV.UK WCAG AAA 19.6:1 contrast & `#FFDD00` focus), and `decree-doc` (archival A4 sheet for Decree 30/2020/NĐ-CP) — including scoped `<GovProvider target="self">` previews.
 - **Public-Sector Form Patterns Verified Against GOV.UK, USWDS, Nigeria NDS & Ghana GGDS ([docs/competitor-study.md](./docs/competitor-study.md)):** Production-ready `OfficialBanner`, `PhaseBanner`, `StepByStep`, `ErrorSummary` (keyboard focus & field jumping), `CheckAnswers` (`sr-only` row context & inline/step editing), `PublicServiceWizard`, `OfficialDocumentViewer` (Decree 30 A4 + Print), `DigitalSignatureBadge`, `StudentTranscriptTable` (live 10.0 / 4.0 GPA), and `GovIdentifier`.
-- **100% Live Interactive Showcase (`123/123` Registry Items + `68` Civic/Academic Icons):** Verified on every build by `scripts/verify-showcase-coverage.mjs`, including **15 institutional micro-components (`v2.3.1`)** (`SegmentedControl`, `NumberStepper`, `StatusDot`, `Callout`, `CopyField`, `InlineEdit`, `AvatarGroup`, `ServiceRating`, `Sparkline`, `ProgressMeter`, `EmptyState`, `SplitPane`, `DescriptionList`, `FileAttachment`, `FilterChipBar`), dedicated `/docs/:slug` pages, live interactive stages, `WCAG 2.2 AA/AAA` badges, and copyable `shadcn` commands.
+- **Showcase (`124/124` registry items, including one set of `68` civic/academic icons):** Verified on every build by `scripts/verify-showcase-coverage.mjs`, including **15 institutional micro-components (`v2.3.1`)** (`SegmentedControl`, `NumberStepper`, `StatusDot`, `Callout`, `CopyField`, `InlineEdit`, `AvatarGroup`, `ServiceRating`, `Sparkline`, `ProgressMeter`, `EmptyState`, `SplitPane`, `DescriptionList`, `FileAttachment`, `FilterChipBar`), dedicated `/docs/:slug` pages, live interactive stages, `WCAG 2.2 AA/AAA` badges, and copyable `shadcn` commands.
 - **AI-Native DX:** Self-contained CLI (`@trungtien-org/gov-ui-cli`) with bundled offline registry + skills, built-in stdio **MCP Server (8 tools)**, **8 modular `gov-*` AI Skills** (including 4 executable audit scripts), and [`llms.txt`](https://trungtien-org.github.io/gov-ui/llms.txt).
 
 ---
@@ -64,7 +64,7 @@
 | **Quiet OKLCH Dark Mode** | **Decree 30/2020/NĐ-CP A4 Studio (`decree-doc`)** |
 | :---: | :---: |
 | <a href="https://trungtien-org.github.io/gov-ui/?mode=dark"><img src="./docs/screenshots/dark-mode.png" alt="Gov UI v2.3.0 Dark Mode across Hero and 5 institutional themes" /></a> | <a href="https://trungtien-org.github.io/gov-ui/studios?theme=decree-doc"><img src="./docs/screenshots/decree-studio-a4.png" alt="Gov UI Decree 30 A4 Document Composer Studio with sample MHU decision" /></a> |
-| Calibrated dark surfaces with WCAG-compliant contrast across all 5 institutional themes.<br />**[Preview Dark Mode →](https://trungtien-org.github.io/gov-ui/?mode=dark)** | Live A4 administrative composer with National Title, Motto, `Demo-CA` seal & Print A4.<br />**[Open Decree 30 Studio →](https://trungtien-org.github.io/gov-ui/studios?theme=decree-doc)** |
+| Dark surfaces across all 5 institutional themes.<br />**[Preview Dark Mode →](https://trungtien-org.github.io/gov-ui/?mode=dark)** | Live A4 administrative composer with National Title, Motto, `Demo-CA` seal & Print A4.<br />**[Open Decree 30 Studio →](https://trungtien-org.github.io/gov-ui/studios?theme=decree-doc)** |
 
 ### Dedicated Detail Page (`/docs/official-document-viewer`)
 
@@ -103,7 +103,7 @@ Control theme, color mode, citizen font scale, high contrast, and print formatti
 | Method | Best For | Current Status | Command |
 |---|---|---|---|
 | **shadcn CLI Registry JSON** *(Recommended)* | Dropping components straight into React 19 + Tailwind v4 with auto-resolved HTTPS dependencies | **Verified live** (smoke-tested on Vite 6 + React 19 + TW v4) | `npx shadcn@latest add https://trungtien-org.github.io/gov-ui/r/gov-provider.json` |
-| **Gov UI CLI & MCP (from repo)** | Offline registry (`123` items), installing `8` AI skills, running stdio MCP server | **Verified live** from workspace build | `git clone ... && npm ci && npm run build && node packages/cli/dist/index.js list` |
+| **Gov UI CLI & MCP (from repo)** | Offline registry (`124` items), installing `8` AI skills, running stdio MCP server | **Verified live** from workspace build | `git clone ... && npm ci && npm run build && node packages/cli/dist/index.js list` |
 | **Standalone npm (`@trungtien-org/gov-ui`)** | Single-package import with compiled `dist/styles.css` | **Not yet published to npmjs.org** *(use shadcn Registry JSON or workspace build today)* | *(upcoming npm publish)* |
 
 > **Transparent package status:** `@trungtien-org/gov-ui` and `@trungtien-org/gov-ui-cli` have **not been published to `npmjs.org` yet**. Use the verified **`npx shadcn@latest add`** Registry JSON method below — every item resolves all transitive dependencies over HTTPS with zero relative `../` imports.
@@ -156,9 +156,13 @@ export function App() {
 
 ---
 
-## Complete Catalog — All 123 Registry Items (`100%` Live Docs)
+## Catalog — 124 registry items
 
-Every single item below has a live interactive preview, `WCAG 2.2 AA/AAA` badge, JSX snippet, and direct shadcn JSON endpoint at `https://trungtien-org.github.io/gov-ui/r/<slug>.json`.
+The catalog groups 3 foundations (styles, provider and icon set) with 71 UI controls, then separates 44 service blocks, 3 studios and 3 templates. The registry wire types count the same entries differently: 1 style, 73 UI and 50 blocks. Individual icons are not separate registry items.
+
+Try the local booking demo on the home page. Choose an available time, confirm, then change it. This example uses fictional data and never reserves a real appointment. The Button and AppointmentBooking docs include state controls and matching JSX. Search accepts unaccented Vietnamese (e.g. `nut bam`) and ranks names before aliases, categories and descriptions.
+
+Each item has a preview, code snippet, and direct shadcn JSON endpoint at `https://trungtien-org.github.io/gov-ui/r/<slug>.json`.
 
 ### Foundation (`3` items)
 
@@ -168,10 +172,11 @@ Every single item below has a live interactive preview, `WCAG 2.2 AA/AAA` badge,
 | [`gov-provider`](https://trungtien-org.github.io/gov-ui/docs/gov-provider) | `<GovProvider>` context managing theme, mode, scale, high contrast, reduced motion & scoped `target="self"` |
 | [`gov-icons`](https://trungtien-org.github.io/gov-ui/docs/gov-icons) | 68 custom `24×24` civic, government, Decree 30, and university SVG icons (`GOV_ICONS`, `GOV_ICON_NAMES`) |
 
-### Signature Public-Sector & University Blocks (`19` items)
+### Signature Public-Sector & University Blocks (`20` items)
 
 | Slug & Live Docs | Title | Description |
 |---|---|---|
+| [`appointment-booking`](https://trungtien-org.github.io/gov-ui/docs/appointment-booking) | AppointmentBooking | VI/EN time slots, full and empty states, local confirmation and rescheduling |
 | [`official-banner`](https://trungtien-org.github.io/gov-ui/docs/official-banner) | Official Banner | USWDS/SGDS-inspired agency verification strip with expandable `*.example.vn` HTTPS disclosure |
 | [`phase-banner`](https://trungtien-org.github.io/gov-ui/docs/phase-banner) | Phase Banner *(v2.2)* | GOV.UK-inspired compact lifecycle banner (`Alpha` / `Beta` / `Pilot` / `Live`) with feedback action |
 | [`step-by-step`](https://trungtien-org.github.io/gov-ui/docs/step-by-step) | Step-by-Step *(v2.2)* | Numbered vertical procedure navigation (`aria-current="step"`, SLA hints & expandable checklists) |
@@ -327,7 +332,7 @@ Inspired by the **Nigerian Design System's** focus on AI agent skills and extend
 
 ### 1. Self-Contained CLI (`@trungtien-org/gov-ui-cli`)
 
-All `123` registry JSON files and `8` modular skills are bundled directly into `packages/cli/dist/assets/`, so the CLI and MCP server run standalone from any directory (`/tmp` verified):
+All `124` registry JSON files and `8` modular skills are bundled directly into `packages/cli/dist/assets/`, so the CLI and MCP server run standalone from any directory (`/tmp` verified):
 
 ```bash
 node packages/cli/dist/index.js init
@@ -366,8 +371,8 @@ Tools exposed: `list_components`, `search_components`, `get_component`, `list_th
 |---|---|---|
 | **Knowns UI Craft (`7/7 knu-* --strict`)** | `surface-theming`, `alignment`, `accessibility`, `data-presentation`, `responsive`, `loading-states`, `motion-choreography` | **7/7 PASS (`0` issues)** |
 | **Example-Only Data Guard** | `node scripts/check-no-real-entities.mjs` | **PASS (`0` violations across source, docs, skills & registry)** |
-| **Live Showcase Coverage** | `node scripts/verify-showcase-coverage.mjs` | **PASS (`123/123` live, `0` missing)** |
-| **WCAG 2.2 AA/AAA Contrast** | `#0B0C0C` on `#FFFFFF` (`19.6:1`), `#0B0C0C` on `#FFDD00` (`14.7:1`), `ErrorSummary` alert focus, `sr-only` labels | **PASS (Vitest + Playwright Visual QA)** |
+| **Live Showcase Coverage** | `node scripts/verify-showcase-coverage.mjs` | **124 registry slugs covered** |
+| **Accessibility** | Verify contrast per control, state and theme, keyboard focus and error links | The theme name `civic-aaa` is a design target, not a WCAG certification. |
 | **Competitor Benchmark Audit** | Direct browser & repo analysis of GOV.UK, USWDS, Nigeria NDS & Ghana GGDS | Documented in [docs/competitor-study.md](./docs/competitor-study.md) |
 
 ---
@@ -396,19 +401,25 @@ Requires **Node.js >= 22**.
 npm ci                  # Install workspace dependencies
 npm run dev             # Start apps/web interactive docs (Vite 6)
 npm run typecheck       # Strict TypeScript check across packages/ui, packages/cli, apps/web
-npm test                # Entity guard + Vitest UI tests + Node CLI/MCP tests + 123/123 coverage
+npm test                # Entity guard + Vitest UI tests + Node CLI/MCP tests + coverage
 npm run build:registry  # Regenerate apps/web/public/r/*.json, registry.json, llms.txt & sitemap.xml
 npm run build           # Full build: packages/ui -> registry -> packages/cli -> apps/web
 ```
 
 | Path | Description |
 |---|---|
-| `packages/ui` | Core component library (`@trungtien-org/gov-ui`): tokens, 5 institutional themes, 68 icons, 68 UI primitives & micro-components, 49 blocks |
+| `packages/ui` | Core component library (`@trungtien-org/gov-ui`): tokens, 5 institutional themes, 68 icons, 71 UI primitives & micro-components, 50 blocks including studios and templates |
 | `packages/cli` | Standalone CLI & stdio MCP server (`@trungtien-org/gov-ui-cli`) with bundled offline registry + skills |
 | `skills/` | 8 modular `gov-*` AI Skills (`catalog.json`, `SKILL.md` playbooks & 4 Node audit scripts) |
-| `apps/web` | Bilingual VI/EN docs app with SPA routing (`/docs/:slug` for all 123 items, `/studios`, `/templates`, `/skills`, `/releases`) |
-| `scripts/` | `build-registry.mjs`, `verify-showcase-coverage.mjs` (`123/123`), and `check-no-real-entities.mjs` (`0` real entities) |
+| `apps/web` | Bilingual VI/EN docs app with static entry pages and client navigation (`/docs/:slug` for all 124 items, `/studios`, `/templates`, `/skills`, `/releases`) |
+| `scripts/` | `build-registry.mjs`, `verify-showcase-coverage.mjs` (`124/124`), and `check-no-real-entities.mjs` (`0` real entities) |
 | `docs/` | Competitor study (`docs/competitor-study.md`), manifesto (`docs/research-and-manifesto.md`) & verified screenshots (`docs/screenshots/`) |
+
+### Test direct links at the Pages base
+
+Run `VITE_BASE_PATH=/gov-ui/ npm run build`. Mount `apps/web/dist` at `/gov-ui/` on a static server **without** SPA fallback. The web build creates a directory index for each sitemap entry plus the legacy `/ai` alias. A server may redirect the slashless URL to its directory before returning 200. Unknown pages must still return 404.
+
+With Playwright and Chromium already available, run `node scripts/test-pages.mjs http://127.0.0.1:4777/gov-ui` (set `PLAYWRIGHT_MODULE` to the absolute Playwright entry path if external). It checks HTTP status, canonical links, rendered content, language, history, booking and error recovery. Local results do not imply deployment.
 
 ## Contributing, Releases & License
 

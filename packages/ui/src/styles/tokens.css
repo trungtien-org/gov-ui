@@ -286,6 +286,16 @@ body {
   }
 }
 
+/* Keep pending and unavailable actions legible without looking actionable. */
+.gov-btn-primary:disabled {
+  opacity: 1;
+  color: var(--gov-text);
+  background-color: var(--gov-surface-alt);
+  border-color: var(--gov-border-strong);
+  border-style: dashed;
+  box-shadow: none;
+}
+
 .gov-btn-primary:active:not(:disabled) {
   transform: scale(0.97);
 }

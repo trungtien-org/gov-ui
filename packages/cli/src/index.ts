@@ -198,7 +198,7 @@ Authoritative WCAG 2.2 AA/AAA UI System for Universities & Public Institutions
 
 Commands:
   gov-ui init                     Initialize components.json with @gov-ui registry
-  gov-ui list                     List all 123 registry components & institutional blocks
+  gov-ui list                     List all registry items and institutional blocks
   gov-ui add <name...>            Install registry items + dependencies into your project
   gov-ui skill [list|add|show]    Inspect or install modular AI skills (.agents/skills or --claude)
   gov-ui mcp                      Start built-in stdio MCP server (8 tools) for AI coding agents

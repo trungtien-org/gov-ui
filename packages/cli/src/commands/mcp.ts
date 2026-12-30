@@ -21,7 +21,7 @@ interface RegistryEntry {
 const TOOLS = [
   {
     name: "list_components",
-    description: "List all Gov UI registry items (foundation, 71 base UI primitives & civic micro-components, 49 public/university/enterprise/studio/template blocks).",
+    description: "List all Gov UI registry items (foundations, UI primitives, civic micro-components, public and university blocks, studios and templates).",
     inputSchema: {
       type: "object",
       properties: {
